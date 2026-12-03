@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-03T10:22:33.471Z",
+ "diperbarui": "2026-12-03T10:57:04.738Z",
  "pemain": {
   "aktif": [
    {
@@ -292,6 +292,22 @@
     ],
     "periode": "",
     "gabung": "2026-06-06",
+    "negara": "ID",
+    "jenis": "pemain",
+    "foto": "",
+    "turnamen": []
+   },
+   {
+    "id": 72,
+    "nickname": "R9.MadeInHeaven",
+    "role": "",
+    "divisi": "Honor of Kings",
+    "kelompok": "Community Leader",
+    "instagram": "",
+    "tiktok": "r9_heaven",
+    "hero": [],
+    "periode": "",
+    "gabung": "",
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
