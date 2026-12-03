@@ -21,8 +21,8 @@
 <link rel="icon" href="gambar/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="font/Reign9Display-Regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="font/oxanium-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="font/font.css?v=2612031755">
-<link rel="stylesheet" href="gaya.css?v=2612031755">
+<link rel="stylesheet" href="font/font.css?v=2612032232">
+<link rel="stylesheet" href="gaya.css?v=2612032232">
 </head>
 <body>
 <!-- Sprite SVG Logo disematkan langsung agar dibuka lewat file:// (klik 2x index.html) tetap jalan 100% tanpa kena blokir CORS browser -->
@@ -33,7 +33,7 @@
   <a class="atas__logo" href="#atas" data-i18n-attr="aria-label:logo.label" aria-label="Reign 9 International, ke atas">
     <svg viewBox="0 0 428.51 163.23" aria-hidden="true"><use href="#datar"/></svg>
   </a>
-  <nav class="atas__menu" id="menu" aria-label="Menu">
+  <nav class="atas__menu" id="menu" data-i18n-attr="aria-label:menu.nav" aria-label="Menu">
     <a href="#schedule" data-i18n="menu.schedule">Schedule</a>
     <a href="#news" data-i18n="menu.news">News</a>
     <a href="#rosters" data-i18n="menu.rosters">Team</a>
@@ -69,7 +69,7 @@
       <span class="sr" data-i18n="menu.buka">Buka menu</span><i></i><i></i><i></i>
     </button>
   </div>
-  <nav class="atas__bilah" aria-label="Menu utama"><a href="#schedule" data-i18n="menu.schedule">Schedule</a><a href="#news" data-i18n="menu.news">News</a><a href="#rosters" data-i18n="menu.rosters">Team</a><a href="#management" data-i18n="menu.management">Management</a><a href="#creator" data-i18n="menu.creator">Creator Hub</a><a href="#shop" data-i18n="menu.shop">Shop</a><a href="#about" data-i18n="menu.about">About</a><a href="#contact" data-i18n="menu.contact">Contact Us</a></nav>
+  <nav class="atas__bilah" data-i18n-attr="aria-label:menu.utama" aria-label="Menu utama"><a href="#schedule" data-i18n="menu.schedule">Schedule</a><a href="#news" data-i18n="menu.news">News</a><a href="#rosters" data-i18n="menu.rosters">Team</a><a href="#management" data-i18n="menu.management">Management</a><a href="#creator" data-i18n="menu.creator">Creator Hub</a><a href="#shop" data-i18n="menu.shop">Shop</a><a href="#about" data-i18n="menu.about">About</a><a href="#contact" data-i18n="menu.contact">Contact Us</a></nav>
 </header>
 
 <!-- panggung IXAR penjelajah aktif (mengikuti scroll, drag & drop, fisika jatuh, gelembung cuitan) -->
@@ -78,6 +78,10 @@
     <span class="ixar-gelembung__teks" data-ixar-cuitan-teks></span>
   </button>
   <span class="jelajah__ixar" data-ixar="diam" data-ixar-bara data-ixar-otak data-ixar-interaktif data-i18n-attr="aria-label:ixar.label"></span>
+  <button type="button" class="ixar-dock-toggle" data-ixar-toggle aria-pressed="false" data-i18n-attr="aria-label:ixar.toggleHide;title:ixar.toggleHide" title="Sembunyikan IXAR" aria-label="Sembunyikan IXAR">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span data-ixar-toggle-label>Sembunyi</span>
+  </button>
 </div>
 
 <main id="isi">
@@ -123,6 +127,7 @@
       <h2 id="judul-jadwal" class="judul" data-i18n-html="jadwal.judul">Match <span class="aksen-merah" data-i18n="tambahan.Schedule">Schedule</span></h2>
       <p data-i18n="jadwal.sub">Turnamen, hasil scrim, dan acara komunitas R9.</p>
     </div>
+    <div class="jadwal-countdown" data-countdown hidden></div>
     <div class="bracket-wadah" data-bracket hidden></div>
     <div class="jadwal__isi">
       <div>
@@ -181,7 +186,7 @@
     </div>
 
     <!-- Tingkat 1: Pilihan Kategori Skuad (Active Squads vs Inactive Squads / History) -->
-    <div class="roster__kategori" data-roster-kategori role="group" aria-label="Kategori Skuad"></div>
+    <div class="roster__kategori" data-roster-kategori role="group" data-i18n-attr="aria-label:roster.kategoriLabel" aria-label="Kategori Skuad"></div>
 
     <!-- Tingkat 2: Pilihan Nama Tim / Divisi (Muncul setelah kategori diklik) -->
     <div class="roster__tim-wadah" data-roster-tim-wadah hidden></div>
@@ -193,6 +198,7 @@
     <p class="kosong" data-roster-petunjuk data-i18n="roster.pilihKategori">Klik kategori skuad di atas (Active Squads, Inactive Squads, atau Management) untuk membuka daftar tim/divisi.</p>
     <p class="kosong" data-roster-kosong data-i18n="roster.kosong" hidden>Roster lagi disiapin. Pantau terus ya.</p>
   </section>
+  <dialog class="modal-pemain" data-modal-pemain aria-labelledby="judul-modal-pemain"></dialog>
 
   <section class="bagian management" id="management" aria-labelledby="judul-management">
     <div class="kepala-bagian">
@@ -449,8 +455,8 @@
     <h2 id="judul-kontak" class="judul kontak__judul" data-i18n-html="kontak.judul">Contact <span class="aksen-merah" data-i18n="tambahan.Us">Us</span></h2>
     <p class="kontak__sub" data-i18n="kontak.sub"></p>
     <form class="kontak__form" novalidate>
-      <label class="isian"><span data-i18n="kontak.nama">Nama</span><input name="nama" required autocomplete="name" maxlength="80"></label>
-      <label class="isian"><span data-i18n="kontak.email">Email</span><input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+      <label class="isian"><span data-i18n="kontak.nama">Nama</span><input name="nama" required autocomplete="name" maxlength="80"><small class="isian__galat" id="kontak-err-nama" hidden></small></label>
+      <label class="isian"><span data-i18n="kontak.email">Email</span><input name="email" type="email" required autocomplete="email" maxlength="120"><small class="isian__galat" id="kontak-err-email" hidden></small></label>
       <label class="isian"><span data-i18n="kontak.perlu">Keperluan</span>
         <select name="keperluan">
           <option value="Sponsor" data-i18n="kontak.p1">Sponsor</option>
@@ -460,10 +466,10 @@
           <option value="Lainnya" data-i18n="kontak.p5">Lainnya</option>
         </select>
       </label>
-      <label class="isian isian--lebar"><span data-i18n="kontak.pesan">Pesan</span><textarea name="pesan" rows="5" required maxlength="3000"></textarea></label>
+      <label class="isian isian--lebar"><span data-i18n="kontak.pesan">Pesan</span><textarea name="pesan" rows="5" required maxlength="3000"></textarea><small class="isian__galat" id="kontak-err-pesan" hidden></small></label>
       <input class="sr" name="situs" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="tombol tombol--hitam" type="submit" data-i18n="kontak.kirim">Kirim pesan</button>
-      <p class="kontak__info" role="status" aria-live="polite"></p>
+      <p class="kontak__info" id="kontak-info" role="status" aria-live="polite"></p>
     </form>
   </section>
 
@@ -474,7 +480,7 @@
     <svg class="kaki__logo" viewBox="0 0 428.51 163.23" aria-label="Reign 9 International"><use href="#datar"/></svg>
     <ul class="sosmed sosmed--kecil" data-sosmed-salin></ul>
   </div>
-  <nav class="kaki__menu" aria-label="Menu bawah">
+  <nav class="kaki__menu" data-i18n-attr="aria-label:menu.bawah" aria-label="Menu bawah">
     <a href="#rosters" data-i18n="menu.rosters">Rosters</a><a href="#about" data-i18n="menu.about">About</a>
     <a href="#news" data-i18n="menu.news">News</a><a href="#schedule" data-i18n="menu.schedule">Schedule</a>
     <a href="#banner" data-i18n="menu.banner">Banner</a><a href="#shop" data-i18n="menu.shop">Shop</a>
@@ -486,12 +492,12 @@
   <p class="kaki__hak" data-i18n="kaki.hak">© 2026 Reign 9 International.</p>
 </footer>
 
-<script src="bahasa.js?v=2612031755"></script>
-<script src="cuitan-ixar.js?v=2612031755"></script>
-<script src="ixar.js?v=2612031755"></script>
-<script src="desain-model.js?v=2612031755"></script>
-<script src="desain.js?v=2612031755"></script>
-<script src="app.js?v=2612031755"></script>
-<script src="bagian-baru.js?v=2612031755"></script>
+<script src="bahasa.js?v=2612032232"></script>
+<script src="cuitan-ixar.js?v=2612032232"></script>
+<script src="ixar.js?v=2612032232"></script>
+<script src="desain-model.js?v=2612032232"></script>
+<script src="desain.js?v=2612032232"></script>
+<script src="app.js?v=2612032232"></script>
+<script src="bagian-baru.js?v=2612032232"></script>
 </body>
 </html>

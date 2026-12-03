@@ -13,6 +13,7 @@
 // ============================================================================
 
 const ADMIN = 'https://admin.reign9.site';
+const PORTAL = 'https://user.reign9.site/';
 const gerakBoleh = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VERSI = (document.currentScript && new URL(document.currentScript.src, location.href).searchParams.get('v')) || '';
 const $ = (s, el = document) => el.querySelector(s);
@@ -74,13 +75,58 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
   });
 })();
 
-// ---------- bahasa ----------
+// ---------- bahasa & format lokal ----------
+const BULAN_PETA = {
+  januari: 1, january: 1, jan: 1,
+  februari: 2, february: 2, feb: 2,
+  maret: 3, march: 3, mar: 3,
+  april: 4, apr: 4,
+  mei: 5, may: 5,
+  juni: 6, june: 6, jun: 6,
+  juli: 7, july: 7, jul: 7,
+  agustus: 8, august: 8, agu: 8, aug: 8,
+  september: 9, sep: 9, sept: 9,
+  oktober: 10, october: 10, okt: 10, oct: 10,
+  november: 11, nov: 11,
+  desember: 12, december: 12, des: 12, dec: 12,
+};
+const BULAN_NAMA = {
+  id: ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+  en: ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
 const R9 = window.R9 = {
   bahasa: 'id',
   t(k) { const e = window.R9_KAMUS[k]; return e ? (e[R9.bahasa] ?? e.id) : k; },
   teks(v) { return v && typeof v === 'object' ? (v[R9.bahasa] || v.id || v.en || '') : (v ?? ''); },
   lokal() { return { id: 'id-ID', en: 'en-GB', zh: 'zh-CN' }[R9.bahasa]; },
-  tanggal(s, opsi = { day: 'numeric', month: 'long', year: 'numeric' }) { return s ? new Intl.DateTimeFormat(R9.lokal(), opsi).format(new Date(`${s.slice(0, 10)}T00:00:00`)) : ''; },
+  tanggal(s, opsi = { day: 'numeric', month: 'long', year: 'numeric' }) {
+    if (!s) return '';
+    const dt = new Date(`${String(s).slice(0, 10)}T00:00:00`);
+    return Number.isNaN(dt.getTime()) ? String(s) : new Intl.DateTimeFormat(R9.lokal(), opsi).format(dt);
+  },
+  periode(s) {
+    if (!s) return '';
+    let out = String(s).trim();
+    if (R9.bahasa === 'zh') {
+      out = out.replace(/\b([A-Za-z]+)\s+(\d{4})\b/g, (m, bln, thn) => {
+        const idx = BULAN_PETA[bln.toLowerCase()];
+        return idx ? `${thn} 年 ${idx} 月` : m;
+      });
+      out = out.replace(/\b(sekarang|present)\b/gi, '至今');
+      return out;
+    }
+    const tabel = BULAN_NAMA[R9.bahasa] || BULAN_NAMA.id;
+    out = out.replace(/\b([A-Za-z]+)\b/g, (m) => {
+      const low = m.toLowerCase();
+      if (low === 'sekarang' || low === 'present') return R9.bahasa === 'en' ? 'Present' : 'Sekarang';
+      const idx = BULAN_PETA[low];
+      return idx ? tabel[idx] : m;
+    });
+    return out;
+  },
+  jumlah(n, tunggal, jamak) {
+    return `${n} ${n === 1 ? R9.t(tunggal) : R9.t(jamak)}`;
+  },
   rupiah(n) { return n ? new Intl.NumberFormat(R9.lokal(), { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n) : ''; },
 };
 // teks dari admin (tab Situs) cuma teks biasa: di-escape dulu, lalu [kata] jadi aksen merah & baris baru jadi <br>
@@ -117,6 +163,7 @@ function terapkanSitus(situs) {
   window.R9_CUITAN_IXAR?.forEach((v,i) => Object.assign(v, window.R9_KAMUS['cuitan.'+(i+1)]));
   pasangBahasa(R9.bahasa);
 }
+let DATA = null;
 function pasangBahasa(b, simpan) {
   R9.bahasa = ['id', 'en', 'zh'].includes(b) ? b : 'id';
   document.documentElement.lang = R9.bahasa === 'zh' ? 'zh-CN' : R9.bahasa;
@@ -124,6 +171,8 @@ function pasangBahasa(b, simpan) {
   $$('[data-i18n-html]').forEach((el) => { const k = el.dataset.i18nHtml; if (window.R9_KAMUS[k]?.dariAdmin) el.innerHTML = htmlAdmin(R9.t(k)); else el.innerHTML = R9.t(k); });
   $$('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(';').forEach((p) => { const [a, k] = p.split(':'); el.setAttribute(a, R9.t(k)); }));
   $$('[data-bahasa]').forEach((t) => t.setAttribute('aria-pressed', t.dataset.bahasa === R9.bahasa));
+  if (!$('[data-artikel-berita]')) document.title = R9.t('situs.judul');
+  else if (typeof DATA === 'undefined' || !DATA) document.title = R9.t('news.halamanJudul');
   if (simpan) try { localStorage.setItem('bahasa', R9.bahasa); } catch (e) {}
   document.dispatchEvent(new Event('r9:bahasa'));
 }
@@ -736,13 +785,73 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
   const el = $('.jelajah__ixar'), panggung = $('.panggung-ixar'), hero = $('.hero');
   const elGelembung = $('[data-ixar-gelembung]'), elCuitanTeks = $('[data-ixar-cuitan-teks]'), elCuitanNomor = $('[data-ixar-cuitan-nomor]');
   const elCuitanPanggung = $('[data-ixar-cuitan-panggung]'), elCuitanCounter = $('[data-ixar-cuitan-counter]'), elModeBadge = $('[data-ixar-mode-badge]');
+  const elToggle = $('[data-ixar-toggle]');
   if (!el) return;
   const x = () => el.ixar;
   let px = 0, py = 0, tinggi = 148, lebar = 120, sibuk = false, sedangDiseret = false, sedangJatuh = false;
   let jedaSampai = 0, mati = false, hadapKiri = true, tokenAksi = 0, sudahSapaKenal = false, seksiTerakhir = '';
+  let docked = false;
+  try { docked = localStorage.getItem('r9_ixar_dock') === '1'; } catch (e) {}
+  const sinkronTombolDock = () => {
+    if (!elToggle) return;
+    elToggle.setAttribute('aria-pressed', String(docked));
+    const judul = R9.t(docked ? 'ixar.toggleShow' : 'ixar.toggleHide');
+    elToggle.setAttribute('aria-label', judul);
+    elToggle.title = judul;
+    const lbl = elToggle.querySelector('[data-ixar-toggle-label]');
+    if (lbl) lbl.textContent = R9.t(docked ? 'ixar.tampilPendek' : 'ixar.dockPendek');
+  };
+  const terapkanDock = (nilai, simpan = false) => {
+    docked = Boolean(nilai);
+    panggung?.classList.toggle('panggung-ixar--docked', docked);
+    el.hidden = docked;
+    if (docked && elGelembung) elGelembung.hidden = true;
+    if (simpan) try { localStorage.setItem('r9_ixar_dock', docked ? '1' : '0'); } catch (e) {}
+    sinkronTombolDock();
+    if (!docked) {
+      ukur();
+      const [a, b] = batasX();
+      px = Math.max(a, Math.min(b, cariPosisiAmanX(b)));
+      py = lantai();
+      taruh();
+    }
+  };
+  elToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    terapkanDock(!docked, true);
+  });
+  document.addEventListener('r9:bahasa', sinkronTombolDock);
+  sinkronTombolDock();
+  if (docked) {
+    panggung?.classList.add('panggung-ixar--docked');
+    el.hidden = true;
+  }
   const tidur = (ms) => new Promise((ok) => setTimeout(ok, ms));
-  const ukur = () => { const r = el.getBoundingClientRect(); lebar = r.width || 120; tinggi = r.height || lebar * 1.22; };
-  const batasLayarX = () => [8, Math.max(8, document.documentElement.clientWidth - lebar - 8)];
+  const ukur = () => { const r = el.getBoundingClientRect(); lebar = r.width || 110; tinggi = r.height || lebar * 1.22; };
+  const batasLayarX = () => [8, Math.max(8, document.documentElement.clientWidth - lebar - 12)];
+  const SEL_TERLINDUNG = '.hero__aksi, #management .kepala-bagian, .kartu-pemain, .roster__kategori, .kontak__form';
+  const apakahTumpangTindih = (cx, cy) => {
+    for (const node of $$(SEL_TERLINDUNG)) {
+      const r = node.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) continue;
+      if (cx < r.right + 10 && cx + lebar > r.left - 10 && cy < r.bottom + 8 && cy + tinggi > r.top - 8) return true;
+    }
+    return false;
+  };
+  const cariPosisiAmanX = (preferX) => {
+    const [a, b] = batasX();
+    const y = lantai();
+    const kandidat = [
+      Math.max(a, Math.min(b, preferX)),
+      b,
+      a,
+      Math.max(a, b - 48),
+    ];
+    for (const cx of kandidat) {
+      if (!apakahTumpangTindih(cx, y)) return cx;
+    }
+    return b;
+  };
 
   // ---------- Sistem 200 Cuitan Acak Tanpa Pengulangan Beruntun (Fisher-Yates Deck) ----------
   const daftarCuitan = Array.isArray(window.R9_CUITAN_IXAR) && window.R9_CUITAN_IXAR.length
@@ -823,14 +932,16 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
     return { sel: '.hero', pose: 'diam', label: 'HERO // COMPANION' };
   }
 
-  // Deteksi platform/lantai tempat IXAR berpijak
+  // Deteksi platform/lantai tempat IXAR berpijak (sisakan ruang buat tombol dock di pojok kanan bawah)
   function infoPlatform() {
-    return { mode: 'jelajah', y: innerHeight - tinggi - 8, xMin: 8, xMax: Math.max(8, document.documentElement.clientWidth - lebar - 8) };
+    const ruangBawah = elToggle ? 54 : 10;
+    return { mode: 'jelajah', y: Math.max(80, innerHeight - tinggi - ruangBawah), xMin: 8, xMax: Math.max(8, document.documentElement.clientWidth - lebar - 12) };
   }
   const lantai = () => infoPlatform().y;
   const batasX = () => { const p = infoPlatform(); return [p.xMin, Math.max(p.xMin, p.xMax)]; };
   const taruh = () => {
     el.style.transform = `translate3d(${Math.round(px)}px, ${Math.round(py)}px, 0)`;
+    el.classList.toggle('jelajah__ixar--redup', !sedangDiseret && apakahTumpangTindih(px, py));
     posisikanGelembung();
   };
   const hadap = (kiri) => { hadapKiri = kiri; el.classList.toggle('hadap-kiri', kiri); };
@@ -994,7 +1105,10 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
 
   async function jalanJalan() {
     const [a, b] = batasX();
-    await jalanKe(a + Math.random() * (b - a), Math.random() < .3);
+    // Tetap di sisi aman (kanan layar) agar tidak menutupi tombol Hero, judul OUR MANAGEMENT, atau kartu Roster
+    const kananAman = Math.max(a, b - Math.min(90, (b - a) * .18));
+    const target = cariPosisiAmanX(kananAman + Math.random() * Math.max(0, b - kananAman));
+    await jalanKe(target, Math.random() < .3);
   }
 
   async function istirahatRebahan() {
@@ -1153,11 +1267,14 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
 
     clearTimeout(timerScroll);
     timerScroll = setTimeout(() => {
-      if (sedangDiseret || sedangJatuh) return;
+      if (sedangDiseret || sedangJatuh || docked) return;
       const targetY = lantai();
       const [xMin, xMax] = batasX();
       const seksiSekarang = deteksiSeksiAktif();
-      if (px < xMin || px > xMax) {
+      const amanX = apakahTumpangTindih(px, targetY) ? cariPosisiAmanX(xMax) : px;
+      if (amanX !== px) {
+        lompatKe(amanX, targetY, 90, 480);
+      } else if (px < xMin || px > xMax) {
         const tx = Math.max(xMin, Math.min(xMax, px));
         lompatKe(tx, targetY, 110, 560);
       } else if (py < targetY - 14) {
@@ -1173,11 +1290,11 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
   }, { passive: true });
 
   async function otak() {
-    // Munculkan cuitan pembuka setelah 3.2 detik
-    setTimeout(() => { if (! mati) tampilkanCuitanAcak(6500); }, 3200);
+    // Munculkan cuitan pembuka setelah 3.2 detik (hanya jika tidak di-dock)
+    setTimeout(() => { if (!mati && !docked) tampilkanCuitanAcak(6500); }, 3200);
     while (!mati) {
-      if (sedangDiseret || sedangJatuh || performance.now() < jedaSampai || !x() || document.hidden) {
-        await tidur(380);
+      if (docked || sedangDiseret || sedangJatuh || performance.now() < jedaSampai || !x() || document.hidden) {
+        await tidur(420);
         continue;
       }
       sibuk = true;
@@ -1199,14 +1316,14 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
     ukur();
     if (!sedangDiseret && !sedangJatuh) {
       const [a, b] = batasX();
-      px = Math.max(a, Math.min(b, px));
+      px = Math.max(a, Math.min(b, cariPosisiAmanX(px)));
       py = lantai();
       taruh();
     }
   });
   // pintu buat adegan duel di layar pembuka: IXAR pembuka bisa "minjem" IXAR ini sebentar (posisi = koordinat layar)
   window.R9Jelajah = {
-    async ambilAlih() { jedaSampai = Infinity; for (let i = 0; i < 50 && (sibuk || sedangJatuh || sedangDiseret); i++) await tidur(100); return !sedangDiseret; },
+    async ambilAlih() { if (docked) return false; jedaSampai = Infinity; for (let i = 0; i < 50 && (sibuk || sedangJatuh || sedangDiseret); i++) await tidur(100); return !sedangDiseret && !docked; },
     lepas() { jedaSampai = 0; },
     posisi: () => ({ x: px, y: py, w: lebar, h: tinggi }),
     hadap, set: (p) => x()?.set(p), lakukan: (p, ms) => x()?.lakukan(p, ms),
@@ -1219,8 +1336,8 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
   const mulai = () => {
     ukur();
     const [a, b] = batasX();
-    // Mulai di sisi kanan bawah layar agar tidak bertumpukan dengan IXAR Hero di tengah-kiri
-    px = Math.max(a, Math.min(b, document.documentElement.clientWidth - lebar - Math.max(24, document.documentElement.clientWidth * .08)));
+    // Mulai di sisi kanan aman agar tidak menutupi Hero CTAs atau judul section
+    px = Math.max(a, Math.min(b, cariPosisiAmanX(b)));
     py = lantai();
     hadap(true);
     taruh();
@@ -1357,7 +1474,6 @@ const POSE_IXAR_ROLE = {
 };
 
 // ---------- state menu 3 tingkat & sinkronisasi live ----------
-let DATA = null;
 let newsTampil = 6;
 let kategoriTerpilih = 'aktif'; // null | 'aktif' | 'nonaktif' | 'management' (Diklik dulu baru muncul daftar tim/divisi!)
 let timTerpilih = null;      // null | string nama tim/divisi (Diklik dulu baru muncul daftar pemain/anggota!)
@@ -1375,7 +1491,13 @@ const DIVISI_MANAGEMENT_RESMI = [
 function urlMedia(jalur) {
   if (!jalur) return '';
   if (/^(data:image\/|blob:)/i.test(jalur)) return jalur;
-  if (/^https?:/i.test(jalur)) { try { const u = new URL(jalur); return ['admin.reign9.site', 'reign9.site', 'www.reign9.site'].includes(u.hostname) && u.protocol === 'https:' ? u.href : ''; } catch { return ''; } }
+  if (/^https?:/i.test(jalur)) {
+    try {
+      const u = new URL(jalur);
+      if (['admin.reign9.site', 'reign9.site', 'www.reign9.site'].includes(u.hostname) && u.protocol === 'https:') return u.href;
+      return '';
+    } catch { return ''; }
+  }
   const bersih = String(jalur).replace(/^\/+/, '');
   if (window.R9Desain?.mediaPath.test('/' + bersih)) return ADMIN + '/' + bersih;
   if (bersih.startsWith('gambar/roster/') || bersih.startsWith('gambar/news/') || bersih.startsWith('gambar/prestasi/')) {
@@ -1457,7 +1579,7 @@ function renderKartuPemain(p) {
     ? `<div class="kartu-pemain__hero" title="${esc(R9.t('roster.hero'))}">${daftarHero.map((h) => `<span>${esc(h)}</span>`).join('')}</div>`
     : '';
   const infoWaktu = p.periode
-    ? `<div class="kartu-pemain__meta">${esc(R9.t('roster.periode'))}: <strong>${esc(p.periode)}</strong></div>`
+    ? `<div class="kartu-pemain__meta">${esc(R9.t('roster.periode'))}: <strong>${esc(R9.periode(p.periode))}</strong></div>`
     : p.gabung
       ? `<div class="kartu-pemain__meta">${esc(R9.t('roster.gabung'))}: ${esc(R9.tanggal(p.gabung, { month: 'short', year: 'numeric' }))}</div>`
       : '';
@@ -1469,8 +1591,9 @@ function renderKartuPemain(p) {
     ? `<img class="kartu-pemain__foto" src="${esc(sumberFoto)}" data-cadangan-lokal="${esc(cadanganLokal)}" alt="${esc(p.nickname)}" loading="lazy" width="400" height="500" data-pose-cadangan="${esc(poseIxar)}">`
     : `<div class="kartu-pemain__tanpa"><span class="kartu-pemain__ixar" data-ixar="${esc(poseIxar)}" data-ixar-interaktif></span></div>`;
 
+  const detailLabel = R9.t('roster.detailLabel').replace('{nama}', p.nickname || '');
   return `<li id="pemain-${idAman(p.id)}" class="kartu-pemain ${coach ? 'kartu-pemain--coach' : ''}">
-    <div class="kartu-pemain__isi">
+    <div class="kartu-pemain__isi kartu-pemain__tombol" tabindex="0" role="button" data-buka-pemain="${idAman(p.id)}" aria-label="${esc(detailLabel)}">
       <span class="lencana-role">${ikonRole}${esc(roleLabel)}</span>
       <span class="lencana-negara-pojok" title="${esc(namaNegara)}">${benderaSvg}<span>${esc(kodeNegara)}</span></span>
       ${htmlFoto}
@@ -1483,6 +1606,7 @@ function renderKartuPemain(p) {
           ${p.instagram ? `<a class="kartu-pemain__ig" href="https://www.instagram.com/${encodeURIComponent(p.instagram)}/" target="_blank" rel="noopener">IG @${esc(p.instagram)}</a>` : ''}
           ${p.tiktok ? `<a class="kartu-pemain__ig" href="https://www.tiktok.com/@${encodeURIComponent(p.tiktok)}" target="_blank" rel="noopener">TT @${esc(p.tiktok)}</a>` : ''}
         </div>` : ''}
+        <span class="kartu-pemain__lihat" aria-hidden="true">${esc(R9.t('roster.lihatDetail'))} →</span>
       </div>
     </div>
   </li>`;
@@ -1593,6 +1717,70 @@ function gambarHalamanBerita(d) {
   }
 }
 
+let countdownTimer = null;
+function renderCountdown(akan) {
+  const w = $('[data-countdown]');
+  if (!w) return;
+  clearInterval(countdownTimer);
+  const scrimHref = `${PORTAL}#formulir?form=scrim`;
+  if (!akan || !akan.length) {
+    w.hidden = false;
+    w.innerHTML = `
+      <div class="jadwal-countdown__kiri">
+        <span class="jadwal-countdown__tag">${esc(R9.t('jenis.Scrim'))}</span>
+        <strong class="jadwal-countdown__nama">${esc(R9.t('jadwal.ajukanScrim').replace(/\s*→$/, ''))}</strong>
+        <span class="jadwal-countdown__meta">${esc(R9.t('jadwal.scrimTerbukaSub'))}</span>
+      </div>
+      <div class="jadwal-countdown__kanan">
+        <a class="tombol tombol--utama tombol--kecil" href="${esc(scrimHref)}">${esc(R9.t('jadwal.ajukanScrim'))}</a>
+      </div>
+    `;
+    return;
+  }
+  const next = akan[0];
+  const isTurnamen = next.jenis === 'Turnamen';
+  const targetMs = (() => {
+    if (/T\d{2}:\d{2}/.test(String(next.mulai || ''))) return new Date(next.mulai).getTime();
+    const tgl = String(next.mulai || '').slice(0, 10);
+    const jam = /^\d{2}:\d{2}/.test(String(next.waktu || '')) ? next.waktu : '19:00:00';
+    return new Date(`${tgl}T${jam}`).getTime();
+  })();
+  const linkAksi = tautanAman(next.stream) ? { url: tautanAman(next.stream), teks: R9.t('jadwal.tonton') }
+    : tautanAman(next.link) ? { url: tautanAman(next.link), teks: R9.t(isTurnamen ? 'jadwal.infoEksternal' : 'jadwal.daftar') } : null;
+
+  const tulis = () => {
+    const selisih = Math.max(0, targetMs - Date.now());
+    const hari = Math.floor(selisih / 86400000);
+    const jam = Math.floor((selisih % 86400000) / 3600000);
+    const menit = Math.floor((selisih % 3600000) / 60000);
+    const pad = (n) => String(n).padStart(2, '0');
+    const live = selisih <= 0;
+    w.innerHTML = `
+      <div class="jadwal-countdown__kiri">
+        <span class="jadwal-countdown__tag">${esc(R9.t('jadwal.berikutnya'))} · ${isTurnamen
+          ? `<span class="jadwal-countdown__eksternal">${esc(R9.t('jadwal.turnamenEksternal'))}</span>`
+          : esc(R9.t(`jenis.${next.jenis}`))}</span>
+        <strong class="jadwal-countdown__nama">${esc(R9.teks(next.nama))}</strong>
+        <span class="jadwal-countdown__meta">${esc([R9.tanggal(next.mulai), R9.teks(next.tempat)].filter(Boolean).join(' · '))}</span>
+      </div>
+      <div class="jadwal-countdown__kanan">
+        ${live
+          ? `<span class="jadwal-countdown__live">${esc(R9.t('jadwal.hariIni'))}</span>`
+          : `<div class="jadwal-countdown__jam" role="timer" aria-label="${esc(R9.t('jadwal.berikutnya'))}">
+              <div><b>${pad(hari)}</b><span>${esc(R9.t('jadwal.hari'))}</span></div>
+              <div><b>${pad(jam)}</b><span>${esc(R9.t('jadwal.jam'))}</span></div>
+              <div><b>${pad(menit)}</b><span>${esc(R9.t('jadwal.menit'))}</span></div>
+            </div>`}
+        ${linkAksi ? `<a class="tombol tombol--garis tombol--kecil" href="${esc(linkAksi.url)}" target="_blank" rel="noopener">${esc(linkAksi.teks)}</a>` : ''}
+        <a class="tombol tombol--utama tombol--kecil" href="${esc(scrimHref)}">${esc(R9.t('jadwal.ajukanScrim'))}</a>
+      </div>
+    `;
+  };
+  w.hidden = false;
+  tulis();
+  countdownTimer = setInterval(tulis, 15000);
+}
+
 function gambarData() {
   if (DATA?.situs) terapkanSitus(DATA.situs);
   const d = DATA || { pemain: { aktif: [], nonaktif: [] }, event: [], prestasi: [], news: [], ringkas: {} };
@@ -1639,13 +1827,15 @@ function gambarData() {
     idManagement.add(kunci);
     return true;
   });
-  const anggotaAktifTotal = [...aktif]; // Management punya bagian sendiri
+  const sumberWilayah = kategoriTerpilih === 'nonaktif' ? nonaktif : aktif;
   const hitungNegara = {};
-  anggotaAktifTotal.forEach((p) => {
+  sumberWilayah.forEach((p) => {
     const neg = (p.negara || 'ID').toUpperCase();
     hitungNegara[neg] = (hitungNegara[neg] || 0) + 1;
   });
   const daftarNegara = Object.keys(hitungNegara);
+  const elWilayahJudul = $('.wilayah h3');
+  if (elWilayahJudul) elWilayahJudul.textContent = R9.t(kategoriTerpilih === 'nonaktif' ? 'roster.wilayahNonaktif' : 'roster.wilayah');
   const elBenderaWilayah = $('[data-wilayah-bendera]');
   if (elBenderaWilayah) {
     elBenderaWilayah.innerHTML = (daftarNegara.length ? daftarNegara : ['ID', 'MY', 'CN'])
@@ -1654,8 +1844,9 @@ function gambarData() {
   }
   if ($('[data-hitung-negara]')) {
     // bendera sejajar: satu baris chip, tinggi bendera sama (lebar ikut proporsi asli tiap negara)
-    $('[data-hitung-negara]').innerHTML = anggotaAktifTotal.length
-      ? `<span class="wilayah__total"><b>${anggotaAktifTotal.length}</b> ${esc(R9.t('roster.pemain'))}</span><span class="wilayah__chip-baris">` +
+    const jmlWilayah = sumberWilayah.length;
+    $('[data-hitung-negara]').innerHTML = jmlWilayah
+      ? `<span class="wilayah__total"><b>${jmlWilayah}</b> ${esc(jmlWilayah === 1 ? R9.t('roster.pemainTunggal') : R9.t('roster.pemain'))}</span><span class="wilayah__chip-baris">` +
         Object.entries(hitungNegara).sort((a, b) => b[1] - a[1])
           .map(([k, v]) => `<span class="negara-chip"><span class="negara-chip__bendera">${BENDERA[k] || ''}</span><span class="negara-chip__nama">${esc(R9.t(`negara.${k}`))}</span><b>${v}</b></span>`)
           .join('') + '</span>'
@@ -1673,8 +1864,8 @@ function gambarData() {
     const kartu = (kat, titik, jumlahGrup, labelGrup, anggota) => `
       <button type="button" class="kartu-kategori" data-pilih-kategori="${kat}" aria-pressed="${kategoriTerpilih === kat}">
         <span class="kk__kepala"><span class="titik-status${titik}"></span><span class="kk__judul">${esc(R9.t(`roster.kategori.${kat}`))}</span></span>
-        <span class="kk__angka"><b>${anggota}</b> ${esc(R9.t('roster.pemain'))}</span>
-        <span class="kk__meta">${jumlahGrup} ${esc(R9.t(labelGrup))}</span>
+        <span class="kk__angka"><b>${anggota}</b> ${esc(anggota === 1 ? R9.t('roster.pemainTunggal') : R9.t('roster.pemain'))}</span>
+        <span class="kk__meta">${jumlahGrup} ${esc(jumlahGrup === 1 && labelGrup === 'roster.tim' ? R9.t('roster.timTunggal') : R9.t(labelGrup))}</span>
         <span class="kk__sub">${esc(R9.t(`roster.kategori.${kat}Sub`))}</span>
         <svg class="kk__panah" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
       </button>`;
@@ -1713,7 +1904,7 @@ function gambarData() {
         elWadahAnggota.hidden = true;
         elPetunjuk.hidden = true;
       } else {
-        elTimWadah.innerHTML = `<div class="roster__tim-daftar" role="group">
+        elTimWadah.innerHTML = `<div class="roster__tim-daftar" role="group" aria-label="${esc(R9.t('roster.timDaftarLabel'))}">
           ${daftarNamaTim.map((nama) => {
             const anggota = mapSekarang.get(nama) || [];
             const label = R9.t(`kelompok.${nama}`) !== `kelompok.${nama}` ? R9.t(`kelompok.${nama}`) : nama;
@@ -1722,7 +1913,7 @@ function gambarData() {
             return `<button type="button" class="kartu-tim" data-pilih-tim="${esc(nama)}" aria-pressed="${timTerpilih === nama}">
               <div class="kartu-tim__atas">
                 <span class="kartu-tim__nama">${esc(label)}</span>
-                <span class="kartu-tim__jumlah">${anggota.length} ${esc(R9.t('roster.pemain'))}</span>
+                <span class="kartu-tim__jumlah">${anggota.length} ${esc(anggota.length === 1 ? R9.t('roster.pemainTunggal') : R9.t('roster.pemain'))}</span>
               </div>
               ${desk ? `<p class="kartu-tim__sub">${esc(desk)}</p>` : ''}
               ${negaraUnik.length ? `<div class="kartu-tim__bendera">${negaraUnik.map((k) => BENDERA[k] || '').join('')}</div>` : ''}
@@ -1744,7 +1935,7 @@ function gambarData() {
           elWadahAnggota.innerHTML = `<section class="kelompok-roster" aria-label="${esc(label)}">
             <div class="kelompok-roster__kepala">
               <h3 class="kelompok-roster__judul">${esc(label)}</h3>
-              <span class="kelompok-roster__jumlah">${anggota.length} ${esc(R9.t('roster.pemain'))}</span>
+              <span class="kelompok-roster__jumlah">${anggota.length} ${esc(anggota.length === 1 ? R9.t('roster.pemainTunggal') : R9.t('roster.pemain'))}</span>
             </div>
             ${anggota.length
               ? `<ul class="roster__grid">${anggota.map(renderKartuPemain).join('')}</ul>`
@@ -1756,7 +1947,7 @@ function gambarData() {
     }
   }
 
-  // 3. Jadwal Event & Prestasi
+  // 3. Jadwal Event, Next Match Countdown, & Prestasi
   const kartuEvent = (v) => `<li class="event">
     <div class="event__tgl"><b>${new Date(`${v.mulai}T00:00:00`).getDate()}</b><span>${esc(R9.tanggal(v.mulai, { month: 'short', year: '2-digit' }))}</span></div>
     <div>
@@ -1765,13 +1956,14 @@ function gambarData() {
       ${R9.teks(v.keterangan) ? `<p>${esc(R9.teks(v.keterangan))}</p>` : ''}
       ${R9.teks(v.hasil) || v.hadiah ? `<p class="event__meta">${R9.teks(v.hasil) ? `${esc(R9.t('jadwal.hasil'))}: <strong>${esc(R9.teks(v.hasil))}</strong>` : ''}${v.hadiah ? ` · ${esc(R9.t('jadwal.hadiah'))}: <strong>${esc(R9.rupiah(v.hadiah))}</strong>` : ''}</p>` : ''}
       ${(tautanAman(v.link) || tautanAman(v.stream)) ? `<div class="event__aksi">
-        ${tautanAman(v.link) ? `<a href="${esc(tautanAman(v.link))}" target="_blank" rel="noopener">${esc(R9.t('jadwal.daftar'))}</a>` : ''}
+        ${tautanAman(v.link) ? `<a href="${esc(tautanAman(v.link))}" target="_blank" rel="noopener">${esc(R9.t(v.jenis === 'Turnamen' ? 'jadwal.infoEksternal' : 'jadwal.daftar'))}</a>` : ''}
         ${tautanAman(v.stream) ? `<a href="${esc(tautanAman(v.stream))}" target="_blank" rel="noopener">${esc(R9.t('jadwal.tonton'))}</a>` : ''}
       </div>` : ''}
     </div>
   </li>`;
 
-  const ev = d.event || [], akan = ev.filter((v) => (v.selesai || v.mulai) >= hariIni()), lewat = ev.filter((v) => (v.selesai || v.mulai) < hariIni()).reverse();
+  const ev = d.event || [], akan = ev.filter((v) => (v.selesai || v.mulai) >= hariIni()).sort((a, b) => (a.mulai > b.mulai ? 1 : a.mulai < b.mulai ? -1 : 0)), lewat = ev.filter((v) => (v.selesai || v.mulai) < hariIni()).reverse();
+  renderCountdown(akan);
   if ($('[data-event-akan]')) $('[data-event-akan]').innerHTML = akan.map(kartuEvent).join('');
   if ($('[data-event-kosong]')) $('[data-event-kosong]').hidden = akan.length > 0;
   if ($('[data-event-lewat]')) $('[data-event-lewat]').innerHTML = lewat.slice(0, 8).map(kartuEvent).join('');
@@ -1818,6 +2010,128 @@ $('[data-roster-tim-wadah]')?.addEventListener('click', (e) => {
 });
 
 $('[data-news-lebih]')?.addEventListener('click', () => { newsTampil += 6; gambarData(); });
+
+// Modal Detail Pemain (W5): portrait, role, squad, negara, hero pool, era/join date, sosmed, & prestasi
+function cariPemainById(id) {
+  const s = String(id);
+  const utama = kategoriTerpilih === 'nonaktif' ? (DATA?.pemain?.nonaktif || []) : (DATA?.pemain?.aktif || []);
+  const cadangan = [
+    ...(DATA?.pemain?.aktif || []),
+    ...(DATA?.pemain?.nonaktif || []),
+    ...(DATA?.pemain?.management || []),
+    ...(DATA?.pemain?.kompetitif || []),
+  ];
+  return utama.find((x) => String(x.id) === s) || cadangan.find((x) => String(x.id) === s) || null;
+}
+
+function bukaModalPemain(id) {
+  const p = cariPemainById(id);
+  if (!p) return;
+  let dlg = $('[data-modal-pemain]');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.className = 'modal-pemain';
+    dlg.setAttribute('data-modal-pemain', '');
+    dlg.setAttribute('aria-labelledby', 'judul-modal-pemain');
+    document.body.append(dlg);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+  const coach = apakahManagement(p);
+  const isNonaktif = (DATA?.pemain?.nonaktif || []).some((x) => String(x.id) === String(p.id)) && !(DATA?.pemain?.aktif || []).some((x) => String(x.id) === String(p.id));
+  const statusKey = coach ? 'roster.statusMgmt' : (isNonaktif ? 'roster.statusNonaktif' : 'roster.statusAktif');
+  const skuadRaw = namaTimPemain(p, coach ? 'management' : (isNonaktif ? 'nonaktif' : 'aktif'));
+  const skuadLabel = R9.t(`kelompok.${skuadRaw}`) !== `kelompok.${skuadRaw}` ? R9.t(`kelompok.${skuadRaw}`) : skuadRaw;
+  const roleKamus = p.role ? R9.t(`role.${p.role}`) : '';
+  const roleLabel = p.role ? (roleKamus !== `role.${p.role}` ? roleKamus : p.role) : (coach ? R9.t('roster.coach') : R9.t('roster.player'));
+  const ikonRole = IKON_ROLE[coach ? 'Coach' : p.role] || '';
+  const kodeNegara = (p.negara || 'ID').toUpperCase();
+  const benderaSvg = BENDERA[kodeNegara] || '';
+  const namaNegara = R9.t(`negara.${kodeNegara}`);
+  const poseIxar = p.poseIxar || POSE_IXAR_ROLE[p.role] || (coach ? 'manajer' : 'pedang');
+  const daftarHero = Array.isArray(p.hero)
+    ? p.hero
+    : (typeof p.hero === 'string' && p.hero.trim() ? p.hero.split(',').map((x) => x.trim()).filter(Boolean) : []);
+  const prestasiMap = new Map((DATA?.prestasi || []).map((t) => [t.id, t]));
+  const daftarJuara = (p.turnamen || []).map((tid) => prestasiMap.get(tid)).filter((t) => t && t.juara > 0);
+  const sumberFoto = urlMedia(p.foto);
+  const cadanganLokal = p.foto && !/^(https?:|data:|blob:)/i.test(p.foto) ? String(p.foto).replace(/^\/+/, '') : '';
+  const waktuLabel = p.periode ? R9.t('roster.periode') : R9.t('roster.gabung');
+  const waktuVal = p.periode ? R9.periode(p.periode) : (p.gabung ? R9.tanggal(p.gabung) : '');
+
+  dlg.innerHTML = `
+    <div class="modal-pemain__bungkus">
+      <div class="modal-pemain__potret">
+        ${sumberFoto
+          ? `<img class="modal-pemain__foto" src="${esc(sumberFoto)}" data-cadangan-lokal="${esc(cadanganLokal)}" alt="${esc(p.nickname)}" width="400" height="500">`
+          : `<div class="modal-pemain__tanpa"><span class="kartu-pemain__ixar" data-ixar="${esc(poseIxar)}" data-ixar-interaktif></span></div>`}
+      </div>
+      <div class="modal-pemain__isi">
+        <div class="modal-pemain__atas">
+          <div class="modal-pemain__lencana-baris">
+            <span class="modal-pemain__status">${esc(R9.t(statusKey))}</span>
+            <span class="modal-pemain__role-pill">${ikonRole}${esc(roleLabel)}</span>
+          </div>
+          <button type="button" class="modal-pemain__tutup" data-tutup-pemain aria-label="${esc(R9.t('news.tutup'))}">✕</button>
+        </div>
+        <h3 id="judul-modal-pemain" class="modal-pemain__nama">${esc(p.nickname)}</h3>
+        <dl class="modal-pemain__fakta">
+          <div><dt>${esc(R9.t('roster.skuad'))}</dt><dd>${esc(skuadLabel)}</dd></div>
+          <div><dt>${esc(R9.t('roster.negara'))}</dt><dd class="modal-pemain__neg">${benderaSvg}<span>${esc(namaNegara)}</span></dd></div>
+          ${waktuVal ? `<div><dt>${esc(waktuLabel)}</dt><dd>${esc(waktuVal)}</dd></div>` : ''}
+        </dl>
+        <div class="modal-pemain__blok">
+          <h4>${esc(R9.t('roster.hero'))}</h4>
+          ${daftarHero.length
+            ? `<div class="modal-pemain__hero">${daftarHero.map((h) => `<span>${esc(h)}</span>`).join('')}</div>`
+            : `<p class="modal-pemain__kosong">${esc(R9.t('roster.tidakAdaHero'))}</p>`}
+        </div>
+        ${(p.instagram || p.tiktok) ? `<div class="modal-pemain__blok">
+          <h4>${esc(R9.t('roster.sosmed'))}</h4>
+          <div class="modal-pemain__sosmed">
+            ${p.instagram ? `<a class="tombol tombol--garis tombol--kecil" href="https://www.instagram.com/${encodeURIComponent(p.instagram)}/" target="_blank" rel="noopener">Instagram @${esc(p.instagram)}</a>` : ''}
+            ${p.tiktok ? `<a class="tombol tombol--garis tombol--kecil" href="https://www.tiktok.com/@${encodeURIComponent(p.tiktok)}" target="_blank" rel="noopener">TikTok @${esc(p.tiktok)}</a>` : ''}
+          </div>
+        </div>` : ''}
+        ${daftarJuara.length ? `<div class="modal-pemain__blok">
+          <h4>${esc(R9.t('roster.juara'))}</h4>
+          <ul class="modal-pemain__juara">${daftarJuara.map((t) => `<li><a href="news.html?id=t${idAman(t.id)}">${TROFI_SVG} <strong>${esc(R9.teks(t.peringkat))}</strong> · ${esc(R9.teks(t.turnamen))} <small>${esc(R9.tanggal(t.tanggal, { month: 'short', year: 'numeric' }))}</small></a></li>`).join('')}</ul>
+        </div>` : ''}
+      </div>
+    </div>
+  `;
+  const img = $('.modal-pemain__foto', dlg);
+  if (img) {
+    img.addEventListener('error', () => {
+      const lokal = img.dataset.cadanganLokal;
+      if (lokal && img.getAttribute('src') !== lokal) { img.dataset.cadanganLokal = ''; img.src = lokal; return; }
+      const box = document.createElement('div');
+      box.className = 'modal-pemain__tanpa';
+      box.innerHTML = `<span class="kartu-pemain__ixar" data-ixar="${esc(poseIxar)}" data-ixar-interaktif></span>`;
+      img.replaceWith(box);
+      const ix = $('[data-ixar]', box);
+      if (ix) window.IXAR?.pasang(ix);
+    });
+  }
+  $$('[data-ixar]', dlg).forEach((el) => window.IXAR?.pasang(el));
+  $('[data-tutup-pemain]', dlg)?.addEventListener('click', () => dlg.close());
+  dlg.showModal();
+}
+
+$('[data-modal-pemain]')?.addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.close();
+});
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a, button:not([data-buka-pemain])')) return;
+  const k = e.target.closest('[data-buka-pemain]');
+  if (k) bukaModalPemain(k.dataset.bukaPemain);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  if (e.target.closest('a, button:not([data-buka-pemain])')) return;
+  const k = e.target.closest('[data-buka-pemain]');
+  if (k) { e.preventDefault(); bukaModalPemain(k.dataset.bukaPemain); }
+});
 
 // Buka Popup Detail Prestasi (Konsep modal dokumentasi khusus Prestasi)
 document.addEventListener('click', (e) => {
@@ -1941,19 +2255,67 @@ gambarData();
 (() => {
   const form = $('.kontak__form'), info = $('.kontak__info');
   if (!form) return;
+  const aturan = {
+    nama: { cek: (v) => v.trim().length > 0, errId: 'kontak-err-nama', kunci: 'kontak.errNama' },
+    email: { cek: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), errId: 'kontak-err-email', kunci: 'kontak.errEmail' },
+    pesan: { cek: (v) => v.trim().length > 0, errId: 'kontak-err-pesan', kunci: 'kontak.errPesan' },
+  };
+  const validasiField = (nama, paksa = false) => {
+    const el = form.elements[nama], cfg = aturan[nama];
+    if (!el || !cfg) return true;
+    const errEl = document.getElementById(cfg.errId);
+    const ok = cfg.cek(el.value || '');
+    if (!paksa && el.dataset.tersentuh !== '1') return ok;
+    el.setAttribute('aria-invalid', String(!ok));
+    if (ok) {
+      el.removeAttribute('aria-describedby');
+      if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+    } else {
+      el.setAttribute('aria-describedby', cfg.errId);
+      if (errEl) { errEl.textContent = R9.t(cfg.kunci); errEl.hidden = false; }
+    }
+    return ok;
+  };
+  for (const nama of Object.keys(aturan)) {
+    const el = form.elements[nama];
+    if (!el) continue;
+    el.addEventListener('blur', () => { el.dataset.tersentuh = '1'; validasiField(nama, true); });
+    el.addEventListener('input', () => { if (el.dataset.tersentuh === '1' || el.getAttribute('aria-invalid') === 'true') validasiField(nama, true); });
+  }
+  document.addEventListener('r9:bahasa', () => {
+    for (const nama of Object.keys(aturan)) {
+      const el = form.elements[nama];
+      if (el?.getAttribute('aria-invalid') === 'true') validasiField(nama, true);
+    }
+  });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    let semuaOk = true;
+    for (const nama of Object.keys(aturan)) {
+      const el = form.elements[nama];
+      if (el) el.dataset.tersentuh = '1';
+      if (!validasiField(nama, true)) semuaOk = false;
+    }
     const d = Object.fromEntries(new FormData(form));
-    if (!d.nama.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || !d.pesan.trim()) {
+    if (!semuaOk) {
       info.textContent = R9.t('kontak.lengkapi');
       window.R9IxarUtama?.peragakanPose('kaget', 1200);
+      const pertama = $('[aria-invalid="true"]', form);
+      pertama?.focus();
       return;
     }
     const tombol = $('button[type=submit]', form); tombol.disabled = true;
     try {
       const r = await fetch(`${ADMIN}/api/kontak`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, bahasa: R9.bahasa }) });
       if (!r.ok) throw new Error();
-      info.textContent = R9.t('kontak.terkirim'); form.reset(); window.R9IxarUtama?.peragakanPose('menang', 2200);
+      info.textContent = R9.t('kontak.terkirim');
+      form.reset();
+      for (const nama of Object.keys(aturan)) {
+        const el = form.elements[nama], errEl = document.getElementById(aturan[nama].errId);
+        if (el) { delete el.dataset.tersentuh; el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+        if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
+      }
+      window.R9IxarUtama?.peragakanPose('menang', 2200);
     } catch (err) {
       info.textContent = R9.t('kontak.gagal');
       location.href = `mailto:reign9intl@reign9.site?cc=reignnine2@gmail.com&subject=${encodeURIComponent(`[R9 Contact] ${d.keperluan} - ${d.nama}`)}&body=${encodeURIComponent(`${d.pesan}\n\n${d.nama} <${d.email}>`)}`;

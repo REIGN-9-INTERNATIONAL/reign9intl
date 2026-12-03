@@ -33,6 +33,15 @@
   // Management: nama & foto pengurus per divisi (jobdesc cuma di admin)
   const DIVISI_MIRIP = /^(media and publication|media & publication|hr & community|hr and community|secretariat|bizdev|business development|competitive( division)?|community leader)$/i;
   const DIVISI_WEB = [['Community Leader', 1], ['Competitive', 2], ['Media and Publication', 3], ['HR & Community', 4], ['Secretariat', 5], ['BizDev', 6]];
+  const labelJumlahAnggota = (jml) => `${jml} ${esc(jml === 1 ? R9.t('roster.pemainTunggal') : R9.t('roster.pemain'))}`;
+  let mgmtMemoHtml = '';
+  function tampilkanDivisiTerlihat(wadah) {
+    if (!wadah) return;
+    for (const sec of $$('.mgmt__divisi', wadah)) {
+      const r = sec.getBoundingClientRect();
+      if (r.top < innerHeight) sec.classList.add('tampil');
+    }
+  }
   function management(d) {
     const w = $('[data-management]'); if (!w) return;
     const orang = (d.pemain?.aktif || []).filter((p) => apakahManagement(p) || /community leader/i.test(`${p.kelompok} ${p.role}`));
@@ -45,19 +54,26 @@
     const urut = [...DIVISI_WEB.map(([k]) => k), ...[...grup.keys()].filter((k) => !DIVISI_WEB.some(([x]) => x === k))];
     w.closest('section').hidden = !urut.length;
     let n = 0;
-    w.innerHTML = urut.map((k, i) => {
+    const html = urut.map((k, i) => {
       const no = DIVISI_WEB.find(([x]) => x === k)?.[1], nama = no ? R9.t(`mgmt.${no}.nama`) : (R9.t(`kelompok.${k}`) !== `kelompok.${k}` ? R9.t(`kelompok.${k}`) : k);
       const daftar = grup.get(k) || [];
       return `<section class="mgmt__divisi"><div class="mgmt__kepala"><span class="mgmt__no">${String(i + 1).padStart(2, '0')}</span><h3 class="mgmt__nama">${esc(nama)}</h3>
-        <span class="mgmt__jumlah">${daftar.length ? `${daftar.length} ${esc(R9.t('roster.pemain'))}` : esc(R9.t('mgmt.segera'))}</span></div>
+        <span class="mgmt__jumlah">${daftar.length ? labelJumlahAnggota(daftar.length) : esc(R9.t('mgmt.segera'))}</span></div>
         <ul class="mgmt__orang">${daftar.length ? '' : `<li class="orang orang--kosong" style="--i:${n++}"><div class="orang__bingkai"><div class="orang__ixar"><span data-ixar="diam" data-ixar-interaktif aria-hidden="true"></span></div></div><span class="orang__nama">${esc(R9.t('mgmt.segera'))}</span></li>`}${daftar.map((p) => `<li class="orang" style="--i:${n++}">
           <div class="orang__bingkai">${p.foto ? `<img src="${esc(urlMedia(p.foto))}" alt="${esc(p.nickname)}" loading="lazy" width="400" height="500">`
             : `<div class="orang__ixar"><span data-ixar="manajer" data-ixar-interaktif aria-hidden="true"></span></div>`}</div>
           <span class="orang__nama">${esc(p.nickname)}</span>${p.role && !DIVISI_MIRIP.test(p.role) ? `<span class="orang__peran">${esc(R9.t(`role.${p.role}`) !== `role.${p.role}` ? R9.t(`role.${p.role}`) : p.role)}</span>` : ''}</li>`).join('')}</ul></section>`;
     }).join('');
+    if (html === mgmtMemoHtml) {
+      tampilkanDivisiTerlihat(w);
+      return;
+    }
+    mgmtMemoHtml = html;
+    w.innerHTML = html;
     // foto gagal dimuat → IXAR (rasio tetap 4:5)
     $$('.orang__bingkai img', w).forEach((img) => img.addEventListener('error', () => { img.outerHTML = '<div class="orang__ixar"><span data-ixar="manajer" data-ixar-interaktif aria-hidden="true"></span></div>'; }, { once: true }));
     $$('[data-ixar]', w).forEach((el) => window.IXAR?.pasang(el));
+    tampilkanDivisiTerlihat(w);
   }
   function news(d) {
     const w = $('[data-news]'); if (!w || $('[data-artikel-berita]')) return;
@@ -223,14 +239,19 @@
   const gerakBolehWeb = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = gerakBolehWeb && 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('tampil'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 }) : null;
   function pasangGerak() {
-    if (!io) return;
     for (const el of $$(GERAK)) {
-      if (el.dataset.gerak) continue;
+      if (el.dataset.gerak) {
+        if (!el.classList.contains('tampil') && el.getBoundingClientRect().top < innerHeight) {
+          el.classList.add('tampil');
+          io?.unobserve(el);
+        }
+        continue;
+      }
       el.dataset.gerak = '1';
       const saudara = [...el.parentElement.children].filter((x) => x.matches(GERAK));
       el.style.setProperty('--urut', String(Math.min(saudara.indexOf(el), 7)));
       const r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) { el.classList.add('tampil'); continue; } // yang udah kelihatan langsung tampil
+      if (!io || r.top < innerHeight) { el.classList.add('tampil'); continue; } // yang terlihat atau di atas viewport langsung tampil
       io.observe(el);
     }
   }
@@ -242,7 +263,13 @@
   }), { rootMargin: '-45% 0px -50% 0px' }) : null;
   if (pengintai) $$('main > section[id]').forEach((sec) => pengintai.observe(sec));
   const atas = $('.atas'); let tadiTurun = false;
-  addEventListener('scroll', () => { const turun = scrollY > 24; if (turun !== tadiTurun) { atas?.classList.toggle('atas--turun', turun); tadiTurun = turun; } }, { passive: true });
+  addEventListener('scroll', () => {
+    const turun = scrollY > 24;
+    if (turun !== tadiTurun) { atas?.classList.toggle('atas--turun', turun); tadiTurun = turun; }
+    for (const divisi of $$('.mgmt__divisi:not(.tampil)')) {
+      if (divisi.getBoundingClientRect().top < innerHeight) { divisi.classList.add('tampil'); io?.unobserve(divisi); }
+    }
+  }, { passive: true });
 
   const asli = gambarData;
   gambarData = function () { asli(); try { gambarBaru(); pasangGerak(); } catch (e) { console.error(e); } };
