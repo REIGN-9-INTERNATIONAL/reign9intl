@@ -1404,6 +1404,7 @@ function apakahManagement(p) {
   if (!p) return false;
   if (p.status === 'management' || p.status === 'kompetitif') return true;
   const kel = String(p.kelompok || p.divisi || '').trim();
+  if (/community leader/i.test(`${kel} ${p.role || ''}`)) return true;
   if ([...DIVISI_MANAGEMENT_RESMI, 'Competitive Division', 'Coaching & Staff', 'Man Behind the Match', 'Management', 'Media & Publication'].includes(kel)) return true;
   return p.jenis === 'coach' || ['Pelatih', 'Manajer', 'Analis', 'Konten', 'Media and Publication', 'HR & Community', 'Secretariat', 'BizDev'].includes(p.role);
 }
@@ -1414,6 +1415,7 @@ function namaTimPemain(p, status = 'aktif') {
   const div = String(p.divisi || '').trim();
 
   if (status === 'management' || status === 'kompetitif') {
+    if (/community leader/i.test(`${kel} ${p.role || ''}`)) return 'Community Leader';
     if (['Competitive', 'Competitive Division', 'Coaching & Staff', 'Man Behind the Match'].includes(kel)) return 'Competitive';
     if (['Media and Publication', 'Media & Publication'].includes(kel)) return 'Media and Publication';
     if (['HR & Community', 'HR and Community'].includes(kel)) return 'HR & Community';

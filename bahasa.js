@@ -186,6 +186,7 @@ window.R9_KAMUS = {
   'kelompok.HR & Community': { id: 'HR & Community', en: 'HR & Community', zh: 'HR & Community · 人事与社区部' },
   'kelompok.Secretariat': { id: 'Secretariat', en: 'Secretariat', zh: 'Secretariat · 秘书处' },
   'kelompok.BizDev': { id: 'BizDev', en: 'BizDev', zh: 'BizDev · 商务拓展部' },
+  'kelompok.Community Leader': { id: 'Community Leader', en: 'Community Leader', zh: '社区负责人' },
   'kelompok.R9 Genesis (2025)': { id: 'R9 Genesis (2025)', en: 'R9 Genesis (2025)', zh: 'R9 创世初代队 (2025)' },
   'kelompok.R9 Valkyrie': { id: 'R9 Valkyrie', en: 'R9 Valkyrie', zh: 'R9 女武神分队' },
   'kelompok.Legacy Squad': { id: 'R9 Legacy Squad', en: 'R9 Legacy Squad', zh: 'R9 历届荣誉分队' },
@@ -228,6 +229,7 @@ window.R9_KAMUS = {
   'role.Cadangan': { id: 'Substitute', en: 'Substitute', zh: '替补' },
   'role.Analis': { id: 'Analyst', en: 'Analyst', zh: '分析师' },
   'role.Konten': { id: 'Media & Publication', en: 'Media & Publication', zh: '媒体与内容' },
+  'role.Community Leader': { id: 'Community Leader', en: 'Community Leader', zh: '社区负责人' },
 
   // ---------- schedule ----------
   'jadwal.judul': { id: 'Match <span class="aksen-merah">Schedule</span>', en: 'Match <span class="aksen-merah">Schedule</span>', zh: '赛事与<span class="aksen-merah">赛程</span>' },
