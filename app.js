@@ -1704,6 +1704,16 @@ function gambarHalamanBerita(d) {
 
   $('[data-salin-berita]', wadahUtama)?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
+    const judul = R9.teks(artikel.judul) || document.title;
+    const ringkas = R9.teks(artikel.ringkas) || 'Reign 9 International';
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: judul, text: ringkas, url: location.href });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
     try { await navigator.clipboard.writeText(location.href); } catch (err) {}
     btn.textContent = R9.t('news.tersalin');
     setTimeout(() => { btn.textContent = R9.t('news.bagikan'); }, 1800);
