@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-05T09:20:29.337Z",
+ "diperbarui": "2026-12-05T09:21:05.346Z",
  "pemain": {
   "aktif": [
    {
@@ -1569,8 +1569,8 @@
  "produk": [],
  "cuitan": [],
  "eventToken80": {
-  "eventAkhir": "2026-12-09T04:52:30.786Z",
-  "eventAktif": true,
+  "eventAkhir": "2026-12-05T09:20:58.329Z",
+  "eventAktif": false,
   "rewardToken": 80,
   "rewardJenis": "token",
   "rewardNominal": "80",
@@ -1581,10 +1581,10 @@
     "id": "ev_utama",
     "judul": "Event Quiz 80 Token HoK",
     "deskripsi": "Skor tertinggi H+5 · Selesaikan 5/5 lane (10 soal/quiz)",
-    "eventAkhir": "2026-12-09T04:52:30.786Z",
-    "akhirSql": "2026-12-09 04:52:30",
-    "aktif": true,
-    "eventAktif": true,
+    "eventAkhir": "2026-12-05T09:20:58.329Z",
+    "akhirSql": "2026-12-05 09:20:58",
+    "aktif": false,
+    "eventAktif": false,
     "rewardToken": 80,
     "rewardJenis": "token",
     "rewardNominal": "80",
