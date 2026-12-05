@@ -230,9 +230,121 @@
   });
   $('[data-baca]')?.addEventListener('close', () => $$('.juara-daftar--dialog').forEach((x) => x.remove()));
 
+  // strip event berjalan di atas Schedule (quiz 80 token live, turnamen internal buka, atau pemenang terbaru)
+  let liveTimer = null;
+  function formatSisaMs(ms) {
+    const tot = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(tot / 86400);
+    const j = Math.floor((tot % 86400) / 3600);
+    const m = Math.floor((tot % 3600) / 60);
+    const d = tot % 60;
+    const p = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${h}d ${p(j)}:${p(m)}:${p(d)}` : `${p(j)}:${p(m)}:${p(d)}`;
+  }
+  function liveStrip(d) {
+    const w = $('[data-live-strip]'); if (!w) return;
+    clearInterval(liveTimer);
+    const ev = d.eventToken80;
+    const akhirMs = ev?.eventAkhir ? new Date(ev.eventAkhir).getTime() : 0;
+    const evAktif = Boolean(ev?.eventAktif && akhirMs > Date.now());
+    const buka = (d.kompetisi || []).find((k) => k.status === 'buka');
+    const pemenang = ev?.pemenangTerbaru || (d.pemenangQuiz || [])[0] || null;
+
+    if (evAktif) {
+      const tok = ev.rewardToken || 80;
+      const lbl = ev.rewardLabel || `${tok} Token`;
+      const ikonMap = { token: 'gambar/hok-token.png', epic: 'gambar/hok-epic.png', legend: 'gambar/hok-legend.png', flawless: 'gambar/hok-flawless.png' };
+      const ikonSrc = ikonMap[ev.rewardJenis] || 'gambar/hok-token.png';
+      const judul = ev.rewardJenis && ev.rewardJenis !== 'token'
+        ? `Academy Quiz · ${lbl} Honor of Kings`
+        : ganti(R9.t('live.judul80'), { tok });
+      w.hidden = false;
+      w.innerHTML = `<div class="live-strip__isi">
+        <div class="live-strip__kiri">
+          <span class="live-strip__lencana"><i aria-hidden="true"></i> ${esc(R9.t('live.tagEvent'))}</span>
+          <img src="${esc(ikonSrc)}" alt="" width="24" height="24" style="object-fit:contain;flex:none">
+          <strong class="live-strip__judul">${esc(judul)}</strong>
+        </div>
+        <div class="live-strip__kanan">
+          <span class="live-strip__timer" role="timer" aria-live="off">${esc(R9.t('live.sisaWaktu'))} <b data-live-detik>${esc(formatSisaMs(akhirMs - Date.now()))}</b></span>
+          <a class="tombol tombol--utama tombol--kecil live-strip__cta" href="${PORTAL}#akademi/quiz" data-akun-link>${esc(R9.t('live.ctaQuiz'))}</a>
+        </div>
+      </div>`;
+      const elDetik = $('[data-live-detik]', w);
+      liveTimer = setInterval(() => {
+        const sisa = akhirMs - Date.now();
+        if (sisa <= 0) { clearInterval(liveTimer); liveStrip({ ...d, eventToken80: { ...ev, eventAktif: false } }); return; }
+        if (elDetik) elDetik.textContent = formatSisaMs(sisa);
+      }, 1000);
+      return;
+    }
+
+    if (buka) {
+      w.hidden = false;
+      w.innerHTML = `<div class="live-strip__isi">
+        <div class="live-strip__kiri">
+          <span class="live-strip__lencana live-strip__lencana--turnamen"><i aria-hidden="true"></i> ${esc(R9.t('live.tagTurnamen'))}</span>
+          <strong class="live-strip__judul">${esc(ganti(R9.t('live.judulTurnamen'), { nama: R9.teks(buka.nama), terisi: buka.terisi ?? 0, slot: buka.slot ?? 0 }))}</strong>
+        </div>
+        <div class="live-strip__kanan">
+          <span class="live-strip__meta">${esc(R9.tanggal(buka.tanggal))}${buka.hadiah ? ` · ${esc(R9.rupiah(buka.hadiah))}` : ''}</span>
+          <a class="tombol tombol--utama tombol--kecil live-strip__cta" href="${PORTAL}#turnamen/${idAman(buka.id) || buka.id}" data-akun-link>${esc(R9.t('live.ctaDaftar'))}</a>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (pemenang) {
+      w.hidden = false;
+      w.innerHTML = `<div class="live-strip__isi">
+        <div class="live-strip__kiri">
+          <span class="live-strip__lencana live-strip__lencana--pemenang">${TROFI_SVG} ${esc(R9.t('live.tagPemenang'))}</span>
+          <strong class="live-strip__judul">${esc(ganti(R9.t('live.judulPemenang'), { ign: pemenang.ign || 'Player', hadiah: pemenang.hadiah || '80 Token HoK', skor: pemenang.skor ?? 100 }))}</strong>
+        </div>
+        <div class="live-strip__kanan">
+          <a class="tombol tombol--garis tombol--kecil live-strip__cta" href="${PORTAL}#akademi/quiz" data-akun-link>${esc(R9.t('live.ctaPortal'))}</a>
+        </div>
+      </div>`;
+      return;
+    }
+
+    w.hidden = true;
+    w.innerHTML = '';
+  }
+
+  // turnamen internal dengan pendaftaran terbuka ikut tampil di kolom Upcoming & Live (#schedule)
+  function kompetisiTerbuka(d) {
+    const w = $('[data-event-akan]'); if (!w) return;
+    $$('.event--kompetisi', w).forEach((el) => el.remove());
+    const buka = (d.kompetisi || []).filter((k) => k.status === 'buka');
+    if (buka.length) {
+      const html = buka.map((k) => {
+        const dt = k.tanggal ? new Date(`${String(k.tanggal).slice(0, 10)}T00:00:00`) : new Date();
+        const tglAngka = Number.isNaN(dt.getTime()) ? '!' : dt.getDate();
+        const tglBln = k.tanggal ? R9.tanggal(k.tanggal, { month: 'short', year: '2-digit' }) : R9.t('jadwal.segera');
+        const fmt = k.format === 'solo' ? R9.t('jadwal.formatSolo') : R9.t('jadwal.formatTim');
+        const slotTxt = ganti(R9.t('jadwal.slotTerisi'), { terisi: k.terisi ?? 0, slot: k.slot ?? 0 });
+        const ket = R9.teks(k.keterangan);
+        return `<li class="event event--kompetisi">
+          <div class="event__tgl"><b>${esc(tglAngka)}</b><span>${esc(tglBln)}</span></div>
+          <div>
+            <p class="event__nama">${esc(R9.teks(k.nama))} <span class="event__skor event__skor--buka">${esc(R9.t('live.tagTurnamen'))}</span></p>
+            <p class="event__meta">${esc([R9.t('jadwal.kompetisiBuka'), fmt, slotTxt].filter(Boolean).join(' · '))}</p>
+            ${ket ? `<p>${esc(ket)}</p>` : ''}
+            ${k.hadiah ? `<p class="event__meta">${esc(R9.t('jadwal.hadiah'))}: <strong>${esc(R9.rupiah(k.hadiah))}</strong></p>` : ''}
+            <div class="event__aksi"><a href="${PORTAL}#turnamen/${idAman(k.id) || k.id}" data-akun-link>${esc(R9.t('live.ctaDaftar'))}</a></div>
+          </div>
+        </li>`;
+      }).join('');
+      w.insertAdjacentHTML('afterbegin', html);
+    }
+    const kosong = $('[data-event-kosong]');
+    if (kosong) kosong.hidden = w.children.length > 0;
+  }
+
   function gambarBaru() {
     const d = DATA || {};
-    akunLink(); management(d); news(d); artikelTurnamen(d); prestasiTotal(d); bracketWeb(d); rosterJuara(d); creator(d); galeri(d); jersey(d); produkWeb(d); sponsor(d);
+    liveStrip(d); kompetisiTerbuka(d); akunLink(); management(d); news(d); artikelTurnamen(d); prestasiTotal(d); bracketWeb(d); rosterJuara(d); creator(d); galeri(d); jersey(d); produkWeb(d); sponsor(d);
   }
   // ---------- gerak: muncul saat di-scroll, garis judul memanjang, menu nandain bagian yang lagi dibaca ----------
   const GERAK = '.produk-web__kartu, .bracket-web, .kepala-bagian, .kartu-pemain, .berita, .daftar-prestasi > li, .daftar-event > li, .mgmt__divisi, .creator-kartu, .galeri__grid figure, .sponsor-slot, .jersey, .shop, .ethos__pilar li, .fakta > *, .podium, .kartu-champion, .wilayah, .roster__kategori, .roster__tim-daftar, .kontak__isi > *, .kenal__isi > *, .banner__isi > *, .pfp__isi > *, .artikel-berita__badan > *';
