@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-05T01:30:30.684Z",
+ "diperbarui": "2026-12-05T09:20:27.829Z",
  "pemain": {
   "aktif": [
    {
@@ -1539,9 +1539,86 @@
  "galeri": [],
  "sponsor": [],
  "jersey": null,
- "kompetisi": [],
+ "kompetisi": [
+  {
+   "id": 1,
+   "format": "tim",
+   "peserta": "semua",
+   "tanggal": "2026-12-25",
+   "inti": 5,
+   "cadangan": 2,
+   "slot": 32,
+   "coach": true,
+   "status": "buka",
+   "hadiah": 500000,
+   "terisi": 0,
+   "tim": [],
+   "bracket": null,
+   "nama": {
+    "id": "The Reign Series Vol.3: Ixar Tournament",
+    "en": "",
+    "zh": ""
+   },
+   "keterangan": {
+    "id": "THE REIGN SERIES VOL. 3: IXAR TOURNAMENT\n\nEra baru REIGN 9 International resmi dimulai. Bersamaan dengan debut maskot kebanggaan kami, IXAR, turnamen 5v5 Honor of Kings ini hadir untuk menguji strategi, mekanik, dan mental juara tim terbaik di arena. Buktikan dominasi timmu dan rebut takhta tertinggi di Volume 3!",
+    "en": "",
+    "zh": ""
+   }
+  }
+ ],
  "produk": [],
  "cuitan": [],
+ "eventToken80": {
+  "eventAkhir": "2026-12-09T04:52:30.786Z",
+  "eventAktif": true,
+  "rewardToken": 80,
+  "rewardJenis": "token",
+  "rewardNominal": "80",
+  "rewardLabel": "80 Token",
+  "rewardIkon": "/ikon/hok-token.png",
+  "events": [
+   {
+    "id": "ev_utama",
+    "judul": "Event Quiz 80 Token HoK",
+    "deskripsi": "Skor tertinggi H+5 · Selesaikan 5/5 lane (10 soal/quiz)",
+    "eventAkhir": "2026-12-09T04:52:30.786Z",
+    "akhirSql": "2026-12-09 04:52:30",
+    "aktif": true,
+    "eventAktif": true,
+    "rewardToken": 80,
+    "rewardJenis": "token",
+    "rewardNominal": "80",
+    "rewardLabel": "80 Token",
+    "rewardIkon": "/ikon/hok-token.png"
+   }
+  ],
+  "pemenangTerbaru": {
+   "id": 1,
+   "tier": "umum",
+   "akun_id": 15,
+   "ign": "R9.Nzyel",
+   "uid": "•••••••967",
+   "skor": 1000,
+   "hadiah": "80 Token HoK",
+   "catatan": "Weekly Champion, tokens sent via HOK UID.",
+   "thread_id": 85,
+   "dibuat": "2026-12-05 09:20:21"
+  }
+ },
+ "pemenangQuiz": [
+  {
+   "id": 1,
+   "tier": "umum",
+   "akun_id": 15,
+   "ign": "R9.Nzyel",
+   "uid": "•••••••967",
+   "skor": 1000,
+   "hadiah": "80 Token HoK",
+   "catatan": "Weekly Champion, tokens sent via HOK UID.",
+   "thread_id": 85,
+   "dibuat": "2026-12-05 09:20:21"
+  }
+ ],
  "ringkas": {
   "juara1": 1,
   "juara2": 0,
