@@ -245,36 +245,46 @@
     const w = $('[data-live-strip]'); if (!w) return;
     clearInterval(liveTimer);
     const ev = d.eventToken80;
-    const akhirMs = ev?.eventAkhir ? new Date(ev.eventAkhir).getTime() : 0;
-    const evAktif = Boolean(ev?.eventAktif && akhirMs > Date.now());
+    const allEvs = Array.isArray(ev?.events) && ev.events.length ? ev.events : (ev ? [ev] : []);
+    const activeEvs = allEvs.filter((x) => {
+      const ms = x?.eventAkhir ? new Date(x.eventAkhir).getTime() : 0;
+      return Boolean(x?.eventAktif && (!ms || ms > Date.now()));
+    });
+    const evAktif = activeEvs.length > 0;
     const buka = (d.kompetisi || []).find((k) => k.status === 'buka');
     const pemenang = ev?.pemenangTerbaru || (d.pemenangQuiz || [])[0] || null;
 
     if (evAktif) {
-      const tok = ev.rewardToken || 80;
-      const lbl = ev.rewardLabel || `${tok} Token`;
       const ikonMap = { token: 'gambar/hok-token.png', epic: 'gambar/hok-epic.png', legend: 'gambar/hok-legend.png', flawless: 'gambar/hok-flawless.png' };
-      const ikonSrc = ikonMap[ev.rewardJenis] || 'gambar/hok-token.png';
-      const judul = ev.rewardJenis && ev.rewardJenis !== 'token'
-        ? `Academy Quiz · ${lbl} Honor of Kings`
-        : ganti(R9.t('live.judul80'), { tok });
       w.hidden = false;
-      w.innerHTML = `<div class="live-strip__isi">
+      w.innerHTML = activeEvs.map((item, idx) => {
+        const tok = item.rewardToken || 80;
+        const lbl = item.rewardLabel || `${tok} Token`;
+        const ikonSrc = ikonMap[item.rewardJenis] || 'gambar/hok-token.png';
+        const ms = item.eventAkhir ? new Date(item.eventAkhir).getTime() : 0;
+        const judul = item.judul || (item.rewardJenis && item.rewardJenis !== 'token'
+          ? `Academy Quiz · ${lbl} Honor of Kings`
+          : ganti(R9.t('live.judul80'), { tok }));
+        return `<div class="live-strip__isi"${idx > 0 ? ' style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)"' : ''}>
         <div class="live-strip__kiri">
           <span class="live-strip__lencana"><i aria-hidden="true"></i> ${esc(R9.t('live.tagEvent'))}</span>
           <img src="${esc(ikonSrc)}" alt="" width="24" height="24" style="object-fit:contain;flex:none">
           <strong class="live-strip__judul">${esc(judul)}</strong>
         </div>
         <div class="live-strip__kanan">
-          <span class="live-strip__timer" role="timer" aria-live="off">${esc(R9.t('live.sisaWaktu'))} <b data-live-detik>${esc(formatSisaMs(akhirMs - Date.now()))}</b></span>
+          ${ms > Date.now() ? `<span class="live-strip__timer" role="timer" aria-live="off">${esc(R9.t('live.sisaWaktu'))} <b data-live-detik="${ms}">${esc(formatSisaMs(ms - Date.now()))}</b></span>` : ''}
           <a class="tombol tombol--utama tombol--kecil live-strip__cta" href="${PORTAL}#akademi/quiz" data-akun-link>${esc(R9.t('live.ctaQuiz'))}</a>
         </div>
       </div>`;
-      const elDetik = $('[data-live-detik]', w);
+      }).join('');
       liveTimer = setInterval(() => {
-        const sisa = akhirMs - Date.now();
-        if (sisa <= 0) { clearInterval(liveTimer); liveStrip({ ...d, eventToken80: { ...ev, eventAktif: false } }); return; }
-        if (elDetik) elDetik.textContent = formatSisaMs(sisa);
+        let anyLeft = false;
+        w.querySelectorAll('[data-live-detik]').forEach((el) => {
+          const sisa = Number(el.dataset.liveDetik) - Date.now();
+          if (sisa > 0) { el.textContent = formatSisaMs(sisa); anyLeft = true; }
+          else el.textContent = '00:00:00';
+        });
+        if (!anyLeft) clearInterval(liveTimer);
       }, 1000);
       return;
     }
