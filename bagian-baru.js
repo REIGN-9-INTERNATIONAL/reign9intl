@@ -319,7 +319,7 @@
     }
 
     w.hidden = true;
-    w.innerHTML = '';
+    w.replaceChildren();
   }
 
   // turnamen internal dengan pendaftaran terbuka ikut tampil di kolom Upcoming & Live (#schedule)

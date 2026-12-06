@@ -131,7 +131,7 @@ const R9 = window.R9 = {
 };
 // teks dari admin (tab Situs) cuma teks biasa: di-escape dulu, lalu [kata] jadi aksen merah & baris baru jadi <br>
 const htmlAdmin = (v) => esc(v).replace(/\[([^\]\n]{1,80})\]/g, '<span class="aksen-merah">$1</span>').replace(/\n/g, '<br>');
-const KAMUS_ASLI = JSON.parse(JSON.stringify(window.R9_KAMUS));
+const KAMUS_ASLI = structuredClone(window.R9_KAMUS);
 let situsTerpasang = '';
 // pasang isi tab Situs dari admin: teks (3 bahasa) & info (guild, sosmed, toko)
 function terapkanSitus(situs) {
@@ -1509,8 +1509,7 @@ function urlMedia(jalur) {
 async function ambilDataLive() {
   for (const url of [`${ADMIN}/api/publik?t=${Date.now()}`, `data/reign9.json?t=${Date.now()}`]) {
     try {
-      const ac = new AbortController(), batas = setTimeout(() => ac.abort(), 5000);
-      const r = await fetch(url, { signal: ac.signal, cache: 'no-store' }); clearTimeout(batas);
+      const r = await fetch(url, { signal: AbortSignal.timeout(5000), cache: 'no-store' });
       if (r.ok) return await r.json();
     } catch (e) {}
   }
@@ -1665,7 +1664,7 @@ function renderKartuBerita(n) {
 function gambarHalamanBerita(d) {
   const wadahUtama = $('[data-artikel-berita]');
   if (!wadahUtama) return;
-  const news = (d.news || []).slice().sort((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
+  const news = (d.news || []).toSorted((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
   const params = new URLSearchParams(location.search);
   const idCari = params.get('id');
   const artikel = (idCari && news.find((x) => String(x.id) === String(idCari))) || news[0];
@@ -1817,7 +1816,7 @@ function gambarData() {
         <span class="kartu-champion__aksi">${esc(R9.t('prestasi.detail'))}</span>
       </button>`;
     } else {
-      wadahChampion.innerHTML = '';
+      wadahChampion.replaceChildren();
     }
   }
 
@@ -1893,9 +1892,9 @@ function gambarData() {
   if (elTimWadah && elWadahAnggota && elPetunjuk) {
     if (!kategoriTerpilih) {
       elTimWadah.hidden = true;
-      elTimWadah.innerHTML = '';
+      elTimWadah.replaceChildren();
       elWadahAnggota.hidden = true;
-      elWadahAnggota.innerHTML = '';
+      elWadahAnggota.replaceChildren();
       elPetunjuk.hidden = false;
       elPetunjuk.textContent = R9.t('roster.pilihKategori');
     } else {
@@ -1934,7 +1933,7 @@ function gambarData() {
         // LEVEL 3: Render Daftar Anggota (HANYA muncul ketika nama tim / divisi diklik!)
         if (!timTerpilih) {
           elWadahAnggota.hidden = true;
-          elWadahAnggota.innerHTML = '';
+          elWadahAnggota.replaceChildren();
           elPetunjuk.hidden = false;
           elPetunjuk.textContent = R9.t('roster.pilihTim');
         } else {
@@ -1993,7 +1992,7 @@ function gambarData() {
   }
 
   // 4. News (Redirect ke halaman khusus news.html, bukan popup)
-  const news = (d.news || []).slice().sort((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
+  const news = (d.news || []).toSorted((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
   if ($('[data-news-kosong]')) $('[data-news-kosong]').hidden = news.length > 0;
   if ($('[data-news]')) {
     $('[data-news]').innerHTML = news.slice(0, newsTampil).map(renderKartuBerita).join('');
@@ -2040,11 +2039,15 @@ function bukaModalPemain(id) {
   let dlg = $('[data-modal-pemain]');
   if (!dlg) {
     dlg = document.createElement('dialog');
+    dlg.id = 'r9-modal-pemain';
     dlg.className = 'modal-pemain';
     dlg.setAttribute('data-modal-pemain', '');
     dlg.setAttribute('aria-labelledby', 'judul-modal-pemain');
+    try { dlg.setAttribute('closedby', 'any'); } catch {}
     document.body.append(dlg);
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    }
   }
   const coach = apakahManagement(p);
   const isNonaktif = (DATA?.pemain?.nonaktif || []).some((x) => String(x.id) === String(p.id)) && !(DATA?.pemain?.aktif || []).some((x) => String(x.id) === String(p.id));
@@ -2081,7 +2084,7 @@ function bukaModalPemain(id) {
             <span class="modal-pemain__status">${esc(R9.t(statusKey))}</span>
             <span class="modal-pemain__role-pill">${ikonRole}${esc(roleLabel)}</span>
           </div>
-          <button type="button" class="modal-pemain__tutup" data-tutup-pemain aria-label="${esc(R9.t('news.tutup'))}">✕</button>
+          <button type="button" class="modal-pemain__tutup" commandfor="r9-modal-pemain" command="close" data-tutup-pemain aria-label="${esc(R9.t('news.tutup'))}">✕</button>
         </div>
         <h3 id="judul-modal-pemain" class="modal-pemain__nama">${esc(p.nickname)}</h3>
         <dl class="modal-pemain__fakta">
@@ -2123,13 +2126,11 @@ function bukaModalPemain(id) {
     });
   }
   $$('[data-ixar]', dlg).forEach((el) => window.IXAR?.pasang(el));
-  $('[data-tutup-pemain]', dlg)?.addEventListener('click', () => dlg.close());
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    $('[data-tutup-pemain]', dlg)?.addEventListener('click', () => dlg.close());
+  }
   dlg.showModal();
 }
-
-$('[data-modal-pemain]')?.addEventListener('click', (e) => {
-  if (e.target === e.currentTarget) e.currentTarget.close();
-});
 
 document.addEventListener('click', (e) => {
   if (e.target.closest('a, button:not([data-buka-pemain])')) return;
@@ -2157,7 +2158,7 @@ document.addEventListener('click', (e) => {
   if (p.gambar) {
     img.hidden = false;
     img.src = urlMedia(p.gambar);
-    if (visual) { visual.hidden = true; visual.innerHTML = ''; }
+    if (visual) { visual.hidden = true; visual.replaceChildren(); }
   } else {
     img.hidden = true;
     if (visual) {
