@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-05T09:21:05.346Z",
+ "diperbarui": "2026-12-06T13:54:44.566Z",
  "pemain": {
   "aktif": [
    {
@@ -1589,7 +1589,8 @@
     "rewardJenis": "token",
     "rewardNominal": "80",
     "rewardLabel": "80 Token",
-    "rewardIkon": "/ikon/hok-token.png"
+    "rewardIkon": "/ikon/hok-token.png",
+    "terjemahan": {}
    }
   ],
   "pemenangTerbaru": {
