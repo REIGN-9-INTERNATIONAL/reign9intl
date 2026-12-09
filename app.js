@@ -2045,9 +2045,7 @@ function bukaModalPemain(id) {
     dlg.setAttribute('aria-labelledby', 'judul-modal-pemain');
     try { dlg.setAttribute('closedby', 'any'); } catch {}
     document.body.append(dlg);
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    }
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   }
   const coach = apakahManagement(p);
   const isNonaktif = (DATA?.pemain?.nonaktif || []).some((x) => String(x.id) === String(p.id)) && !(DATA?.pemain?.aktif || []).some((x) => String(x.id) === String(p.id));
@@ -2126,11 +2124,19 @@ function bukaModalPemain(id) {
     });
   }
   $$('[data-ixar]', dlg).forEach((el) => window.IXAR?.pasang(el));
-  if (!('commandForElement' in HTMLButtonElement.prototype)) {
-    $('[data-tutup-pemain]', dlg)?.addEventListener('click', () => dlg.close());
-  }
+  $('[data-tutup-pemain]', dlg)?.addEventListener('click', () => dlg.close());
   dlg.showModal();
 }
+
+document.addEventListener('click', (e) => {
+  const cmdClose = e.target.closest('[command="close"][commandfor]');
+  if (cmdClose) {
+    const dlg = document.getElementById(cmdClose.getAttribute('commandfor'));
+    if (dlg?.open) dlg.close();
+  }
+  const baca = e.target.closest('dialog[data-baca]');
+  if (baca && e.target === baca && baca.open) baca.close();
+});
 
 document.addEventListener('click', (e) => {
   if (e.target.closest('a, button:not([data-buka-pemain])')) return;

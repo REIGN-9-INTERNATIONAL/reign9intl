@@ -354,33 +354,36 @@ window.R9_KAMUS = {
 };
 
 // Teks yang juga bisa diubah lewat tab Teks & tautan.
-for (const [k,v] of Object.entries({
+for (const [k, v] of Object.entries({
   "tambahan.R9HOK": "R9//HOK",
   "tambahan.EST11112025": "EST. 11.11.2025",
-  "tambahan.Ethos": "Ethos",
   "tambahan.01COMPETE": "01 // COMPETE",
   "tambahan.02GROW": "02 // GROW",
   "tambahan.03CREATE": "03 // CREATE",
   "tambahan.IXAR": "IXAR",
-  "tambahan.Rosters": "Rosters",
-  "tambahan.Schedule": "Schedule",
-  "tambahan.News": "News",
-  "tambahan.BannerKamu": "Banner Kamu",
-  "tambahan.fotoprofil": "foto profil",
-  "tambahan.Sponsorship": "Sponsorship",
-  "tambahan.OFFICIALTITLEPARTNER": "OFFICIAL TITLE PARTNER",
-  "tambahan.SlotTerbukaJerseyDadaDepanHeader": "Slot Terbuka · Jersey Dada Depan & Header",
-  "tambahan.GAMINGGEARPERIPHERAL": "GAMING GEAR / PERIPHERAL",
-  "tambahan.SlotTerbukaLenganJerseyStreamOverlay": "Slot Terbuka · Lengan Jersey & Stream Overlay",
-  "tambahan.COMMUNITYTOPUPPARTNER": "COMMUNITY & TOP UP PARTNER",
-  "tambahan.SlotTerbukaEventTurnamenDiscordR9": "Slot Terbuka · Event Turnamen & Discord R9",
-  "tambahan.Shop": "Shop",
-  "tambahan.Us": "Us",
-  "tambahan.IXARFUNFACTJOKES": "IXAR // FUN FACT & JOKES",
-  "tambahan.MemuatberitaresmiReign9International": "Memuat berita resmi Reign 9 International…",
   "hero.baraAtas": "WELCOME TO",
-  "hero.baraBawah": "OUR REIGN"
-})) window.R9_KAMUS[k] = {id:v,en:v,zh:v};
+  "hero.baraBawah": "OUR REIGN",
+})) window.R9_KAMUS[k] = { id: v, en: v, zh: v };
+
+Object.assign(window.R9_KAMUS, {
+  "tambahan.Ethos": { id: "Ethos", en: "Ethos", zh: "精神" },
+  "tambahan.Rosters": { id: "Rosters", en: "Rosters", zh: "阵容" },
+  "tambahan.Schedule": { id: "Schedule", en: "Schedule", zh: "赛程" },
+  "tambahan.News": { id: "News", en: "News", zh: "资讯" },
+  "tambahan.BannerKamu": { id: "Banner Kamu", en: "Your Banner", zh: "你的横幅" },
+  "tambahan.fotoprofil": { id: "foto profil", en: "profile photo", zh: "头像" },
+  "tambahan.Sponsorship": { id: "Sponsorship", en: "Sponsorship", zh: "赞助合作" },
+  "tambahan.OFFICIALTITLEPARTNER": { id: "OFFICIAL TITLE PARTNER", en: "OFFICIAL TITLE PARTNER", zh: "官方冠名合作伙伴" },
+  "tambahan.SlotTerbukaJerseyDadaDepanHeader": { id: "Slot Terbuka · Jersey Dada Depan & Header", en: "Open Slot · Front Jersey & Website Header", zh: "合作席位开放 · 队服胸前与官网横幅" },
+  "tambahan.GAMINGGEARPERIPHERAL": { id: "GAMING GEAR / PERIPHERAL", en: "GAMING GEAR / PERIPHERAL", zh: "电竞外设合作伙伴" },
+  "tambahan.SlotTerbukaLenganJerseyStreamOverlay": { id: "Slot Terbuka · Lengan Jersey & Stream Overlay", en: "Open Slot · Jersey Sleeve & Stream Overlay", zh: "合作席位开放 · 队服袖标与直播画面" },
+  "tambahan.COMMUNITYTOPUPPARTNER": { id: "COMMUNITY & TOP UP PARTNER", en: "COMMUNITY & TOP UP PARTNER", zh: "社区与充值合作伙伴" },
+  "tambahan.SlotTerbukaEventTurnamenDiscordR9": { id: "Slot Terbuka · Event Turnamen & Discord R9", en: "Open Slot · Tournaments, Events & R9 Discord", zh: "合作席位开放 · 赛事活动与 R9 Discord" },
+  "tambahan.Shop": { id: "Shop", en: "Shop", zh: "商店" },
+  "tambahan.Us": { id: "Us", en: "Us", zh: "我们" },
+  "tambahan.IXARFUNFACTJOKES": { id: "IXAR // FUN FACT & JOKES", en: "IXAR // FUN FACT & JOKES", zh: "IXAR // 趣闻与冷笑话" },
+  "tambahan.MemuatberitaresmiReign9International": { id: "Memuat berita resmi Reign 9 International…", en: "Loading official Reign 9 International news…", zh: "正在加载 Reign 9 International 官方资讯…" },
+});
 
 // ---------- T-63: akun, management + jobdesc, creator hub, galeri, jersey, sponsor, turnamen ----------
 Object.assign(window.R9_KAMUS, {
