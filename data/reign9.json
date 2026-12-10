@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T07:47:18.545Z",
+ "diperbarui": "2026-12-10T07:48:55.780Z",
  "pemain": {
   "aktif": [
    {
@@ -295,7 +295,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     27
+    ]
    },
    {
     "id": 72,
@@ -311,7 +313,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     27
+    ]
    },
    {
     "id": 64,
@@ -347,7 +351,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     27
+    ]
    },
    {
     "id": 63,
@@ -482,7 +488,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     27
+    ]
    },
    {
     "id": 71,
@@ -554,7 +562,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     27
+    ]
    },
    {
     "id": 2,
@@ -594,7 +604,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     27
+    ]
    },
    {
     "id": 69,
@@ -1417,17 +1429,24 @@
    "divisi": "R9 Baron",
    "tim": "R9 Baron",
    "juara": 4,
-   "pemain": [],
-   "gambar": "",
+   "pemain": [
+    47,
+    72,
+    49,
+    46,
+    50,
+    48
+   ],
+   "gambar": "/media/78b5167eefcf3ff56109685fb3444d28.jpg",
    "turnamen": {
     "id": "Porprov Kalbar XIV",
-    "en": "Porprov Kalbar XIV",
-    "zh": "Porprov Kalbar XIV"
+    "en": "14th West Kalimantan Provincial Sports Games",
+    "zh": "第十四届西加里曼丹省运动会"
    },
    "keterangan": {
     "id": "Indonesia (Kalbar) · Penyelenggara: ESI Kalbar · Peringkat 4–5",
-    "en": "Indonesia (West Kalimantan) · Organizer: ESI Kalbar · 4th–5th Place",
-    "zh": "印度尼西亚（西加里曼丹）· 主办方：ESI Kalbar · 第四至五名"
+    "en": "Indonesia (West Kalimantan) · Organizer: ESI West Kalimantan · Ranked 4–5",
+    "zh": "印度尼西亚（西加里曼丹）· 主办方：ESI西加里曼丹 · 排名第4–5位"
    },
    "peringkat": {
     "id": "Peringkat 4",
