@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-09T15:50:05.732Z",
+ "diperbarui": "2026-12-10T07:47:16.160Z",
  "pemain": {
   "aktif": [
    {
@@ -633,7 +633,9 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/54.jpg?v=1794191148343",
-    "turnamen": []
+    "turnamen": [
+     28
+    ]
    },
    {
     "id": 9,
@@ -673,7 +675,9 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/55.jpg?v=1794191239871",
-    "turnamen": []
+    "turnamen": [
+     28
+    ]
    },
    {
     "id": 5,
@@ -713,7 +717,9 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/53.jpg?v=1794191082644",
-    "turnamen": []
+    "turnamen": [
+     28
+    ]
    },
    {
     "id": 52,
@@ -733,7 +739,9 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/52.jpg?v=1794190983910",
-    "turnamen": []
+    "turnamen": [
+     28
+    ]
    },
    {
     "id": 8,
@@ -769,7 +777,9 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/51.jpg?v=1794197501875",
-    "turnamen": []
+    "turnamen": [
+     28
+    ]
    },
    {
     "id": 56,
@@ -1401,28 +1411,859 @@
  ],
  "prestasi": [
   {
-   "id": 1,
-   "tanggal": "2026-06-01",
+   "id": 27,
+   "tanggal": "2026-11-17",
    "hadiah": 0,
-   "divisi": "Honor of Kings",
-   "tim": "Honor of Kings",
+   "divisi": "R9 Baron",
+   "tim": "R9 Baron",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Porprov Kalbar XIV",
+    "en": "Porprov Kalbar XIV",
+    "zh": "Porprov Kalbar XIV"
+   },
+   "keterangan": {
+    "id": "Indonesia (Kalbar) · Penyelenggara: ESI Kalbar · Peringkat 4–5",
+    "en": "Indonesia (West Kalimantan) · Organizer: ESI Kalbar · 4th–5th Place",
+    "zh": "印度尼西亚（西加里曼丹）· 主办方：ESI Kalbar · 第四至五名"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 25,
+   "tanggal": "2026-11-15",
+   "hadiah": 0,
+   "divisi": "R9 Academy SGR",
+   "tim": "R9 Academy SGR",
+   "juara": 3,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "KCS Training Ground Season 2",
+    "en": "KCS Training Ground Season 2",
+    "zh": "KCS Training Ground Season 2"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK King Campus Series (KCS)",
+    "en": "Indonesia · Organizer: HoK King Campus Series (KCS)",
+    "zh": "印度尼西亚 · 主办方：HoK King Campus Series (KCS)"
+   },
+   "peringkat": {
+    "id": "Juara 3",
+    "en": "3rd Place",
+    "zh": "季军"
+   }
+  },
+  {
+   "id": 24,
+   "tanggal": "2026-11-15",
+   "hadiah": 0,
+   "divisi": "R9 Academy SGR",
+   "tim": "R9 Academy SGR",
+   "juara": 3,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Buleleng Championship Season 1",
+    "en": "HoK Buleleng Championship Season 1",
+    "zh": "HoK Buleleng Championship Season 1"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK Buleleng (sponsored by KGS)",
+    "en": "Indonesia · Organizer: HoK Buleleng (sponsored by KGS)",
+    "zh": "印度尼西亚 · 主办方：HoK Buleleng（KGS 赞助）"
+   },
+   "peringkat": {
+    "id": "Juara 3",
+    "en": "3rd Place",
+    "zh": "季军"
+   }
+  },
+  {
+   "id": 26,
+   "tanggal": "2026-11-06",
+   "hadiah": 0,
+   "divisi": "R9 Baron",
+   "tim": "R9 Baron",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Battle of Evenaar S7",
+    "en": "Battle of Evenaar S7",
+    "zh": "Battle of Evenaar S7"
+   },
+   "keterangan": {
+    "id": "Indonesia (Kalbar) · Penyelenggara: HoK Kalbar",
+    "en": "Indonesia (West Kalimantan) · Organizer: HoK Kalbar",
+    "zh": "印度尼西亚（西加里曼丹）· 主办方：HoK Kalbar"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 23,
+   "tanggal": "2026-11-06",
+   "hadiah": 0,
+   "divisi": "R9 Academy SGR",
+   "tim": "R9 Academy SGR",
+   "juara": 16,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Battle of Evenaar S7",
+    "en": "Battle of Evenaar S7",
+    "zh": "Battle of Evenaar S7"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK Kalbar",
+    "en": "Indonesia · Organizer: HoK Kalbar",
+    "zh": "印度尼西亚 · 主办方：HoK Kalbar"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 22,
+   "tanggal": "2026-10-24",
+   "hadiah": 0,
+   "divisi": "R9 Academy SGR",
+   "tim": "R9 Academy SGR",
+   "juara": 3,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK KCS Schools Showdown",
+    "en": "HoK KCS Schools Showdown",
+    "zh": "HoK KCS Schools Showdown"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK King Campus Series (KCS)",
+    "en": "Indonesia · Organizer: HoK King Campus Series (KCS)",
+    "zh": "印度尼西亚 · 主办方：HoK King Campus Series (KCS)"
+   },
+   "peringkat": {
+    "id": "Juara 3",
+    "en": "3rd Place",
+    "zh": "季军"
+   }
+  },
+  {
+   "id": 21,
+   "tanggal": "2026-10-23",
+   "hadiah": 0,
+   "divisi": "R9 Lahai-Roi",
+   "tim": "R9 Lahai-Roi",
+   "juara": 3,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Battle of Nusantara",
+    "en": "Battle of Nusantara",
+    "zh": "Battle of Nusantara"
+   },
+   "keterangan": {
+    "id": "Malaysia · Penyelenggara: NaszTzy",
+    "en": "Malaysia · Organizer: NaszTzy",
+    "zh": "马来西亚 · 主办方：NaszTzy"
+   },
+   "peringkat": {
+    "id": "Juara 3",
+    "en": "3rd Place",
+    "zh": "季军"
+   }
+  },
+  {
+   "id": 20,
+   "tanggal": "2026-10-17",
+   "hadiah": 0,
+   "divisi": "R9 Lahai-Roi",
+   "tim": "R9 Lahai-Roi",
+   "juara": 32,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "iBot Bounty Hunter",
+    "en": "iBot Bounty Hunter",
+    "zh": "iBot Bounty Hunter"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: iBot",
+    "en": "Indonesia · Organizer: iBot",
+    "zh": "印度尼西亚 · 主办方：iBot"
+   },
+   "peringkat": {
+    "id": "Peringkat 32",
+    "en": "Top 32",
+    "zh": "第32名"
+   }
+  },
+  {
+   "id": 17,
+   "tanggal": "2026-10-17",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 16,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "iBot Bounty Hunter",
+    "en": "iBot Bounty Hunter",
+    "zh": "iBot Bounty Hunter"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: iBot",
+    "en": "Indonesia · Organizer: iBot",
+    "zh": "印度尼西亚 · 主办方：iBot"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 19,
+   "tanggal": "2026-10-01",
+   "hadiah": 0,
+   "divisi": "R9 Lahai-Roi",
+   "tim": "R9 Lahai-Roi",
+   "juara": 2,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Raze League Season 1",
+    "en": "Raze League Season 1",
+    "zh": "Raze League Season 1"
+   },
+   "keterangan": {
+    "id": "Malaysia · Penyelenggara: RAZE",
+    "en": "Malaysia · Organizer: RAZE",
+    "zh": "马来西亚 · 主办方：RAZE"
+   },
+   "peringkat": {
+    "id": "Juara 2",
+    "en": "Runner-up",
+    "zh": "亚军"
+   }
+  },
+  {
+   "id": 16,
+   "tanggal": "2026-10-01",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 6,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Raze League Season 1",
+    "en": "Raze League Season 1",
+    "zh": "Raze League Season 1"
+   },
+   "keterangan": {
+    "id": "Malaysia · Penyelenggara: RAZE",
+    "en": "Malaysia · Organizer: RAZE",
+    "zh": "马来西亚 · 主办方：RAZE"
+   },
+   "peringkat": {
+    "id": "Peringkat 6",
+    "en": "Top 6",
+    "zh": "第6名"
+   }
+  },
+  {
+   "id": 18,
+   "tanggal": "2026-09-19",
+   "hadiah": 0,
+   "divisi": "R9 Lahai-Roi",
+   "tim": "R9 Lahai-Roi",
+   "juara": 8,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Kings Ascension League S2",
+    "en": "Kings Ascension League S2",
+    "zh": "Kings Ascension League S2"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: KAL Esports · Quarterfinal (48 tim)",
+    "en": "Indonesia · Organizer: KAL Esports · Quarterfinals (48 teams)",
+    "zh": "印度尼西亚 · 主办方：KAL Esports · 八强（48 支战队）"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
+   }
+  },
+  {
+   "id": 15,
+   "tanggal": "2026-09-19",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 32,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Kings Ascension League S2",
+    "en": "Kings Ascension League S2",
+    "zh": "Kings Ascension League S2"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: KAL Esports",
+    "en": "Indonesia · Organizer: KAL Esports",
+    "zh": "印度尼西亚 · 主办方：KAL Esports"
+   },
+   "peringkat": {
+    "id": "Peringkat 32",
+    "en": "Top 32",
+    "zh": "第32名"
+   }
+  },
+  {
+   "id": 14,
+   "tanggal": "2026-09-18",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
    "juara": 1,
    "pemain": [],
    "gambar": "",
    "turnamen": {
-    "id": "Kings on Scrim S1",
-    "en": "Kings on Scrim Season 1",
-    "zh": "《Kings on Scrim》第一季"
+    "id": "Rise Kingshin Tournament",
+    "en": "Rise Kingshin Tournament",
+    "zh": "Rise Kingshin Tournament"
    },
    "keterangan": {
-    "id": "",
-    "en": "",
-    "zh": ""
+    "id": "Malaysia · Penyelenggara: Rise Kingshin Shop",
+    "en": "Malaysia · Organizer: Rise Kingshin Shop",
+    "zh": "马来西亚 · 主办方：Rise Kingshin Shop"
    },
    "peringkat": {
     "id": "Juara 1",
     "en": "Champion",
     "zh": "冠军"
+   }
+  },
+  {
+   "id": 13,
+   "tanggal": "2026-09-10",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 5,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Kings Development League S2",
+    "en": "Kings Development League S2",
+    "zh": "Kings Development League S2"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: KDL · Playoff (Peringkat 5)",
+    "en": "Indonesia · Organizer: KDL · Playoffs (5th Place)",
+    "zh": "印度尼西亚 · 主办方：KDL · 季后赛第五名"
+   },
+   "peringkat": {
+    "id": "Peringkat 5",
+    "en": "Top 5",
+    "zh": "第5名"
+   }
+  },
+  {
+   "id": 12,
+   "tanggal": "2026-09-04",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Garudaku Community Cup: Honor of Kings",
+    "en": "Garudaku Community Cup: Honor of Kings",
+    "zh": "Garudaku Community Cup: Honor of Kings"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Garudaku",
+    "en": "Indonesia · Organizer: Garudaku",
+    "zh": "印度尼西亚 · 主办方：Garudaku"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 11,
+   "tanggal": "2026-08-17",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 16,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Gaia Tour 2",
+    "en": "Gaia Tour 2",
+    "zh": "Gaia Tour 2"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Gaia Community",
+    "en": "Indonesia · Organizer: Gaia Community",
+    "zh": "印度尼西亚 · 主办方：Gaia Community"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 10,
+   "tanggal": "2026-08-14",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "The Hunting Ground: Pulse SEA",
+    "en": "The Hunting Ground: Pulse SEA",
+    "zh": "The Hunting Ground: Pulse SEA"
+   },
+   "keterangan": {
+    "id": "SEA · Penyelenggara: THG",
+    "en": "SEA · Organizer: THG",
+    "zh": "东南亚赛区 · 主办方：THG"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 28,
+   "tanggal": "2026-07-20",
+   "hadiah": 0,
+   "divisi": "R9 Pixel",
+   "tim": "R9 Pixel",
+   "juara": 16,
+   "pemain": [
+    54,
+    55,
+    53,
+    52,
+    51
+   ],
+   "gambar": "",
+   "turnamen": {
+    "id": "Queens on Scrim (QoS)",
+    "en": "Queens on Scrim (QoS)",
+    "zh": "Queens on Scrim (QoS)"
+   },
+   "keterangan": {
+    "id": "Malaysia · Group Stage",
+    "en": "Malaysia · Group Stage",
+    "zh": "马来西亚 · 小组赛"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 9,
+   "tanggal": "2026-06-28",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 16,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Medan FT 3",
+    "en": "HoK Medan FT 3",
+    "zh": "HoK Medan FT 3"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK Medan",
+    "en": "Indonesia · Organizer: HoK Medan",
+    "zh": "印度尼西亚 · 主办方：HoK Medan"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 8,
+   "tanggal": "2026-06-26",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 8,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Medan FT 2",
+    "en": "HoK Medan FT 2",
+    "zh": "HoK Medan FT 2"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK Medan",
+    "en": "Indonesia · Organizer: HoK Medan",
+    "zh": "印度尼西亚 · 主办方：HoK Medan"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
+   }
+  },
+  {
+   "id": 7,
+   "tanggal": "2026-06-25",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 8,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Medan FT 1",
+    "en": "HoK Medan FT 1",
+    "zh": "HoK Medan FT 1"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK Medan",
+    "en": "Indonesia · Organizer: HoK Medan",
+    "zh": "印度尼西亚 · 主办方：HoK Medan"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
+   }
+  },
+  {
+   "id": 6,
+   "tanggal": "2026-06-18",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Aldi Kurnia Zuka Tournament",
+    "en": "Aldi Kurnia Zuka Tournament",
+    "zh": "Aldi Kurnia Zuka Tournament"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Aldi Kurnia",
+    "en": "Indonesia · Organizer: Aldi Kurnia",
+    "zh": "印度尼西亚 · 主办方：Aldi Kurnia"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 5,
+   "tanggal": "2026-06-18",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 64,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Open Split Series",
+    "en": "Open Split Series",
+    "zh": "Open Split Series"
+   },
+   "keterangan": {
+    "id": "Indonesia",
+    "en": "Indonesia",
+    "zh": "印度尼西亚"
+   },
+   "peringkat": {
+    "id": "Peringkat 64",
+    "en": "Top 64",
+    "zh": "第64名"
+   }
+  },
+  {
+   "id": 34,
+   "tanggal": "2026-06-16",
+   "hadiah": 0,
+   "divisi": "Eternal Reign",
+   "tim": "Eternal Reign",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "TAG HOK Series - Open Tournament",
+    "en": "TAG HOK Series - Open Tournament",
+    "zh": "TAG HOK Series - Open Tournament"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Tara Arts Game · 122 tim",
+    "en": "Indonesia · Organizer: Tara Arts Game · 122 teams",
+    "zh": "印度尼西亚 · 主办方：Tara Arts Game · 122 支战队"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 4,
+   "tanggal": "2026-06-16",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 64,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "TAG HOK Series - Open Tournament",
+    "en": "TAG HOK Series - Open Tournament",
+    "zh": "TAG HOK Series - Open Tournament"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Tara Arts Game",
+    "en": "Indonesia · Organizer: Tara Arts Game",
+    "zh": "印度尼西亚 · 主办方：Tara Arts Game"
+   },
+   "peringkat": {
+    "id": "Peringkat 64",
+    "en": "Top 64",
+    "zh": "第64名"
+   }
+  },
+  {
+   "id": 3,
+   "tanggal": "2026-06-12",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 32,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Community Sumsel",
+    "en": "HoK Community Sumsel",
+    "zh": "HoK Community Sumsel"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HoK Sumsel",
+    "en": "Indonesia · Organizer: HoK Sumsel",
+    "zh": "印度尼西亚 · 主办方：HoK Sumsel"
+   },
+   "peringkat": {
+    "id": "Peringkat 32",
+    "en": "Top 32",
+    "zh": "第32名"
+   }
+  },
+  {
+   "id": 2,
+   "tanggal": "2026-06-06",
+   "hadiah": 0,
+   "divisi": "R9 Shinigami",
+   "tim": "R9 Shinigami",
+   "juara": 32,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Ace Domination",
+    "en": "HoK Ace Domination",
+    "zh": "HoK Ace Domination"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HOK Ace",
+    "en": "Indonesia · Organizer: HOK Ace",
+    "zh": "印度尼西亚 · 主办方：HOK Ace"
+   },
+   "peringkat": {
+    "id": "Peringkat 32",
+    "en": "Top 32",
+    "zh": "第32名"
+   }
+  },
+  {
+   "id": 1,
+   "tanggal": "2026-06-01",
+   "hadiah": 0,
+   "divisi": "R9 MY",
+   "tim": "R9 MY",
+   "juara": 1,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Kings on Scrim S1",
+    "en": "Kings on Scrim S1",
+    "zh": "Kings on Scrim S1"
+   },
+   "keterangan": {
+    "id": "Malaysia · Liga Kings on Scrim (KoS) S1",
+    "en": "Malaysia · Kings on Scrim (KoS) League S1",
+    "zh": "马来西亚 · Kings on Scrim (KoS) 第一赛季"
+   },
+   "peringkat": {
+    "id": "Juara 1",
+    "en": "Champion",
+    "zh": "冠军"
+   }
+  },
+  {
+   "id": 33,
+   "tanggal": "2026-05-31",
+   "hadiah": 0,
+   "divisi": "Eternal Reign",
+   "tim": "Eternal Reign",
+   "juara": 4,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Ace Cross Tournament S5 5v5",
+    "en": "Ace Cross Tournament S5 5v5",
+    "zh": "Ace Cross Tournament S5 5v5"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HOK Ace · 55 tim",
+    "en": "Indonesia · Organizer: HOK Ace · 55 teams",
+    "zh": "印度尼西亚 · 主办方：HOK Ace · 55 支战队"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
+   "id": 31,
+   "tanggal": "2026-05-31",
+   "hadiah": 0,
+   "divisi": "R9 MY",
+   "tim": "R9 MY",
+   "juara": 16,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Dew Challenge Offline Qualifier (Lotus Ampang, KL)",
+    "en": "Dew Challenge Offline Qualifier (Lotus Ampang, KL)",
+    "zh": "Dew Challenge Offline Qualifier (Lotus Ampang, KL)"
+   },
+   "keterangan": {
+    "id": "Malaysia · Penyelenggara: Dew Challenge · Offline Qualifier",
+    "en": "Malaysia · Organizer: Dew Challenge · Offline Qualifier",
+    "zh": "马来西亚 · 主办方：Dew Challenge · 线下预选赛"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 30,
+   "tanggal": "2026-05-31",
+   "hadiah": 0,
+   "divisi": "R9 MY",
+   "tim": "R9 MY",
+   "juara": 8,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "Ace Cross Tournament S5 5v5",
+    "en": "Ace Cross Tournament S5 5v5",
+    "zh": "Ace Cross Tournament S5 5v5"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: HOK Ace · 55 tim",
+    "en": "Indonesia · Organizer: HOK Ace · 55 teams",
+    "zh": "印度尼西亚 · 主办方：HOK Ace · 55 支战队"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
+   }
+  },
+  {
+   "id": 32,
+   "tanggal": "2026-05-24",
+   "hadiah": 0,
+   "divisi": "Eternal Reign",
+   "tim": "Eternal Reign",
+   "juara": 8,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "The Reign Series Vol. 1: Reignition",
+    "en": "The Reign Series Vol. 1: Reignition",
+    "zh": "The Reign Series Vol. 1: Reignition"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Reign 9 (sponsored by HOK Ace) · 16 tim",
+    "en": "Indonesia · Organizer: Reign 9 (sponsored by HOK Ace) · 16 teams",
+    "zh": "印度尼西亚 · 主办方：Reign 9（HOK Ace 赞助）· 16 支战队"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
+   }
+  },
+  {
+   "id": 29,
+   "tanggal": "2026-05-24",
+   "hadiah": 0,
+   "divisi": "R9 MY",
+   "tim": "R9 MY",
+   "juara": 8,
+   "pemain": [],
+   "gambar": "",
+   "turnamen": {
+    "id": "The Reign Series Vol. 1: Reignition",
+    "en": "The Reign Series Vol. 1: Reignition",
+    "zh": "The Reign Series Vol. 1: Reignition"
+   },
+   "keterangan": {
+    "id": "Indonesia · Penyelenggara: Reign 9 (sponsored by HOK Ace) · 16 tim",
+    "en": "Indonesia · Organizer: Reign 9 (sponsored by HOK Ace) · 16 teams",
+    "zh": "印度尼西亚 · 主办方：Reign 9（HOK Ace 赞助）· 16 支战队"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
    }
   }
  ],
@@ -1621,9 +2462,9 @@
   }
  ],
  "ringkas": {
-  "juara1": 1,
-  "juara2": 0,
-  "juara3": 0,
+  "juara1": 2,
+  "juara2": 1,
+  "juara3": 4,
   "totalHadiah": 0
  }
 }
