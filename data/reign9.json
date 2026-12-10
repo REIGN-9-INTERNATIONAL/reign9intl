@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T08:35:53.938Z",
+ "diperbarui": "2026-12-10T10:21:00.228Z",
  "pemain": {
   "aktif": [
    {
@@ -2765,8 +2765,14 @@
    "coach": true,
    "status": "buka",
    "hadiah": 500000,
-   "terisi": 0,
-   "tim": [],
+   "terisi": 1,
+   "tim": [
+    {
+     "id": 1,
+     "nama": "R9 Academy SGR",
+     "logo": ""
+    }
+   ],
    "bracket": null,
    "nama": {
     "id": "The Reign Series Vol.3: Ixar Tournament",
