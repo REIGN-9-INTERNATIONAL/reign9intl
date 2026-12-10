@@ -1475,6 +1475,9 @@ const POSE_IXAR_ROLE = {
 
 // ---------- state menu 3 tingkat & sinkronisasi live ----------
 let newsTampil = 6;
+let prestasiFilter = 'semua';
+let prestasiPenuh = false;
+const PRESTASI_AWAL = 6;
 let kategoriTerpilih = 'aktif'; // null | 'aktif' | 'nonaktif' | 'management' (Diklik dulu baru muncul daftar tim/divisi!)
 let timTerpilih = null;      // null | string nama tim/divisi (Diklik dulu baru muncul daftar pemain/anggota!)
 
@@ -1801,7 +1804,11 @@ function gambarData() {
   // 1. Podium, Champion Spotlight (inspirasi nmss.gg), & Hadiah
   const rk = d.ringkas || {};
   $$('[data-juara]').forEach((el) => { const n = rk[`juara${el.dataset.juara}`]; el.textContent = n ? n : '0'; });
-  if ($('[data-hadiah]')) $('[data-hadiah]').textContent = R9.rupiah(rk.totalHadiah) || R9.t('hadiah.kosong');
+  if ($('[data-hadiah]')) {
+    const jmlTurnamen = (d.prestasi || []).length;
+    const jmlPodium = (d.prestasi || []).filter((p) => p.juara >= 1 && p.juara <= 3).length;
+    $('[data-hadiah]').textContent = R9.t('hadiah.rekamIsi').replace('{t}', jmlTurnamen).replace('{p}', jmlPodium);
+  }
 
   const wadahChampion = $('[data-champion-wadah]');
   if (wadahChampion) {
@@ -1979,16 +1986,44 @@ function gambarData() {
   if ($('[data-event-lewat-judul]')) $('[data-event-lewat-judul]').hidden = !lewat.length;
 
   if ($('[data-prestasi]')) {
-    $('[data-prestasi]').innerHTML = (d.prestasi || []).map((p) => `<li>
+    const semuaPrestasi = d.prestasi || [];
+    const namaTim = (p) => String(p.tim || p.divisi || '').trim();
+    const daftarTim = [...new Set(semuaPrestasi.map(namaTim).filter((t) => t && !/^honor of kings$/i.test(t)))];
+    if (prestasiFilter !== 'semua' && prestasiFilter !== 'podium' && !daftarTim.includes(prestasiFilter)) {
+      prestasiFilter = 'semua';
+    }
+    const saringEl = $('[data-prestasi-saring]');
+    if (saringEl) {
+      const opsi = [
+        ['semua', R9.t('prestasi.semua')],
+        ['podium', R9.t('prestasi.podium')],
+        ...daftarTim.map((t) => [t, t]),
+      ];
+      saringEl.innerHTML = opsi.map(([k, lbl]) => `<button type="button" class="prestasi-saring__btn${prestasiFilter === k ? ' aktif' : ''}" data-prestasi-pilih="${esc(k)}" aria-pressed="${prestasiFilter === k}">${esc(lbl)}</button>`).join('');
+    }
+    const terfilter = semuaPrestasi.filter((p) => {
+      if (prestasiFilter === 'podium') return p.juara >= 1 && p.juara <= 3;
+      if (prestasiFilter !== 'semua') return namaTim(p) === prestasiFilter;
+      return true;
+    });
+    const tampil = prestasiPenuh ? terfilter : terfilter.slice(0, PRESTASI_AWAL);
+    $('[data-prestasi]').innerHTML = tampil.map((p) => `<li>
       <button type="button" class="prestasi" data-buka-prestasi="${idAman(p.id)}">
         <span class="prestasi__lencana">${esc(R9.teks(p.peringkat))}</span>
-        <span class="prestasi__nama">${esc(R9.teks(p.turnamen))}<small>${esc([R9.tanggal(p.tanggal), p.divisi].filter(Boolean).join(' · '))}</small></span>
+        <span class="prestasi__nama">${esc(R9.teks(p.turnamen))}<small>${esc([R9.tanggal(p.tanggal), p.tim || p.divisi].filter(Boolean).join(' · '))}</small></span>
         <span class="prestasi__kanan">
           ${p.hadiah ? `<span class="prestasi__hadiah">${esc(R9.rupiah(p.hadiah))}</span>` : ''}
           <span class="prestasi__detail">${esc(R9.t('prestasi.detail'))}</span>
         </span>
       </button>
     </li>`).join('');
+    const aksiEl = $('[data-prestasi-aksi]'), toggleEl = $('[data-prestasi-toggle]');
+    if (aksiEl && toggleEl) {
+      aksiEl.hidden = terfilter.length <= PRESTASI_AWAL;
+      toggleEl.textContent = prestasiPenuh
+        ? R9.t('prestasi.ringkas')
+        : R9.t('prestasi.lihatSemua').replace('{n}', terfilter.length);
+    }
   }
 
   // 4. News (Redirect ke halaman khusus news.html, bukan popup)
@@ -2019,6 +2054,17 @@ $('[data-roster-tim-wadah]')?.addEventListener('click', (e) => {
 });
 
 $('[data-news-lebih]')?.addEventListener('click', () => { newsTampil += 6; gambarData(); });
+$('[data-prestasi-saring]')?.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-prestasi-pilih]');
+  if (!b) return;
+  prestasiFilter = b.dataset.prestasiPilih || 'semua';
+  prestasiPenuh = false;
+  gambarData();
+});
+$('[data-prestasi-toggle]')?.addEventListener('click', () => {
+  prestasiPenuh = !prestasiPenuh;
+  gambarData();
+});
 
 // Modal Detail Pemain (W5): portrait, role, squad, negara, hero pool, era/join date, sosmed, & prestasi
 function cariPemainById(id) {
@@ -2180,11 +2226,9 @@ document.addEventListener('click', (e) => {
   $('.baca__tanggal', dlg).textContent = R9.tanggal(p.tanggal);
   $('.baca__judul', dlg).textContent = turnamen;
   if (meta) {
+    const namaTim = p.tim || p.divisi || 'Reign 9';
     meta.hidden = false;
-    meta.innerHTML = `
-      <span>${esc(R9.t('prestasi.divisi'))}: ${esc(p.divisi || 'Honor of Kings')}</span>
-      <span>${esc(R9.t('prestasi.hadiahLabel'))}: ${esc(p.hadiah ? R9.rupiah(p.hadiah) : R9.t('prestasi.penghargaan'))}</span>
-    `;
+    meta.innerHTML = `<span>${esc(namaTim)}</span>${Number(p.hadiah) > 0 ? `<span>${esc(R9.rupiah(p.hadiah))}</span>` : ''}`;
   }
   const cerita = R9.teks(p.keterangan);
   $('.baca__isi', dlg).textContent = cerita || R9.t('prestasi.ceritaDefault');

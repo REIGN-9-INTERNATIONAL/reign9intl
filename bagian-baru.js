@@ -16,11 +16,30 @@
     <span class="berita__isi"><time datetime="${esc(n.tanggal)}">${esc(R9.tanggal(n.tanggal))}</time>
       <span class="berita__lencana">${TROFI_SVG} ${esc(R9.t('turnamen.lencana'))}</span>
       <h3>${esc(n.judul)}</h3><p>${esc(n.ringkas)}</p><span class="berita__baca">${esc(R9.t('news.baca'))}</span></span></a>`;
+  const inisialPemain = (nama) => {
+    const bersih = String(nama || '').replace(/^r9[.\s_-]*/i, '').trim() || String(nama || '?').trim();
+    return bersih.slice(0, 2).toUpperCase() || 'R9';
+  };
   const daftarJuara = (d, ids) => {
     const peta = new Map(semuaPemain(d).map((p) => [p.id, p]));
-    return ids.map((i) => peta.get(i)).filter(Boolean).map((p) => `<li class="juara-pemain">
-      ${p.foto ? `<img src="${esc(urlMedia(p.foto))}" alt="" loading="lazy" width="160" height="200">` : '<span class="juara-pemain__kosong"></span>'}
-      <span>${esc(p.nickname)}</span></li>`).join('');
+    return ids.map((i) => peta.get(i)).filter(Boolean).map((p) => {
+      const init = inisialPemain(p.nickname);
+      return `<li class="juara-pemain">
+        ${p.foto ? `<img src="${esc(urlMedia(p.foto))}" alt="${esc(p.nickname)}" loading="lazy" width="160" height="200" data-init="${esc(init)}">` : `<span class="juara-pemain__kosong" aria-hidden="true">${esc(init)}</span>`}
+        <span>${esc(p.nickname)}</span></li>`;
+    }).join('');
+  };
+  const pasangFallbackJuara = (wadah) => {
+    if (!wadah) return;
+    wadah.querySelectorAll('.juara-pemain img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const sp = document.createElement('span');
+        sp.className = 'juara-pemain__kosong';
+        sp.setAttribute('aria-hidden', 'true');
+        sp.textContent = img.dataset.init || 'R9';
+        img.replaceWith(sp);
+      }, { once: true });
+    });
   };
 
   // alamat portal member
@@ -103,6 +122,7 @@
         ${R9.teks(t.keterangan) ? `<div class="artikel-berita__isi">${String(R9.teks(t.keterangan)).split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join('')}</div>` : ''}
         <div class="artikel-berita__aksi"><a class="tombol tombol--garis tombol--kecil" href="index.html#news">${esc(R9.t('news.kembali'))}</a></div>
       </div>`;
+    pasangFallbackJuara(w);
     const lain = $('[data-news-lainnya]');
     if (lain) { const x = [...(d.news || []).map(renderKartuBerita), ...beritaTurnamen(d).filter((b) => b.id !== id).map(kartuBeritaTurnamen)]; lain.innerHTML = x.join(''); lain.closest('section').hidden = !x.length; }
   }
@@ -123,10 +143,9 @@
         ${juara != null ? `<div class="br-ronde br-juara"><h4>${esc(R9.t('bracket.juara'))}</h4><div class="br-laga-daftar"><div class="br-trofi">${gbrLogo(juara, ' br-logo--juara')}<span>${TROFI_SVG} ${esc(nama.get(juara) || '')}</span></div></div></div>` : ''}</div></article>`;
     }).join('');
   }
-  function prestasiTotal(d) {
-    const w = $('[data-prestasi-total]'); if (!w) return;
-    const total = d.ringkas?.totalHadiah || 0;
-    w.hidden = !total; $('[data-prestasi-total-angka]').textContent = R9.rupiah(total);
+  function prestasiTotal() {
+    const w = $('[data-prestasi-total]');
+    if (w) w.hidden = true;
   }
   function rosterJuara(d) {
     const prestasi = new Map((d.prestasi || []).map((t) => [t.id, t]));
@@ -218,14 +237,18 @@
       return link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${isi}</a>` : `<span class="sponsor-logo__item">${isi}</span>`;
     }).join('');
   }
-  // detail prestasi (dialog dari app.js): tambahin tim & foto pemain yang juara
+  // detail prestasi (dialog dari app.js): tampilkan foto & nickname pemain yang ikut
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buka-prestasi]'); if (!b) return;
     setTimeout(() => {
+      const dlg = $('[data-baca]');
+      dlg?.querySelectorAll('.juara-daftar--dialog').forEach((x) => x.remove());
       const p = (DATA?.prestasi || []).find((x) => String(x.id) === b.dataset.bukaPrestasi), meta = $('[data-baca-meta]');
       if (!p || !meta) return;
-      if (p.tim) meta.insertAdjacentHTML('beforeend', `<span>${esc(R9.t('turnamen.tim'))}: ${esc(p.tim)}</span>`);
-      if (p.pemain?.length) meta.insertAdjacentHTML('afterend', `<ul class="juara-daftar juara-daftar--dialog">${daftarJuara(DATA, p.pemain)}</ul>`);
+      if (p.pemain?.length) {
+        meta.insertAdjacentHTML('afterend', `<ul class="juara-daftar juara-daftar--dialog">${daftarJuara(DATA, p.pemain)}</ul>`);
+        pasangFallbackJuara(dlg);
+      }
     });
   });
   $('[data-baca]')?.addEventListener('close', () => $$('.juara-daftar--dialog').forEach((x) => x.remove()));

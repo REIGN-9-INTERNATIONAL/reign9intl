@@ -22,7 +22,7 @@
 <link rel="preload" href="font/Reign9Display-Regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="font/oxanium-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="font/font.css?v=2612032232">
-<link rel="stylesheet" href="gaya.css?v=2612050820">
+<link rel="stylesheet" href="gaya.css?v=2612101530">
 </head>
 <body>
 <!-- Sprite SVG Logo disematkan langsung agar dibuka lewat file:// (klik 2x index.html) tetap jalan 100% tanpa kena blokir CORS browser -->
@@ -140,7 +140,9 @@
       <div>
         <h3 class="sub-judul" data-i18n="prestasi.judul">Riwayat prestasi</h3>
         <p class="prestasi-total" data-prestasi-total hidden><span data-i18n="prestasi.total">Total hadiah</span> <b data-prestasi-total-angka></b></p>
+        <div class="prestasi-saring" data-prestasi-saring role="group" aria-label="Filter prestasi"></div>
         <ol class="daftar-prestasi" data-prestasi></ol>
+        <div class="prestasi-aksi" data-prestasi-aksi hidden><button type="button" class="tombol tombol--garis tombol--kecil" data-prestasi-toggle></button></div>
         <h3 class="sub-judul sub-judul--jarak" data-i18n="jadwal.lewat" data-event-lewat-judul hidden>Riwayat pertandingan & event</h3>
         <ol class="daftar-event daftar-event--lewat" data-event-lewat></ol>
       </div>
@@ -294,7 +296,7 @@
       <div class="champion-wadah" data-champion-wadah></div>
       <div class="kartu-hadiah">
         <svg class="kartu-hadiah__piala" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v6h10v8c0 8-6 14-13 15-2 5-5 8-9 9v8h10v6H20v-6h10v-8c-4-1-7-4-9-9C14 34 8 28 8 20v-8h10zm-4 12v2c0 4 2 7 5 8-1-3-1-6-1-10zm36 0h-4c0 4 0 7-1 10 3-1 5-4 5-8z" fill="currentColor"/></svg>
-        <span data-i18n="hadiah.judul">Total hadiah turnamen</span>
+        <span data-hadiah-label data-i18n="hadiah.rekamJudul">Rekor kompetitif</span>
         <strong data-hadiah>0</strong>
       </div>
     </div>
@@ -494,12 +496,12 @@
   <p class="kaki__hak" data-i18n="kaki.hak">© 2026 Reign 9 International.</p>
 </footer>
 
-<script src="bahasa.js?v=2612092330"></script>
+<script src="bahasa.js?v=2612101530"></script>
 <script src="cuitan-ixar.js?v=2612050820"></script>
 <script src="ixar.js?v=2612050820"></script>
 <script src="desain-model.js?v=2612050820"></script>
 <script src="desain.js?v=2612050820"></script>
-<script src="app.js?v=2612092330"></script>
-<script src="bagian-baru.js?v=2612061825"></script>
+<script src="app.js?v=2612101530"></script>
+<script src="bagian-baru.js?v=2612101530"></script>
 </body>
 </html>
