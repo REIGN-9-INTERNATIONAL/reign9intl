@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T07:50:15.163Z",
+ "diperbarui": "2026-12-10T07:51:55.718Z",
  "pemain": {
   "aktif": [
    {
@@ -41,7 +41,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     25
+     25,
+     24
     ]
    },
    {
@@ -63,7 +64,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     25
+     25,
+     24
     ]
    },
    {
@@ -125,7 +127,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     25
+     25,
+     24
     ]
    },
    {
@@ -263,7 +266,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     25
+     25,
+     24
     ]
    },
    {
@@ -535,7 +539,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     25
+     25,
+     24
     ]
    },
    {
@@ -1502,17 +1507,23 @@
    "divisi": "R9 Academy SGR",
    "tim": "R9 Academy SGR",
    "juara": 3,
-   "pemain": [],
-   "gambar": "",
+   "pemain": [
+    45,
+    43,
+    41,
+    44,
+    42
+   ],
+   "gambar": "/media/22b3e60f0fc1f6eac74e0d97b467d97c.jpg",
    "turnamen": {
     "id": "HoK Buleleng Championship Season 1",
     "en": "HoK Buleleng Championship Season 1",
-    "zh": "HoK Buleleng Championship Season 1"
+    "zh": "HoK 布莱伦锦标赛 第一季"
    },
    "keterangan": {
     "id": "Indonesia · Penyelenggara: HoK Buleleng (sponsored by KGS)",
     "en": "Indonesia · Organizer: HoK Buleleng (sponsored by KGS)",
-    "zh": "印度尼西亚 · 主办方：HoK Buleleng（KGS 赞助）"
+    "zh": "印度尼西亚 · 主办方：HoK 布莱伦（由 KGS 赞助）"
    },
    "peringkat": {
     "id": "Juara 3",
