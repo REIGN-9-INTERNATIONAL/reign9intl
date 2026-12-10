@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T07:54:32.938Z",
+ "diperbarui": "2026-12-10T07:56:41.375Z",
  "pemain": {
   "aktif": [
    {
@@ -1411,36 +1411,7 @@
    }
   ]
  },
- "event": [
-  {
-   "id": 1,
-   "jenis": "Turnamen",
-   "mulai": "2026-11-12",
-   "selesai": "",
-   "link": "",
-   "hadiah": 0,
-   "nama": {
-    "id": "KGS Championship S1",
-    "en": "KGS Championship Season 1",
-    "zh": "KGS S1锦标赛"
-   },
-   "tempat": {
-    "id": "Hybrid",
-    "en": "Hybrid",
-    "zh": "混合型"
-   },
-   "keterangan": {
-    "id": "",
-    "en": "",
-    "zh": ""
-   },
-   "hasil": {
-    "id": "",
-    "en": "",
-    "zh": ""
-   }
-  }
- ],
+ "event": [],
  "prestasi": [
   {
    "id": 27,
