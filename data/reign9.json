@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T07:48:55.780Z",
+ "diperbarui": "2026-12-10T07:50:15.163Z",
  "pemain": {
   "aktif": [
    {
@@ -40,7 +40,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     25
+    ]
    },
    {
     "id": 43,
@@ -60,7 +62,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     25
+    ]
    },
    {
     "id": 65,
@@ -120,7 +124,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     25
+    ]
    },
    {
     "id": 3,
@@ -256,7 +262,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     25
+    ]
    },
    {
     "id": 61,
@@ -526,7 +534,9 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     25
+    ]
    },
    {
     "id": 70,
@@ -1461,12 +1471,18 @@
    "divisi": "R9 Academy SGR",
    "tim": "R9 Academy SGR",
    "juara": 3,
-   "pemain": [],
-   "gambar": "",
+   "pemain": [
+    45,
+    43,
+    41,
+    44,
+    42
+   ],
+   "gambar": "/media/eed82acd29a080a7f5278a7a59b408a0.jpg",
    "turnamen": {
     "id": "KCS Training Ground Season 2",
     "en": "KCS Training Ground Season 2",
-    "zh": "KCS Training Ground Season 2"
+    "zh": "KCS 训练营 第二季"
    },
    "keterangan": {
     "id": "Indonesia · Penyelenggara: HoK King Campus Series (KCS)",
