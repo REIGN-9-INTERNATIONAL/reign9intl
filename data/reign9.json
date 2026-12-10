@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T10:21:00.228Z",
+ "diperbarui": "2026-12-10T10:21:09.268Z",
  "pemain": {
   "aktif": [
    {
@@ -2765,11 +2765,16 @@
    "coach": true,
    "status": "buka",
    "hadiah": 500000,
-   "terisi": 1,
+   "terisi": 2,
    "tim": [
     {
      "id": 1,
      "nama": "R9 Academy SGR",
+     "logo": ""
+    },
+    {
+     "id": 2,
+     "nama": "R9 Shinigami",
      "logo": ""
     }
    ],
