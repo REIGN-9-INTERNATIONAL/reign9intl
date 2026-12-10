@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T07:51:55.718Z",
+ "diperbarui": "2026-12-10T07:54:32.938Z",
  "pemain": {
   "aktif": [
    {
@@ -42,7 +42,8 @@
     "foto": "",
     "turnamen": [
      25,
-     24
+     24,
+     22
     ]
    },
    {
@@ -65,7 +66,8 @@
     "foto": "",
     "turnamen": [
      25,
-     24
+     24,
+     22
     ]
    },
    {
@@ -128,7 +130,8 @@
     "foto": "",
     "turnamen": [
      25,
-     24
+     24,
+     22
     ]
    },
    {
@@ -267,7 +270,8 @@
     "foto": "",
     "turnamen": [
      25,
-     24
+     24,
+     22
     ]
    },
    {
@@ -540,7 +544,8 @@
     "foto": "",
     "turnamen": [
      25,
-     24
+     24,
+     22
     ]
    },
    {
@@ -1588,12 +1593,18 @@
    "divisi": "R9 Academy SGR",
    "tim": "R9 Academy SGR",
    "juara": 3,
-   "pemain": [],
-   "gambar": "",
+   "pemain": [
+    45,
+    43,
+    41,
+    44,
+    42
+   ],
+   "gambar": "/media/eb7db5cd28f9e25cb0103e53f29f943d.jpg",
    "turnamen": {
     "id": "HoK KCS Schools Showdown",
     "en": "HoK KCS Schools Showdown",
-    "zh": "HoK KCS Schools Showdown"
+    "zh": "HoK KCS 学校对决"
    },
    "keterangan": {
     "id": "Indonesia · Penyelenggara: HoK King Campus Series (KCS)",
