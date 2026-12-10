@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T07:57:29.755Z",
+ "diperbarui": "2026-12-10T08:35:15.436Z",
  "pemain": {
   "aktif": [
    {
@@ -43,6 +43,7 @@
     "turnamen": [
      25,
      24,
+     23,
      22
     ]
    },
@@ -67,6 +68,7 @@
     "turnamen": [
      25,
      24,
+     23,
      22
     ]
    },
@@ -131,6 +133,7 @@
     "turnamen": [
      25,
      24,
+     23,
      22
     ]
    },
@@ -152,7 +155,24 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/3.jpg?v=1794154654372",
-    "turnamen": []
+    "turnamen": [
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
    },
    {
     "id": 68,
@@ -208,7 +228,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/6.jpg?v=1794197934631",
-    "turnamen": []
+    "turnamen": [
+     21,
+     20,
+     19,
+     18
+    ]
    },
    {
     "id": 67,
@@ -271,6 +296,7 @@
     "turnamen": [
      25,
      24,
+     23,
      22
     ]
    },
@@ -312,7 +338,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     27
+     27,
+     26
     ]
    },
    {
@@ -368,7 +395,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     27
+     27,
+     26
     ]
    },
    {
@@ -408,7 +436,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/11.jpg?v=1794197940787",
-    "turnamen": []
+    "turnamen": [
+     21,
+     20,
+     19,
+     18
+    ]
    },
    {
     "id": 60,
@@ -448,7 +481,24 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/4.jpg?v=1794162789599",
-    "turnamen": []
+    "turnamen": [
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
    },
    {
     "id": 12,
@@ -468,7 +518,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/12.jpg?v=1794198014030",
-    "turnamen": []
+    "turnamen": [
+     21,
+     20,
+     19,
+     18
+    ]
    },
    {
     "id": 10,
@@ -505,7 +560,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     27
+     27,
+     26
     ]
    },
    {
@@ -545,6 +601,7 @@
     "turnamen": [
      25,
      24,
+     23,
      22
     ]
    },
@@ -583,7 +640,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     27
+     27,
+     26
     ]
    },
    {
@@ -604,7 +662,24 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/2.jpg?v=1794163145167",
-    "turnamen": []
+    "turnamen": [
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
    },
    {
     "id": 48,
@@ -625,7 +700,8 @@
     "jenis": "pemain",
     "foto": "",
     "turnamen": [
-     27
+     27,
+     26
     ]
    },
    {
@@ -687,7 +763,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/9.jpg?v=1794197956867",
-    "turnamen": []
+    "turnamen": [
+     21,
+     20,
+     19,
+     18
+    ]
    },
    {
     "id": 55,
@@ -729,7 +810,24 @@
     "negara": "CN",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
    },
    {
     "id": 53,
@@ -885,7 +983,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "gambar/roster/13.jpg?v=1794163055125",
-    "turnamen": []
+    "turnamen": [
+     21,
+     20,
+     19,
+     18
+    ]
    }
   ],
   "nonaktif": [
@@ -903,7 +1006,11 @@
     "negara": "ID",
     "jenis": "coach",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 39,
@@ -1060,7 +1167,12 @@
     "negara": "MY",
     "jenis": "coach",
     "foto": "gambar/roster/18.jpg?v=1794196579320",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 16,
@@ -1080,7 +1192,12 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/16.jpg?v=1794196573586",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 26,
@@ -1096,7 +1213,11 @@
     "negara": "ID",
     "jenis": "coach",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 15,
@@ -1116,7 +1237,12 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/15.jpg?v=1794196586432",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 24,
@@ -1136,7 +1262,11 @@
     "negara": "CN",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 14,
@@ -1156,7 +1286,12 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/14.jpg?v=1794196595861",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 28,
@@ -1172,7 +1307,11 @@
     "negara": "ID",
     "jenis": "coach",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 25,
@@ -1192,7 +1331,11 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 17,
@@ -1212,7 +1355,12 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/17.jpg?v=1794196603152",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 22,
@@ -1231,7 +1379,11 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 19,
@@ -1251,7 +1403,12 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/19.jpg?v=1794196641907",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 23,
@@ -1267,7 +1424,11 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 20,
@@ -1287,7 +1448,12 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/20.jpg?v=1794196609780",
-    "turnamen": []
+    "turnamen": [
+     1,
+     31,
+     30,
+     29
+    ]
    },
    {
     "id": 21,
@@ -1307,7 +1473,11 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     34,
+     33,
+     32
+    ]
    },
    {
     "id": 33,
@@ -1514,7 +1684,13 @@
    "divisi": "R9 Baron",
    "tim": "R9 Baron",
    "juara": 4,
-   "pemain": [],
+   "pemain": [
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Battle of Evenaar S7",
@@ -1539,7 +1715,13 @@
    "divisi": "R9 Academy SGR",
    "tim": "R9 Academy SGR",
    "juara": 16,
-   "pemain": [],
+   "pemain": [
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Battle of Evenaar S7",
@@ -1571,7 +1753,7 @@
     44,
     42
    ],
-   "gambar": "/media/eb7db5cd28f9e25cb0103e53f29f943d.jpg",
+   "gambar": "/media/b0c7f6c53868121df9d799d07d93147c.jpg",
    "turnamen": {
     "id": "HoK KCS Schools Showdown",
     "en": "HoK KCS Schools Showdown",
@@ -1595,7 +1777,13 @@
    "divisi": "R9 Lahai-Roi",
    "tim": "R9 Lahai-Roi",
    "juara": 3,
-   "pemain": [],
+   "pemain": [
+    6,
+    9,
+    11,
+    12,
+    13
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Battle of Nusantara",
@@ -1620,7 +1808,13 @@
    "divisi": "R9 Lahai-Roi",
    "tim": "R9 Lahai-Roi",
    "juara": 32,
-   "pemain": [],
+   "pemain": [
+    6,
+    9,
+    11,
+    12,
+    13
+   ],
    "gambar": "",
    "turnamen": {
     "id": "iBot Bounty Hunter",
@@ -1645,7 +1839,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 16,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "iBot Bounty Hunter",
@@ -1670,7 +1869,13 @@
    "divisi": "R9 Lahai-Roi",
    "tim": "R9 Lahai-Roi",
    "juara": 2,
-   "pemain": [],
+   "pemain": [
+    6,
+    9,
+    11,
+    12,
+    13
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Raze League Season 1",
@@ -1695,7 +1900,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 6,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Raze League Season 1",
@@ -1720,7 +1930,13 @@
    "divisi": "R9 Lahai-Roi",
    "tim": "R9 Lahai-Roi",
    "juara": 8,
-   "pemain": [],
+   "pemain": [
+    6,
+    9,
+    11,
+    12,
+    13
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Kings Ascension League S2",
@@ -1745,7 +1961,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 32,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Kings Ascension League S2",
@@ -1770,7 +1991,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 1,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Rise Kingshin Tournament",
@@ -1795,7 +2021,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 5,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Kings Development League S2",
@@ -1820,7 +2051,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 4,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Garudaku Community Cup: Honor of Kings",
@@ -1845,7 +2081,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 16,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Gaia Tour 2",
@@ -1870,7 +2111,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 4,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "The Hunting Ground: Pulse SEA",
@@ -1926,7 +2172,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 16,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "HoK Medan FT 3",
@@ -1951,7 +2202,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 8,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "HoK Medan FT 2",
@@ -1976,7 +2232,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 8,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "HoK Medan FT 1",
@@ -2001,7 +2262,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 4,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Aldi Kurnia Zuka Tournament",
@@ -2026,7 +2292,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 64,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Open Split Series",
@@ -2051,7 +2322,16 @@
    "divisi": "Eternal Reign",
    "tim": "Eternal Reign",
    "juara": 4,
-   "pemain": [],
+   "pemain": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
    "gambar": "",
    "turnamen": {
     "id": "TAG HOK Series - Open Tournament",
@@ -2076,7 +2356,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 64,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "TAG HOK Series - Open Tournament",
@@ -2101,7 +2386,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 32,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "HoK Community Sumsel",
@@ -2126,7 +2416,12 @@
    "divisi": "R9 Shinigami",
    "tim": "R9 Shinigami",
    "juara": 32,
-   "pemain": [],
+   "pemain": [
+    2,
+    3,
+    4,
+    5
+   ],
    "gambar": "",
    "turnamen": {
     "id": "HoK Ace Domination",
@@ -2151,7 +2446,15 @@
    "divisi": "R9 MY",
    "tim": "R9 MY",
    "juara": 1,
-   "pemain": [],
+   "pemain": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Kings on Scrim S1",
@@ -2176,7 +2479,16 @@
    "divisi": "Eternal Reign",
    "tim": "Eternal Reign",
    "juara": 4,
-   "pemain": [],
+   "pemain": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Ace Cross Tournament S5 5v5",
@@ -2201,7 +2513,15 @@
    "divisi": "R9 MY",
    "tim": "R9 MY",
    "juara": 16,
-   "pemain": [],
+   "pemain": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Dew Challenge Offline Qualifier (Lotus Ampang, KL)",
@@ -2226,7 +2546,15 @@
    "divisi": "R9 MY",
    "tim": "R9 MY",
    "juara": 8,
-   "pemain": [],
+   "pemain": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
    "gambar": "",
    "turnamen": {
     "id": "Ace Cross Tournament S5 5v5",
@@ -2251,7 +2579,16 @@
    "divisi": "Eternal Reign",
    "tim": "Eternal Reign",
    "juara": 8,
-   "pemain": [],
+   "pemain": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
    "gambar": "",
    "turnamen": {
     "id": "The Reign Series Vol. 1: Reignition",
@@ -2276,7 +2613,15 @@
    "divisi": "R9 MY",
    "tim": "R9 MY",
    "juara": 8,
-   "pemain": [],
+   "pemain": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
    "gambar": "",
    "turnamen": {
     "id": "The Reign Series Vol. 1: Reignition",
