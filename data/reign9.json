@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10T14:06:15.057Z",
+ "diperbarui": "2026-12-12T12:26:57.646Z",
  "pemain": {
   "aktif": [
    {
@@ -2765,7 +2765,7 @@
    "coach": true,
    "status": "buka",
    "hadiah": 500000,
-   "terisi": 2,
+   "terisi": 3,
    "tim": [
     {
      "id": 1,
@@ -2775,6 +2775,11 @@
     {
      "id": 2,
      "nama": "R9 Shinigami",
+     "logo": ""
+    },
+    {
+     "id": 3,
+     "nama": "R9 Dewata",
      "logo": ""
     }
    ],
