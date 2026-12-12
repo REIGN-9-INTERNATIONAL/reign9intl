@@ -527,4 +527,5 @@ Object.assign(window.R9_KAMUS, {
   'jadwal.slotTerisi': { id: '{terisi}/{slot} slot terisi', en: '{terisi}/{slot} slots filled', zh: '已报名 {terisi}/{slot}' },
   'jadwal.formatSolo': { id: '1 vs 1 Solo', en: '1v1 Solo', zh: '1v1 单挑' },
   'jadwal.formatTim': { id: '5 vs 5 Tim', en: '5v5 Team', zh: '5v5 团队' },
+  'jadwal.segera': { id: 'Segera', en: 'Soon', zh: '即将公布' },
 });

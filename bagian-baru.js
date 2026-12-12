@@ -3,7 +3,7 @@
 // Jalan setelah app.js: tiap gambarData() selesai, bagian di sini ikut digambar ulang.
 (() => {
   const semuaPemain = (d) => [...(d.pemain?.aktif || []), ...(d.pemain?.nonaktif || [])];
-  const ganti = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+  const ganti = (s, v) => String(s ?? '').replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
   const juaraTeks = (t) => R9.teks(t.peringkat);
   // turnamen yang ada hasilnya otomatis jadi berita
   const beritaTurnamen = (d) => (d.prestasi || []).filter((t) => t.juara > 0).map((t) => ({
@@ -46,7 +46,8 @@
   const PORTAL = 'https://user.reign9.site/';
   function akunLink() {
     for (const a of $$('[data-akun-link]')) {
-      const u = new URL(a.getAttribute('href').replace('https://user.reign9.site/', PORTAL), location.href); u.searchParams.set('l', R9.bahasa); a.href = u.href;
+      const href = a.getAttribute('href'); if (!href) continue;
+      const u = new URL(href.replace('https://user.reign9.site/', PORTAL), location.href); u.searchParams.set('l', R9.bahasa); a.href = u.href;
     }
   }
   // Management: nama & foto pengurus per divisi (jobdesc cuma di admin)
@@ -137,7 +138,7 @@
       const judulRonde = (r) => R9.t(r === n - 1 ? 'bracket.final' : r === n - 2 ? 'bracket.semi' : r === n - 3 ? 'bracket.perempat' : 'bracket.ronde').replace('{n}', r + 1);
       const slot = (l, sisi, r) => { const id = l[sisi], menang = l.menang != null && l.menang === id, kalah = l.menang != null && id != null && !menang;
         return `<div class="br-tim${menang ? ' br-tim--menang' : ''}${kalah ? ' br-tim--kalah' : ''}${id == null ? ' br-tim--kosong' : ''}">${id == null ? '' : gbrLogo(id)}<span>${id == null ? (r ? 'TBD' : 'BYE') : esc(nama.get(id) || '?')}</span>${menang ? '<b>✓</b>' : ''}</div>`; };
-      const juara = k.bracket.ronde.at(-1)[0].menang;
+      const juara = k.bracket.ronde.at(-1)?.[0]?.menang;
       return `<article class="bracket-web"><header><h3 class="sub-judul">${esc(R9.teks(k.nama))}</h3><span>${k.format === 'solo' ? '1 vs 1 · ' : ''}${esc(R9.tanggal(k.tanggal))}${k.hadiah ? ' · ' + esc(R9.rupiah(k.hadiah)) : ''}</span></header>
         <div class="bracket" style="--ronde:${n}">${k.bracket.ronde.map((ronde, r) => `<div class="br-ronde"><h4>${esc(judulRonde(r))}</h4><div class="br-laga-daftar">${ronde.map((l) => `<div class="br-laga">${slot(l, 'a', r)}${slot(l, 'b', r)}</div>`).join('')}</div></div>`).join('')}
         ${juara != null ? `<div class="br-ronde br-juara"><h4>${esc(R9.t('bracket.juara'))}</h4><div class="br-laga-daftar"><div class="br-trofi">${gbrLogo(juara, ' br-logo--juara')}<span>${TROFI_SVG} ${esc(nama.get(juara) || '')}</span></div></div></div>` : ''}</div></article>`;
@@ -194,7 +195,7 @@
   addEventListener('message', (e) => { if (e.origin === 'https://www.tiktok.com' && e.data?.type === 'onStateChange' && e.data.value === 1) hentikanLain(e.source); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-video]'); if (!b) return;
-    const [jenis, id] = b.dataset.video.split(':'); if (!/^[\w-]{8,25}$/.test(id)) return;
+    const [jenis, id] = String(b.dataset.video || '').split(':'); if (!id || !/^[\w-]{8,25}$/.test(id)) return;
     const f = document.createElement('iframe');
     f.src = jenis === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1` : TT_PLAYER(id);
     f.title = b.getAttribute('aria-label') || 'Video'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; accelerometer; gyroscope'; f.allowFullscreen = true;

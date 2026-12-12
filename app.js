@@ -2678,7 +2678,7 @@ gambarData();
   $$('[data-pfp-buka]').forEach((b) => b.addEventListener('click', () => bukaDialog(b.dataset.pfpBuka)));
   $$('.pfp__dialog').forEach((d) => {
     d.addEventListener('click', (e) => { if (e.target === d) tutup(d); }); // klik di luar kotak = tutup
-    $('[data-pfp-tutup]', d).addEventListener('click', () => tutup(d));
+    $('[data-pfp-tutup]', d)?.addEventListener('click', () => tutup(d));
   });
   Object.entries(wadah).forEach(([grup, w]) => w.addEventListener('click', (e) => {
     const b = e.target.closest('.pfp__opsi'); if (!b) return;
