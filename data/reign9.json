@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-14T04:47:54.442Z",
+ "diperbarui": "2026-12-14T05:12:21.983Z",
  "pemain": {
   "aktif": [
    {
@@ -1625,22 +1625,22 @@
    "juara": 4,
    "pemain": [
     66,
-    67,
     68,
-    69,
+    67,
+    71,
     70,
-    71
+    69
    ],
    "gambar": "",
    "turnamen": {
     "id": "KGS City Qualifier Bali",
     "en": "KGS City Qualifier Bali",
-    "zh": "KGS City Qualifier Bali"
+    "zh": "KGS 巴厘岛城市预选赛"
    },
    "keterangan": {
     "id": "Indonesia (Bali) · KGS City Qualifier",
     "en": "Indonesia (Bali) · KGS City Qualifier",
-    "zh": "印度尼西亚（巴厘岛）· KGS City Qualifier"
+    "zh": "印度尼西亚（巴厘岛）· KGS 城市预选赛"
    },
    "peringkat": {
     "id": "Peringkat 4",
