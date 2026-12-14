@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-14T07:53:14.658Z",
+ "diperbarui": "2026-12-14T07:59:02.956Z",
  "pemain": {
   "aktif": [
    {
@@ -1615,6 +1615,34 @@
   ]
  },
  "event": [
+  {
+   "id": 2,
+   "jenis": "Turnamen",
+   "mulai": "2026-12-12",
+   "selesai": "2026-12-12",
+   "link": "https://www.instagram.com/p/Dg47oLBkvY_/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+   "hadiah": 0,
+   "nama": {
+    "id": "KGS Championship Season 1 - Online Qualifier",
+    "en": "KGS Championship Season 1 - Online Qualifier",
+    "zh": "KGS锦标赛第一季——线上资格赛"
+   },
+   "tempat": {
+    "id": "Online",
+    "en": "Online",
+    "zh": "在线"
+   },
+   "keterangan": {
+    "id": "Rosters attending the tournament from Reign 9 Dewata (Bracket E and made it to the semifinal qualifier), Reign 9 Academy Singaraja (Bracket A, had to stop the journey on the first attempt), and Reign9 Trial (Bracket C, who managed it to the last)",
+    "en": "The teams participating in the tournament were Reign 9 Dewata (Bracket E, which advanced to the semifinal qualifier), Reign 9 Academy Singaraja (Bracket A, which was eliminated in the first round), and Reign 9 Trial (Bracket C, which made it all the way to the final).",
+    "zh": "参加本次锦标赛的队伍包括：Reign 9 Dewata（E组，成功晋级半决赛资格赛）、Reign 9 Academy Singaraja（A组，首轮即止步）以及Reign 9 Trial（C组，一路闯入决赛）"
+   },
+   "hasil": {
+    "id": "Winning Bracket C and secured to Top 32 Knouckout Stage",
+    "en": "Winning Bracket C and advanced to the Top 32 Knockout Stage",
+    "zh": "晋级C组胜者组，并锁定32强淘汰赛席位"
+   }
+  },
   {
    "id": 1,
    "jenis": "Turnamen",
