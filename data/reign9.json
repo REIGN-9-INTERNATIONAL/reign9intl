@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-14T07:59:02.956Z",
+ "diperbarui": "2026-12-14T08:02:11.825Z",
  "pemain": {
   "aktif": [
    {
@@ -1669,6 +1669,34 @@
     "id": "Secured to Top 8",
     "en": "Secured a Spot in the Top 8",
     "zh": "锁定前八名"
+   }
+  },
+  {
+   "id": 3,
+   "jenis": "Turnamen",
+   "mulai": "2026-12-14",
+   "selesai": "2026-12-15",
+   "link": "",
+   "hadiah": 44000000,
+   "nama": {
+    "id": "KGS Championship S1 - Top 8 Stage",
+    "en": "KGS Championship S1 - Top 8 Stage",
+    "zh": "KGS锦标赛S1 - 八强赛阶段"
+   },
+   "tempat": {
+    "id": "Online",
+    "en": "Online",
+    "zh": "在线"
+   },
+   "keterangan": {
+    "id": "",
+    "en": "",
+    "zh": ""
+   },
+   "hasil": {
+    "id": "TBD",
+    "en": "TBD",
+    "zh": "待定"
    }
   }
  ],
