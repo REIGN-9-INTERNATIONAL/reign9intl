@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-12T12:26:57.646Z",
+ "diperbarui": "2026-12-14T04:47:52.258Z",
  "pemain": {
   "aktif": [
    {
@@ -110,7 +110,13 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     39,
+     38,
+     37,
+     36,
+     35
+    ]
    },
    {
     "id": 41,
@@ -192,7 +198,13 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     39,
+     38,
+     37,
+     36,
+     35
+    ]
    },
    {
     "id": 7,
@@ -253,7 +265,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     39,
+     38,
+     37,
+     36
+    ]
    },
    {
     "id": 62,
@@ -374,7 +391,9 @@
     "negara": "MY",
     "jenis": "coach",
     "foto": "gambar/roster/64.jpg?v=1794198552755",
-    "turnamen": []
+    "turnamen": [
+     28
+    ]
    },
    {
     "id": 49,
@@ -578,7 +597,13 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     39,
+     38,
+     37,
+     36,
+     35
+    ]
    },
    {
     "id": 42,
@@ -623,7 +648,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     39,
+     38,
+     37,
+     36
+    ]
    },
    {
     "id": 50,
@@ -721,7 +751,12 @@
     "negara": "ID",
     "jenis": "pemain",
     "foto": "",
-    "turnamen": []
+    "turnamen": [
+     39,
+     38,
+     37,
+     36
+    ]
    },
    {
     "id": 54,
@@ -907,9 +942,7 @@
     "negara": "MY",
     "jenis": "pemain",
     "foto": "gambar/roster/51.jpg?v=1794197501875",
-    "turnamen": [
-     28
-    ]
+    "turnamen": []
    },
    {
     "id": 56,
@@ -1584,6 +1617,38 @@
  "event": [],
  "prestasi": [
   {
+   "id": 39,
+   "tanggal": "2026-11-28",
+   "hadiah": 0,
+   "divisi": "R9 Dewata",
+   "tim": "R9 Dewata",
+   "juara": 4,
+   "pemain": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "gambar": "",
+   "turnamen": {
+    "id": "KGS City Qualifier Bali",
+    "en": "KGS City Qualifier Bali",
+    "zh": "KGS City Qualifier Bali"
+   },
+   "keterangan": {
+    "id": "Indonesia (Bali) · KGS City Qualifier",
+    "en": "Indonesia (Bali) · KGS City Qualifier",
+    "zh": "印度尼西亚（巴厘岛）· KGS City Qualifier"
+   },
+   "peringkat": {
+    "id": "Peringkat 4",
+    "en": "Top 4",
+    "zh": "第4名"
+   }
+  },
+  {
    "id": 27,
    "tanggal": "2026-11-17",
    "hadiah": 0,
@@ -1675,6 +1740,38 @@
     "id": "Juara 3",
     "en": "3rd Place",
     "zh": "季军"
+   }
+  },
+  {
+   "id": 38,
+   "tanggal": "2026-11-14",
+   "hadiah": 0,
+   "divisi": "R9 Dewata",
+   "tim": "R9 Dewata",
+   "juara": 8,
+   "pemain": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Buleleng Online Tournament",
+    "en": "HoK Buleleng Online Tournament",
+    "zh": "HoK Buleleng Online Tournament"
+   },
+   "keterangan": {
+    "id": "Indonesia (Bali) · HoK Buleleng",
+    "en": "Indonesia (Bali) · HoK Buleleng",
+    "zh": "印度尼西亚（巴厘岛）· HoK Buleleng"
+   },
+   "peringkat": {
+    "id": "Peringkat 8",
+    "en": "Top 8",
+    "zh": "第8名"
    }
   },
   {
@@ -2142,11 +2239,11 @@
    "tim": "R9 Pixel",
    "juara": 16,
    "pemain": [
+    64,
     54,
     55,
     53,
-    52,
-    51
+    52
    ],
    "gambar": "",
    "turnamen": {
@@ -2158,6 +2255,38 @@
     "id": "Malaysia · Group Stage",
     "en": "Malaysia · Group Stage",
     "zh": "马来西亚 · 小组赛"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 37,
+   "tanggal": "2026-06-28",
+   "hadiah": 0,
+   "divisi": "R9 Dewata",
+   "tim": "R9 Dewata",
+   "juara": 16,
+   "pemain": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Bali Ace S5 June Edition",
+    "en": "HoK Bali Ace S5 June Edition",
+    "zh": "HoK Bali Ace S5 June Edition"
+   },
+   "keterangan": {
+    "id": "Indonesia (Bali) · HoK Bali Ace",
+    "en": "Indonesia (Bali) · HoK Bali Ace",
+    "zh": "印度尼西亚（巴厘岛）· HoK Bali Ace"
    },
    "peringkat": {
     "id": "Peringkat 16",
@@ -2638,6 +2767,67 @@
     "en": "Top 8",
     "zh": "第8名"
    }
+  },
+  {
+   "id": 36,
+   "tanggal": "2026-05-17",
+   "hadiah": 0,
+   "divisi": "R9 Dewata",
+   "tim": "R9 Dewata",
+   "juara": 16,
+   "pemain": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+   ],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Bali Ace S5",
+    "en": "HoK Bali Ace S5",
+    "zh": "HoK Bali Ace S5"
+   },
+   "keterangan": {
+    "id": "Indonesia (Bali) · HoK Bali Ace",
+    "en": "Indonesia (Bali) · HoK Bali Ace",
+    "zh": "印度尼西亚（巴厘岛）· HoK Bali Ace"
+   },
+   "peringkat": {
+    "id": "Peringkat 16",
+    "en": "Top 16",
+    "zh": "第16名"
+   }
+  },
+  {
+   "id": 35,
+   "tanggal": "2025-12-07",
+   "hadiah": 0,
+   "divisi": "R9 Dewata",
+   "tim": "R9 Dewata",
+   "juara": 2,
+   "pemain": [
+    66,
+    68,
+    71
+   ],
+   "gambar": "",
+   "turnamen": {
+    "id": "HoK Bali Offline Tournament",
+    "en": "HoK Bali Offline Tournament",
+    "zh": "HoK Bali Offline Tournament"
+   },
+   "keterangan": {
+    "id": "Indonesia (Bali) · Offline Tournament · Pemain: R9.HackClaw/小文, R9.RYY, R9.F44",
+    "en": "Indonesia (Bali) · Offline Tournament · Players: R9.HackClaw/小文, R9.RYY, R9.F44",
+    "zh": "印度尼西亚（巴厘岛）· 线下赛 · 参赛选手：R9.HackClaw/小文、R9.RYY、R9.F44"
+   },
+   "peringkat": {
+    "id": "Juara 2",
+    "en": "Runner-up",
+    "zh": "亚军"
+   }
   }
  ],
  "news": [
@@ -2852,7 +3042,7 @@
  ],
  "ringkas": {
   "juara1": 2,
-  "juara2": 1,
+  "juara2": 2,
   "juara3": 4,
   "totalHadiah": 0
  }
