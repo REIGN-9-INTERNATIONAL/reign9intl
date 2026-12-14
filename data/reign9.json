@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-14T05:12:21.983Z",
+ "diperbarui": "2026-12-14T07:53:14.658Z",
  "pemain": {
   "aktif": [
    {
@@ -1614,7 +1614,36 @@
    }
   ]
  },
- "event": [],
+ "event": [
+  {
+   "id": 1,
+   "jenis": "Turnamen",
+   "mulai": "2026-12-13",
+   "selesai": "2026-12-13",
+   "link": "https://www.instagram.com/p/Dg4_Ue3khTm/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+   "hadiah": 0,
+   "nama": {
+    "id": "KGS Championship Season 1 - Knockout Stage 32",
+    "en": "KGS Championship Season 1 - Knockout Stage 32",
+    "zh": "KGS锦标赛第一赛季——淘汰赛32强"
+   },
+   "tempat": {
+    "id": "Online",
+    "en": "Online",
+    "zh": "在线"
+   },
+   "keterangan": {
+    "id": "THE KNOCKOUT STAGE IS CALLING!\n\nSebanyak 32 tim telah siap untuk melanjutkan perjuangan mereka di KGS Championship Season 1 - Knockout Stage!\n\nBabak baru dimulai, persaingan semakin sengit, dan setiap pertandingan akan menjadi penentu.\nSiapa yang mampu bertahan hingga akhir dan membawa pulang gelar juara?\n\nTulis tim jagoan kalian!\n\nLET THE BATTLE BEGIN!\n\n#HOKKGS #HOK #HonorOfKings #KGS1st #TheBattleStartsWithUs",
+    "en": "THE KNOCKOUT STAGE IS HERE!\n\nA total of 32 teams are ready to continue their journey in the KGS Championship Season 1 – Knockout Stage!\n\nA new phase has begun, the competition is heating up, and every match will be decisive.\nWho will make it to the end and take home the championship title?\n\nPick your favorite team!\n\nLET THE BATTLE BEGIN!\n\n#HOKKGS #HOK #HonorOfKings #KGS1st #TheBattleStartsWithUs",
+    "zh": "淘汰赛即将打响！\n\n共有32支战队已整装待发，准备在KGS锦标赛第一季——淘汰赛中继续征战！\n\n新阶段拉开帷幕，竞争愈发激烈，每一场比赛都至关重要。\n究竟谁能坚持到最后，捧起冠军奖杯？\n\n快来为你们支持的战队加油吧！\n\n战斗，开始吧！\n\n#HOKKGS #HOK #HonorOfKings #KGS1st #TheBattleStartsWithUs"
+   },
+   "hasil": {
+    "id": "Secured to Top 8",
+    "en": "Secured a Spot in the Top 8",
+    "zh": "锁定前八名"
+   }
+  }
+ ],
  "prestasi": [
   {
    "id": 39,
