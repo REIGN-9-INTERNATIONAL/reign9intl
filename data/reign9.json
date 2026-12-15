@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-15T16:12:44.858Z",
+ "diperbarui": "2026-12-15T16:13:37.914Z",
  "pemain": {
   "aktif": [
    {
@@ -3034,121 +3034,7 @@
   "foto": "/media/1cdb2fc8904a4053fc7ba5e2f16c31df.jpg",
   "catatan": ""
  },
- "kompetisi": [
-  {
-   "id": 1,
-   "format": "tim",
-   "best_of": 3,
-   "checkin_buka": false,
-   "peserta": "semua",
-   "tanggal": "2026-12-25",
-   "inti": 5,
-   "cadangan": 2,
-   "slot": 32,
-   "coach": true,
-   "status": "bracket",
-   "hadiah": 500000,
-   "terisi": 3,
-   "tim": [
-    {
-     "id": 1,
-     "nama": "R9 Academy SGR",
-     "logo": "",
-     "checkin": false
-    },
-    {
-     "id": 2,
-     "nama": "R9 Shinigami",
-     "logo": "",
-     "checkin": false
-    },
-    {
-     "id": 3,
-     "nama": "R9 Dewata",
-     "logo": "",
-     "checkin": false
-    }
-   ],
-   "bracket": {
-    "ronde": [
-     [
-      {
-       "a": 1,
-       "b": 3,
-       "menang": null,
-       "skor_a": 0,
-       "skor_b": 0,
-       "bo": 3,
-       "wo": false,
-       "bukti": [],
-       "lapor": null,
-       "room": {
-        "host": "tim_atas",
-        "jadwal": ""
-       }
-      },
-      {
-       "a": 2,
-       "b": null,
-       "menang": 2,
-       "skor_a": 0,
-       "skor_b": 0,
-       "bo": 3,
-       "wo": false,
-       "bukti": [],
-       "lapor": null,
-       "room": {
-        "host": "tim_atas",
-        "jadwal": ""
-       }
-      }
-     ],
-     [
-      {
-       "a": null,
-       "b": 2,
-       "menang": null,
-       "skor_a": 0,
-       "skor_b": 0,
-       "bo": 3,
-       "wo": false,
-       "bukti": [],
-       "lapor": null,
-       "room": {
-        "host": "tim_atas",
-        "jadwal": ""
-       }
-      }
-     ]
-    ],
-    "juara3": {
-     "a": null,
-     "b": null,
-     "menang": null,
-     "skor_a": 0,
-     "skor_b": 0,
-     "bo": 3,
-     "wo": false,
-     "bukti": [],
-     "lapor": null,
-     "room": {
-      "host": "tim_atas",
-      "jadwal": ""
-     }
-    }
-   },
-   "nama": {
-    "id": "The Reign Series Vol.3: Ixar Tournament",
-    "en": "The Reign Series, Vol. 3: The Ixar Tournament",
-    "zh": "《统治》系列第3卷：伊克萨尔锦标赛"
-   },
-   "keterangan": {
-    "id": "THE REIGN SERIES VOL. 3: IXAR TOURNAMENT\n\nEra baru REIGN 9 International resmi dimulai. Bersamaan dengan debut maskot kebanggaan kami, IXAR, turnamen 5v5 Honor of Kings ini hadir untuk menguji strategi, mekanik, dan mental juara tim terbaik di arena. Buktikan dominasi timmu dan rebut takhta tertinggi di Volume 3!",
-    "en": "THE REIGN SERIES VOL. 3: IXAR TOURNAMENT\n\nA new era of REIGN 9 International has officially begun. Along with the debut of our pride and joy, the IXAR mascot, this 5v5 Honor of Kings tournament is here to test the strategies, mechanics, and champion mentality of the best teams in the arena. Prove your team’s dominance and claim the highest throne in Volume 3!",
-    "zh": "《REIGN》系列第3卷：IXAR锦标赛\n\n《REIGN 9 International》的新时代正式拉开帷幕。伴随着我们引以为傲的吉祥物IXAR的首次亮相，这场《王者荣耀》5v5锦标赛将考验赛场上顶尖战队在战术、操作和冠军心态方面的实力。在第三卷中证明你战队的统治力，夺取至高王座！"
-   }
-  }
- ],
+ "kompetisi": [],
  "produk": [],
  "cuitan": [],
  "eventToken80": {
