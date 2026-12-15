@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-15T15:25:13.186Z",
+ "diperbarui": "2026-12-15T15:25:45.957Z",
  "pemain": {
   "aktif": [
    {
@@ -3028,106 +3028,7 @@
  "galeri": [],
  "sponsor": [],
  "jersey": null,
- "kompetisi": [
-  {
-   "id": 1,
-   "format": "tim",
-   "best_of": 3,
-   "checkin_buka": true,
-   "peserta": "semua",
-   "tanggal": "2026-12-25",
-   "inti": 5,
-   "cadangan": 2,
-   "slot": 32,
-   "coach": true,
-   "status": "bracket",
-   "hadiah": 500000,
-   "terisi": 3,
-   "tim": [
-    {
-     "id": 1,
-     "nama": "R9 Academy SGR",
-     "logo": "",
-     "checkin": false
-    },
-    {
-     "id": 2,
-     "nama": "R9 Shinigami",
-     "logo": "",
-     "checkin": false
-    },
-    {
-     "id": 3,
-     "nama": "R9 Dewata",
-     "logo": "",
-     "checkin": false
-    }
-   ],
-   "bracket": {
-    "ronde": [
-     [
-      {
-       "a": 2,
-       "b": 1,
-       "menang": null,
-       "skor_a": 0,
-       "skor_b": 0,
-       "bo": 3,
-       "wo": false,
-       "bukti": [],
-       "lapor": null,
-       "room": {
-        "host": "tim_atas",
-        "jadwal": ""
-       }
-      },
-      {
-       "a": 3,
-       "b": null,
-       "menang": 3,
-       "skor_a": 0,
-       "skor_b": 0,
-       "bo": 3,
-       "wo": false,
-       "bukti": [],
-       "lapor": null,
-       "room": {
-        "host": "tim_atas",
-        "jadwal": ""
-       }
-      }
-     ],
-     [
-      {
-       "a": null,
-       "b": 3,
-       "menang": null,
-       "skor_a": 0,
-       "skor_b": 0,
-       "bo": 3,
-       "wo": false,
-       "bukti": [],
-       "lapor": null,
-       "room": {
-        "host": "tim_atas",
-        "jadwal": ""
-       }
-      }
-     ]
-    ]
-   },
-   "nama": {
-    "id": "The Reign Series Vol.3: Ixar Tournament",
-    "en": "",
-    "zh": ""
-   },
-   "keterangan": {
-    "id": "THE REIGN SERIES VOL. 3: IXAR TOURNAMENT\n\nEra baru REIGN 9 International resmi dimulai. Bersamaan dengan debut maskot kebanggaan kami, IXAR, turnamen 5v5 Honor of Kings ini hadir untuk menguji strategi, mekanik, dan mental juara tim terbaik di arena. Buktikan dominasi timmu dan rebut takhta tertinggi di Volume 3!",
-    "en": "",
-    "zh": ""
-   }
-  }
- ],
+ "kompetisi": [],
  "produk": [],
  "cuitan": [],
  "eventToken80": {
