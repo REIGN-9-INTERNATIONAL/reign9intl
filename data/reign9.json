@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-14T08:02:11.825Z",
+ "diperbarui": "2026-12-15T15:24:47.131Z",
  "pemain": {
   "aktif": [
    {
@@ -3032,33 +3032,90 @@
   {
    "id": 1,
    "format": "tim",
+   "best_of": 3,
+   "checkin_buka": false,
    "peserta": "semua",
    "tanggal": "2026-12-25",
    "inti": 5,
    "cadangan": 2,
    "slot": 32,
    "coach": true,
-   "status": "buka",
+   "status": "bracket",
    "hadiah": 500000,
    "terisi": 3,
    "tim": [
     {
      "id": 1,
      "nama": "R9 Academy SGR",
-     "logo": ""
+     "logo": "",
+     "checkin": false
     },
     {
      "id": 2,
      "nama": "R9 Shinigami",
-     "logo": ""
+     "logo": "",
+     "checkin": false
     },
     {
      "id": 3,
      "nama": "R9 Dewata",
-     "logo": ""
+     "logo": "",
+     "checkin": false
     }
    ],
-   "bracket": null,
+   "bracket": {
+    "ronde": [
+     [
+      {
+       "a": 2,
+       "b": 1,
+       "menang": null,
+       "skor_a": 0,
+       "skor_b": 0,
+       "bo": 3,
+       "wo": false,
+       "bukti": [],
+       "lapor": null,
+       "room": {
+        "host": "tim_atas",
+        "jadwal": ""
+       }
+      },
+      {
+       "a": 3,
+       "b": null,
+       "menang": 3,
+       "skor_a": 0,
+       "skor_b": 0,
+       "bo": 3,
+       "wo": false,
+       "bukti": [],
+       "lapor": null,
+       "room": {
+        "host": "tim_atas",
+        "jadwal": ""
+       }
+      }
+     ],
+     [
+      {
+       "a": null,
+       "b": 3,
+       "menang": null,
+       "skor_a": 0,
+       "skor_b": 0,
+       "bo": 3,
+       "wo": false,
+       "bukti": [],
+       "lapor": null,
+       "room": {
+        "host": "tim_atas",
+        "jadwal": ""
+       }
+      }
+     ]
+    ]
+   },
    "nama": {
     "id": "The Reign Series Vol.3: Ixar Tournament",
     "en": "",
