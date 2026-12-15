@@ -140,7 +140,7 @@
         return `<div class="br-tim${menang ? ' br-tim--menang' : ''}${kalah ? ' br-tim--kalah' : ''}${id == null ? ' br-tim--kosong' : ''}">${id == null ? '' : gbrLogo(id)}<span>${id == null ? (r ? 'TBD' : 'BYE') : esc(nama.get(id) || '?')}</span>${menang ? '<b>✓</b>' : ''}</div>`; };
       const juara = k.bracket.ronde.at(-1)?.[0]?.menang;
       return `<article class="bracket-web"><header><h3 class="sub-judul">${esc(R9.teks(k.nama))}</h3><span>${k.format === 'solo' ? '1 vs 1 · ' : ''}${esc(R9.tanggal(k.tanggal))}${k.hadiah ? ' · ' + esc(R9.rupiah(k.hadiah)) : ''}</span></header>
-        <div class="bracket" style="--ronde:${n}">${k.bracket.ronde.map((ronde, r) => `<div class="br-ronde"><h4>${esc(judulRonde(r))}</h4><div class="br-laga-daftar">${ronde.map((l) => `<div class="br-laga">${slot(l, 'a', r)}${slot(l, 'b', r)}</div>`).join('')}</div></div>`).join('')}
+        <div class="bracket" style="--ronde:${n}">${k.bracket.ronde.map((ronde, r) => `<div class="br-ronde"><h4>${esc(judulRonde(r))}</h4><div class="br-laga-daftar">${ronde.map((l) => `<div class="br-laga">${slot(l, 'a', r)}${slot(l, 'b', r)}</div>`).join('')}${r === n - 1 && k.bracket.juara3 ? `<div class="br-juara3"><h5>🥉 ${esc(R9.t('bracket.juara3') || 'Juara 3')}</h5><div class="br-laga">${slot(k.bracket.juara3, 'a', r)}${slot(k.bracket.juara3, 'b', r)}</div></div>` : ''}</div></div>`).join('')}
         ${juara != null ? `<div class="br-ronde br-juara"><h4>${esc(R9.t('bracket.juara'))}</h4><div class="br-laga-daftar"><div class="br-trofi">${gbrLogo(juara, ' br-logo--juara')}<span>${TROFI_SVG} ${esc(nama.get(juara) || '')}</span></div></div></div>` : ''}</div></article>`;
     }).join('');
   }
