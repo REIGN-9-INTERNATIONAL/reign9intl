@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-15T15:24:48.748Z",
+ "diperbarui": "2026-12-15T15:25:13.186Z",
  "pemain": {
   "aktif": [
    {
@@ -3033,7 +3033,7 @@
    "id": 1,
    "format": "tim",
    "best_of": 3,
-   "checkin_buka": false,
+   "checkin_buka": true,
    "peserta": "semua",
    "tanggal": "2026-12-25",
    "inti": 5,
