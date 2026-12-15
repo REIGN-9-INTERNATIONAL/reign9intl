@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-15T15:26:04.263Z",
+ "diperbarui": "2026-12-15T15:27:40.626Z",
  "pemain": {
   "aktif": [
    {
@@ -3027,7 +3027,13 @@
  ],
  "galeri": [],
  "sponsor": [],
- "jersey": null,
+ "jersey": {
+  "nama": "",
+  "harga": 0,
+  "link": "",
+  "foto": "",
+  "catatan": ""
+ },
  "kompetisi": [
   {
    "id": 1,
