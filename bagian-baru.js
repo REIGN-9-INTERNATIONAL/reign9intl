@@ -229,14 +229,44 @@
     akunLink();
   }
   function sponsor(d) {
-    const w = $('[data-sponsor]'); if (!w) return;
-    const s = (d.sponsor || []).filter((x) => x.logo || x.nama);
-    w.hidden = !s.length;
-    $('[data-sponsor-baris]').innerHTML = s.map((x) => {
-      const isi = x.logo ? `<img src="${esc(urlMedia(x.logo))}" alt="${esc(x.nama)}" loading="lazy" height="56">` : `<span>${esc(x.nama)}</span>`;
-      const link = tautanAman(x.link);
-      return link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${isi}</a>` : `<span class="sponsor-logo__item">${isi}</span>`;
-    }).join('');
+    const s = (d.sponsor || []).filter((x) => (x.logo || x.nama) && (x.lingkup || 'semua') === 'semua');
+    const top = $('[data-sponsor-top]');
+    if (top) {
+      const utama = s.filter((x) => ['title_sponsor', 'official_sponsor'].includes(x.tier || 'official_sponsor'));
+      top.hidden = !utama.length;
+      if (utama.length) {
+        top.innerHTML = `<span class="sponsor-top__lbl">${esc(R9.t('sponsor.resmi') || 'Supported by')}</span>${utama.map((x) => {
+          const isi = x.logo ? `<img src="${esc(urlMedia(x.logo))}" alt="${esc(x.nama)}" loading="lazy" height="28">` : `<span>${esc(x.nama)}</span>`;
+          const link = tautanAman(x.link);
+          return link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${isi}</a>` : `<span class="sponsor-top__item">${isi}</span>`;
+        }).join('')}`;
+      }
+    }
+    const w = $('[data-sponsor]'), slots = $('[data-sponsor-slots]');
+    const TIERS = [
+      ['title_sponsor', 'TITLE SPONSOR', 'Slot Terbuka · Jersey Dada Depan, Header Web & Stream'],
+      ['official_sponsor', 'OFFICIAL SPONSOR', 'Slot Terbuka · Lengan Jersey, Overlay & Poster Matchday'],
+      ['media_partner', 'MEDIA PARTNER', 'Slot Terbuka · Publikasi Event, Recap & Social Media R9'],
+      ['community_partner', 'COMMUNITY PARTNER', 'Slot Terbuka · Turnamen In-House, Discord & Guild Partner'],
+    ];
+    if (w) {
+      w.hidden = !s.length;
+      $('[data-sponsor-baris]').innerHTML = TIERS.map(([key, label]) => {
+        const grup = s.filter((x) => (x.tier || 'official_sponsor') === key);
+        if (!grup.length) return '';
+        return `<div class="sponsor-tier"><h4>${esc(label)}</h4><div class="sponsor-tier__list">${grup.map((x) => {
+          const isi = x.logo ? `<img src="${esc(urlMedia(x.logo))}" alt="${esc(x.nama)}" loading="lazy" height="52">` : `<span>${esc(x.nama)}</span>`;
+          const link = tautanAman(x.link);
+          return (link ? `<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${isi}</a>` : `<span class="sponsor-logo__item">${isi}</span>`)
+            + (x.tagline ? `<small class="sponsor-tagline">${esc(x.tagline)}</small>` : '');
+        }).join('')}</div></div>`;
+      }).join('');
+    }
+    if (slots) {
+      const kosong = TIERS.filter(([key]) => !s.some((x) => (x.tier || 'official_sponsor') === key));
+      slots.hidden = !kosong.length;
+      slots.innerHTML = kosong.map(([, label, desc]) => `<div class="sponsor-slot"><strong>${esc(label)}</strong><span>${esc(desc)}</span><a class="tombol tombol--kecil" href="#contact">${esc(R9.t('sponsor.cta') || 'Ajukan Kerja Sama')}</a></div>`).join('');
+    }
   }
   // detail prestasi (dialog dari app.js): tampilkan foto & nickname pemain yang ikut
   document.addEventListener('click', (e) => {
@@ -323,6 +353,22 @@
         <div class="live-strip__kanan">
           <span class="live-strip__meta">${esc(R9.tanggal(buka.tanggal))}${buka.hadiah ? ` · ${esc(R9.rupiah(buka.hadiah))}` : ''}</span>
           <a class="tombol tombol--utama tombol--kecil live-strip__cta" href="${PORTAL}#turnamen/${idAman(buka.id) || buka.id}" data-akun-link>${esc(R9.t('live.ctaDaftar'))}</a>
+        </div>
+      </div>`;
+      return;
+    }
+
+    const drop = d.liveDrop;
+    if (drop && (drop.redeemAktif > 0 || drop.doorprize)) {
+      w.hidden = false;
+      const judulDrop = drop.doorprize ? `Spin Wheel Prize: ${drop.doorprize.judul}${drop.doorprize.hadiah ? ` (${drop.doorprize.hadiah})` : ''}` : `${drop.redeemAktif} Kode Redeem Aktif di Portal`;
+      w.innerHTML = `<div class="live-strip__isi">
+        <div class="live-strip__kiri">
+          <span class="live-strip__lencana live-strip__lencana--drop">🎁 LIVE DROP</span>
+          <strong class="live-strip__judul">${esc(judulDrop)}</strong>
+        </div>
+        <div class="live-strip__kanan">
+          <a class="tombol tombol--utama tombol--kecil live-strip__cta" href="${PORTAL}#doorprize" data-akun-link>${esc(R9.t('live.ctaPortal') || 'Klaim di Portal')}</a>
         </div>
       </div>`;
       return;
@@ -421,4 +467,10 @@
   gambarData = function () { asli(); try { gambarBaru(); pasangGerak(); } catch (e) { console.error(e); } };
   document.addEventListener('r9:bahasa', () => { try { gambarBaru(); pasangGerak(); } catch (e) { console.error(e); } });
   gambarBaru(); pasangGerak();
+  setInterval(() => {
+    if (document.hidden || !DATA?.kompetisi?.some((k) => k.status === 'bracket')) return;
+    fetch(`${API_LIVE}/api/publik`).then((r) => (r.ok ? r.json() : null)).then((live) => {
+      if (live && DATA) { Object.assign(DATA, live); bracketWeb(DATA); liveStrip(DATA); }
+    }).catch(() => {});
+  }, 25000);
 })();

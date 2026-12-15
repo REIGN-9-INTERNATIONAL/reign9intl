@@ -1035,6 +1035,16 @@ p, li, h1, h2, h3, h4, dt, dd, small, label, blockquote { max-height: 1000000px;
 .jersey__nama { font-size: 20px; font-weight: 700; color: var(--teks); }
 .jersey__harga { font: 400 34px/1 var(--sub); color: var(--teks-merah); }
 .jersey__catatan { color: var(--teks-redup); white-space: pre-line; }
+.sponsor-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; padding: 10px 18px; border-bottom: 1px solid var(--garis); background: rgba(255,255,255,.02); }
+.sponsor-top[hidden] { display: none; }
+.sponsor-top__lbl { font: 700 11px/1 var(--sub); letter-spacing: .12em; text-transform: uppercase; color: var(--teks-redup); }
+.sponsor-top img { height: 28px; width: auto; object-fit: contain; filter: brightness(0) invert(1); opacity: .82; transition: opacity var(--cepat); }
+.sponsor-top img:hover { opacity: 1; }
+.sponsor-tier { display: grid; gap: 8px; }
+.sponsor-tier h4 { margin: 0; font: 700 12px/1 var(--sub); letter-spacing: .1em; color: var(--teks-merah-lembut); }
+.sponsor-tier__list { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.sponsor-tagline { font-size: 12px; color: var(--teks-redup); }
+.live-strip__lencana--drop { background: rgba(245, 196, 81, .16); color: #f5c451; border-color: rgba(245, 196, 81, .45); }
 .sponsor-logo { margin-bottom: 32px; display: grid; gap: 14px; }
 .sponsor-logo__judul { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; color: var(--teks-redup); }
 .sponsor-logo__baris { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
