@@ -115,8 +115,8 @@ Disallow: /
 User-agent: Go-http-client
 Disallow: /
 
-# Izinkan mesin pencari standar hanya untuk pengindeksan halaman utama tanpa ekstraksi AI
+# Izinkan mesin pencari standar untuk pengindeksan halaman dan render aset penuh
 User-agent: *
-Disallow: /data/
-Disallow: /font/
 Allow: /
+
+Sitemap: https://www.reign9.site/sitemap.xml

@@ -1931,24 +1931,70 @@ function gambarHalamanBerita(d) {
     return;
   }
 
-  const judulArtikel = `${R9.teks(artikel.judul)} · Reign 9 International News`;
+  const judulBersih = R9.teks(artikel.judul);
+  const deskripsiBersih = R9.teks(artikel.ringkas) || String(R9.teks(artikel.isi) || '').slice(0, 160);
+  const urlArtikel = artikel.id ? `https://www.reign9.site/news.html?id=${encodeURIComponent(artikel.id)}` : location.href;
+  const absImg = artikel.gambar
+    ? new URL(urlMedia(artikel.gambar), location.origin + '/').href
+    : 'https://www.reign9.site/gambar/banner/banner-5.jpg';
+
+  const judulArtikel = `${judulBersih} · Reign 9 International News`;
   document.title = judulArtikel;
-  const setMetaOg = (prop, val) => {
+  const setMetaAttr = (attr, key, val) => {
     if (!val) return;
-    let el = document.querySelector(`meta[property="${prop}"]`);
+    let el = document.querySelector(`meta[${attr}="${key}"]`);
     if (!el) {
       el = document.createElement('meta');
-      el.setAttribute('property', prop);
+      el.setAttribute(attr, key);
       document.head.appendChild(el);
     }
     el.setAttribute('content', val);
   };
-  setMetaOg('og:title', R9.teks(artikel.judul));
-  setMetaOg('og:description', R9.teks(artikel.ringkas) || String(R9.teks(artikel.isi) || '').slice(0, 160));
-  if (artikel.gambar) {
-    const absImg = new URL(urlMedia(artikel.gambar), location.origin + '/').href;
-    setMetaOg('og:image', absImg);
+  setMetaAttr('name', 'description', deskripsiBersih);
+  setMetaAttr('property', 'og:title', judulBersih);
+  setMetaAttr('property', 'og:description', deskripsiBersih);
+  setMetaAttr('property', 'og:image', absImg);
+  setMetaAttr('property', 'og:url', urlArtikel);
+  setMetaAttr('name', 'twitter:title', judulBersih);
+  setMetaAttr('name', 'twitter:description', deskripsiBersih);
+  setMetaAttr('name', 'twitter:image', absImg);
+  let canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (!canonicalEl) {
+    canonicalEl = document.createElement('link');
+    canonicalEl.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalEl);
   }
+  canonicalEl.setAttribute('href', urlArtikel);
+
+  let jsonLdEl = document.getElementById('r9-news-jsonld');
+  if (!jsonLdEl) {
+    jsonLdEl = document.createElement('script');
+    jsonLdEl.type = 'application/ld+json';
+    jsonLdEl.id = 'r9-news-jsonld';
+    document.head.appendChild(jsonLdEl);
+  }
+  jsonLdEl.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: judulBersih,
+    description: deskripsiBersih,
+    image: [absImg],
+    datePublished: artikel.tanggal || undefined,
+    url: urlArtikel,
+    author: {
+      '@type': 'Organization',
+      name: 'Reign 9 International',
+      url: 'https://www.reign9.site/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Reign 9 International',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.reign9.site/gambar/favicon.svg',
+      },
+    },
+  });
   const paragraf = String(R9.teks(artikel.isi) || '')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
@@ -1963,7 +2009,7 @@ function gambarHalamanBerita(d) {
         <span class="artikel-berita__lencana">${esc(R9.t('news.lencana'))}</span>
         <time class="artikel-berita__tanggal" datetime="${esc(artikel.tanggal)}">${esc(R9.tanggal(artikel.tanggal))}</time>
       </div>
-      <h1 class="artikel-berita__judul">${esc(R9.teks(artikel.judul))}</h1>
+      <h1 id="judul-halaman-berita" class="artikel-berita__judul">${esc(R9.teks(artikel.judul))}</h1>
       ${R9.teks(artikel.ringkas) ? `<p class="artikel-berita__ringkas">${esc(R9.teks(artikel.ringkas))}</p>` : ''}
       <div class="artikel-berita__isi">
         ${paragraf.map((par) => `<p>${esc(par)}</p>`).join('')}
@@ -1991,14 +2037,36 @@ function gambarHalamanBerita(d) {
       document.body.appendChild(t);
       setTimeout(() => t.remove(), 1800);
     };
-    const salinTeks = async (teks, msg) => {
+    const salinTeks = async (teks, msg, btn) => {
       try { await navigator.clipboard.writeText(teks); } catch {
         const ta = document.createElement('textarea');
         ta.value = teks; document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); } catch {}
         ta.remove();
       }
-      toast(msg);
+      // Inline feedback di dalam dialog agar tidak tertutup ::backdrop top-layer
+      const statusEl = $('[data-share-status]', d);
+      if (statusEl) {
+        statusEl.textContent = msg;
+        statusEl.hidden = false;
+        clearTimeout(statusEl._t);
+        statusEl._t = setTimeout(() => { statusEl.hidden = true; }, 2200);
+      }
+      if (btn) {
+        const spanEl = $('span', btn);
+        if (spanEl) {
+          if (!btn.dataset.labelAsli) btn.dataset.labelAsli = spanEl.textContent;
+          spanEl.textContent = lbl('Tersalin!', 'Copied!', '已复制！');
+          btn.classList.add('is-tersalin');
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => {
+            spanEl.textContent = btn.dataset.labelAsli;
+            btn.classList.remove('is-tersalin');
+          }, 1800);
+        }
+      } else {
+        toast(msg);
+      }
     };
 
     const teksWa = encodeURIComponent(`${judul}\n${ringkas}\n${url}`);
@@ -2043,13 +2111,16 @@ function gambarHalamanBerita(d) {
         </a>
         ${isTouchMobile ? `<button type="button" class="r9-share__btn" data-share-native><span>${esc(lbl('Bagikan lewat perangkat...', 'Share via device...', '通过设备分享...'))}</span></button>` : ''}
       </div>
+      <p class="r9-share__status" data-share-status role="status" aria-live="polite" hidden></p>
     `;
     document.body.appendChild(d);
     d.showModal();
     d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
     $('[data-share-tutup]', d)?.addEventListener('click', () => d.close());
-    $('[data-share-salin]', d)?.addEventListener('click', () => salinTeks(url, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！')));
-    $('[data-share-discord]', d)?.addEventListener('click', () => salinTeks(formatDiscord, lbl('Format Discord tersalin!', 'Discord format copied!', 'Discord 格式已复制！')));
+    const btnSalin = $('[data-share-salin]', d);
+    const btnDiscord = $('[data-share-discord]', d);
+    btnSalin?.addEventListener('click', () => salinTeks(url, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！'), btnSalin));
+    btnDiscord?.addEventListener('click', () => salinTeks(formatDiscord, lbl('Format Discord tersalin!', 'Discord format copied!', 'Discord 格式已复制！'), btnDiscord));
     $('[data-share-native]', d)?.addEventListener('click', async () => {
       try { await navigator.share({ title: judul, text: ringkas, url }); d.close(); } catch {}
     });
