@@ -53,8 +53,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { margin: 0; background: var(--gradasi-a); color: var(--teks); font: 400 16px/1.62 var(--badan); letter-spacing: .018em; -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-user-select: none; user-select: none; }
-input, textarea, select, [data-salin], .guild__id, .r9-kode-salin, .artikel-berita__isi, .artikel-berita__isi *, .artikel-berita__ringkas { -webkit-user-select: text; user-select: text; }
+body { margin: 0; background: var(--gradasi-a); color: var(--teks); font: 400 16px/1.62 var(--badan); letter-spacing: .018em; -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [data-salin], .guild__id { -webkit-user-select: text; user-select: text; }
 :lang(zh) body, body:lang(zh-CN) { font-family: var(--badan), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
 img, svg, canvas { display: block; max-width: 100%; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 a { color: inherit; }

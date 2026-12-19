@@ -90,6 +90,7 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
 
     const bukaMenu = (targetEl, clientX, clientY) => {
       tutup();
+      try { window.getSelection?.()?.removeAllRanges?.(); } catch {}
 
       const lang = (window.R9 && window.R9.bahasa) || 'id';
       const lbl = (id, en, zh) => (lang === 'zh' ? zh : lang === 'en' ? en : id);
