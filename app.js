@@ -50,8 +50,12 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
       tema: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
       link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     };
-    let menuEl = null;
-    const tutup = () => { if (menuEl) { menuEl.remove(); menuEl = null; } };
+    let menuEl = null, backdropEl = null, lpTimer = null, lpStartX = 0, lpStartY = 0, skipClickUntil = 0, skipCtxUntil = 0;
+    const isMobile = () => window.matchMedia('(max-width: 699px)').matches;
+    const tutup = () => {
+      if (menuEl) { menuEl.remove(); menuEl = null; }
+      if (backdropEl) { backdropEl.remove(); backdropEl = null; }
+    };
     const toast = (pesan) => {
       const lama = document.querySelector('.r9-ctx-toast');
       if (lama) lama.remove();
@@ -82,24 +86,30 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
     };
     const sep = () => { const d = document.createElement('div'); d.className = 'r9-ctx__sep'; return d; };
 
-    document.addEventListener('contextmenu', (e) => {
-      if (e.target.closest('input, textarea, [data-pfp-hasil]')) return; // foto profil hasil boleh disimpan (tekan lama di HP)
-      e.preventDefault();
+    const bukaMenu = (targetEl, clientX, clientY) => {
       tutup();
 
       const lang = (window.R9 && window.R9.bahasa) || 'id';
       const lbl = (id, en, zh) => (lang === 'zh' ? zh : lang === 'en' ? en : id);
       const diBerita = location.pathname.endsWith('news.html');
       const prefix = diBerita ? 'index.html' : '';
+      const mobile = isMobile();
 
       const m = document.createElement('div');
       m.className = 'r9-ctx';
       m.setAttribute('role', 'menu');
 
+      if (mobile) {
+        const pegang = document.createElement('div');
+        pegang.className = 'r9-ctx__pegang';
+        pegang.setAttribute('aria-hidden', 'true');
+        m.appendChild(pegang);
+      }
+
       let adaKonteks = false;
-      const kartuBerita = e.target.closest('a.berita[href]');
-      const kartuPemain = e.target.closest('.kartu-pemain');
-      const kartuEvent = e.target.closest('a[href*="news.html?id=t"], .kartu-event, .prestasi__item');
+      const kartuBerita = targetEl.closest('a.berita[href]');
+      const kartuPemain = targetEl.closest('.kartu-pemain');
+      const kartuEvent = targetEl.closest('a[href*="news.html?id=t"], .kartu-event, .prestasi__item');
 
       if (kartuBerita) {
         const href = kartuBerita.href;
@@ -169,19 +179,65 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
       kaki.textContent = 'Reign 9 International · #TogetherWeReign';
       m.appendChild(kaki);
 
+      if (mobile) {
+        const bd = document.createElement('div');
+        bd.className = 'r9-ctx-backdrop';
+        bd.addEventListener('click', tutup);
+        document.body.appendChild(bd);
+        backdropEl = bd;
+      }
+
       document.body.appendChild(m);
       menuEl = m;
 
-      const r = m.getBoundingClientRect();
-      const x = Math.max(8, Math.min(e.clientX, window.innerWidth - r.width - 8));
-      const y = Math.max(8, Math.min(e.clientY, window.innerHeight - r.height - 8));
-      m.style.left = `${x}px`;
-      m.style.top = `${y}px`;
+      if (!mobile) {
+        const r = m.getBoundingClientRect();
+        const x = Math.max(8, Math.min(clientX, window.innerWidth - r.width - 8));
+        const y = Math.max(8, Math.min(clientY, window.innerHeight - r.height - 8));
+        m.style.left = `${x}px`;
+        m.style.top = `${y}px`;
+      }
+    };
+
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('input, textarea, [data-pfp-hasil]')) return; // foto profil hasil boleh disimpan (tekan lama di HP)
+      e.preventDefault();
+      if (Date.now() < skipCtxUntil) return;
+      bukaMenu(e.target, e.clientX, e.clientY);
     });
 
-    document.addEventListener('click', (e) => { if (menuEl && !e.target.closest('.r9-ctx')) tutup(); });
+    const batalLP = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+    document.addEventListener('touchstart', (e) => {
+      batalLP();
+      if (e.touches.length !== 1) return;
+      if (e.target.closest('input, textarea, [data-pfp-hasil], .r9-ctx, .hero__ixar, .jelajah__ixar')) return;
+      const t = e.touches[0];
+      const tgt = e.target;
+      lpStartX = t.clientX; lpStartY = t.clientY;
+      lpTimer = setTimeout(() => {
+        lpTimer = null;
+        skipClickUntil = Date.now() + 450;
+        skipCtxUntil = Date.now() + 650;
+        try { navigator.vibrate?.(15); } catch {}
+        bukaMenu(tgt, lpStartX, lpStartY);
+      }, 500);
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!lpTimer || e.touches.length !== 1) return batalLP();
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - lpStartX, t.clientY - lpStartY) > 10) batalLP();
+    }, { passive: true });
+    document.addEventListener('touchend', batalLP, { passive: true });
+    document.addEventListener('touchcancel', batalLP, { passive: true });
+    document.addEventListener('click', (e) => {
+      if (Date.now() < skipClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
+      if (menuEl && !e.target.closest('.r9-ctx')) tutup();
+    }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tutup(); });
-    window.addEventListener('scroll', tutup, { passive: true });
+    window.addEventListener('scroll', (e) => {
+      if (e.target && e.target.closest?.('.r9-ctx')) return;
+      tutup();
+    }, { passive: true, capture: true });
     window.addEventListener('resize', tutup, { passive: true });
   })();
 
