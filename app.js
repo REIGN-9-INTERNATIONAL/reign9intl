@@ -1930,21 +1930,85 @@ function gambarHalamanBerita(d) {
     </div>
   `;
 
-  $('[data-salin-berita]', wadahUtama)?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
+  $('[data-salin-berita]', wadahUtama)?.addEventListener('click', () => {
     const judul = R9.teks(artikel.judul) || document.title;
     const ringkas = R9.teks(artikel.ringkas) || 'Reign 9 International';
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: judul, text: ringkas, url: location.href });
-        return;
-      } catch (err) {
-        if (err?.name === 'AbortError') return;
+    const url = location.href;
+    const lang = (window.R9 && window.R9.bahasa) || 'id';
+    const lbl = (id, en, zh) => (lang === 'zh' ? zh : lang === 'en' ? en : id);
+
+    const toast = (pesan) => {
+      const lama = document.querySelector('.r9-ctx-toast');
+      if (lama) lama.remove();
+      const t = document.createElement('div');
+      t.className = 'r9-ctx-toast';
+      t.textContent = pesan;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1800);
+    };
+    const salinTeks = async (teks, msg) => {
+      try { await navigator.clipboard.writeText(teks); } catch {
+        const ta = document.createElement('textarea');
+        ta.value = teks; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch {}
+        ta.remove();
       }
-    }
-    try { await navigator.clipboard.writeText(location.href); } catch (err) {}
-    btn.textContent = R9.t('news.tersalin');
-    setTimeout(() => { btn.textContent = R9.t('news.bagikan'); }, 1800);
+      toast(msg);
+    };
+
+    const teksWa = encodeURIComponent(`${judul}\n${ringkas}\n${url}`);
+    const teksX = encodeURIComponent(judul);
+    const encUrl = encodeURIComponent(url);
+    const formatDiscord = `**${judul}**\n${ringkas}\n${url}`;
+    const isTouchMobile = window.matchMedia('(pointer: coarse)').matches && typeof navigator.share === 'function';
+
+    const d = document.createElement('dialog');
+    d.className = 'r9-share';
+    d.innerHTML = `
+      <div class="r9-share__atas">
+        <h2 class="r9-share__judul">${esc(lbl('Bagikan Berita', 'Share Article', '分享文章'))}</h2>
+        <button type="button" class="r9-share__tutup" aria-label="${esc(lbl('Tutup', 'Close', '关闭'))}" data-share-tutup>×</button>
+      </div>
+      <div class="r9-share__preview">
+        <div class="r9-share__preview-judul">${esc(judul)}</div>
+        <div class="r9-share__preview-url">${esc(url)}</div>
+      </div>
+      <div class="r9-share__grid">
+        <button type="button" class="r9-share__btn r9-share__btn--utama" data-share-salin>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>${esc(lbl('Salin Link', 'Copy Link', '复制链接'))}</span>
+        </button>
+        <a class="r9-share__btn" href="https://wa.me/?text=${teksWa}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="r9-share__btn" href="https://twitter.com/intent/tweet?text=${teksX}&url=${encUrl}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+          <span>X / Twitter</span>
+        </a>
+        <button type="button" class="r9-share__btn" data-share-discord>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5c3.5-1 5.5-1 9 0"/><path d="M7 16.5c3.5 1 6.5 1 10 0"/><path d="M15.5 17c0 1 1.5 3 2 3 1.5 0 2.833-1.667 3.5-3 .667-1.667.5-5.833-1.5-11.5-1.457-1.015-3-1.34-4.5-1.5l-.972 1.923a11.913 11.913 0 0 0-4.053 0L9 4c-1.5.16-3.043.485-4.5 1.5-2 5.667-2.167 9.833-1.5 11.5.667 1.333 2 3 3.5 3 .5 0 2-2 2-3"/></svg>
+          <span>Discord</span>
+        </button>
+      </div>
+      <div class="r9-share__ekstra">
+        <a class="r9-share__btn" href="https://t.me/share/url?url=${encUrl}&text=${teksX}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <span>Telegram</span>
+        </a>
+        ${isTouchMobile ? `<button type="button" class="r9-share__btn" data-share-native><span>${esc(lbl('Bagikan lewat perangkat...', 'Share via device...', '通过设备分享...'))}</span></button>` : ''}
+      </div>
+    `;
+    document.body.appendChild(d);
+    d.showModal();
+    d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
+    $('[data-share-tutup]', d)?.addEventListener('click', () => d.close());
+    $('[data-share-salin]', d)?.addEventListener('click', () => salinTeks(url, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！')));
+    $('[data-share-discord]', d)?.addEventListener('click', () => salinTeks(formatDiscord, lbl('Format Discord tersalin!', 'Discord format copied!', 'Discord 格式已复制！')));
+    $('[data-share-native]', d)?.addEventListener('click', async () => {
+      try { await navigator.share({ title: judul, text: ringkas, url }); d.close(); } catch {}
+    });
+    d.addEventListener('close', () => d.remove(), { once: true });
   });
 
   const wadahLainnya = $('[data-news-lainnya]');
