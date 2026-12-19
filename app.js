@@ -241,6 +241,19 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
     window.addEventListener('resize', tutup, { passive: true });
   })();
 
+  // Redupkan tombol HIDE IXAR otomatis saat pengguna sedang scroll di HP
+  (function initIxarScrollFade() {
+    let tmr = null;
+    window.addEventListener('scroll', () => {
+      if (!window.matchMedia('(max-width: 699px)').matches) return;
+      const btn = document.querySelector('.ixar-dock-toggle');
+      if (!btn) return;
+      btn.classList.add('is-scroll');
+      clearTimeout(tmr);
+      tmr = setTimeout(() => btn.classList.remove('is-scroll'), 260);
+    }, { passive: true });
+  })();
+
   // Blokir drag aset gambar & SVG
   document.addEventListener('dragstart', (e) => {
     if (e.target.closest('img, svg, canvas, a') && !e.target.closest('[data-pfp-hasil]')) e.preventDefault();
@@ -1873,7 +1886,24 @@ function gambarHalamanBerita(d) {
     return;
   }
 
-  document.title = `${R9.teks(artikel.judul)} · Reign 9 International News`;
+  const judulArtikel = `${R9.teks(artikel.judul)} · Reign 9 International News`;
+  document.title = judulArtikel;
+  const setMetaOg = (prop, val) => {
+    if (!val) return;
+    let el = document.querySelector(`meta[property="${prop}"]`);
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute('property', prop);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', val);
+  };
+  setMetaOg('og:title', R9.teks(artikel.judul));
+  setMetaOg('og:description', R9.teks(artikel.ringkas) || String(R9.teks(artikel.isi) || '').slice(0, 160));
+  if (artikel.gambar) {
+    const absImg = new URL(urlMedia(artikel.gambar), location.origin + '/').href;
+    setMetaOg('og:image', absImg);
+  }
   const paragraf = String(R9.teks(artikel.isi) || '')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
