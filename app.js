@@ -39,11 +39,151 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
     );
   } catch (e) {}
 
-  // Blokir klik kanan pada gambar, SVG, kanvas, dan elemen non-input agar aset tidak mudah dicuri
-  document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('input, textarea, [data-pfp-hasil]')) return; // foto profil hasil boleh disimpan (tekan lama di HP)
-    e.preventDefault();
-  });
+  // Menu klik kanan kustom Reign 9 (tetap blokir menu default Save Image / Inspect)
+  (function initContextMenuR9() {
+    const IKON = {
+      buka: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+      salin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      pemain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      trofi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      portal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
+      tema: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+      link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    };
+    let menuEl = null;
+    const tutup = () => { if (menuEl) { menuEl.remove(); menuEl = null; } };
+    const toast = (pesan) => {
+      const lama = document.querySelector('.r9-ctx-toast');
+      if (lama) lama.remove();
+      const t = document.createElement('div');
+      t.className = 'r9-ctx-toast';
+      t.textContent = pesan;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 1800);
+    };
+    const salin = async (teks, label = 'Link tersalin!') => {
+      try { await navigator.clipboard.writeText(teks); } catch {
+        const ta = document.createElement('textarea');
+        ta.value = teks; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+      toast(label);
+    };
+    const buatItem = (ikonHtml, label, sub, onClick, aksen = false) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'r9-ctx__item' + (aksen ? ' r9-ctx__item--aksen' : '');
+      b.innerHTML = `${ikonHtml}<span class="r9-ctx__teks"><span class="r9-ctx__label"></span>${sub ? '<span class="r9-ctx__sub"></span>' : ''}</span>`;
+      b.querySelector('.r9-ctx__label').textContent = label;
+      if (sub) b.querySelector('.r9-ctx__sub').textContent = sub;
+      b.addEventListener('click', () => { tutup(); onClick(); });
+      return b;
+    };
+    const sep = () => { const d = document.createElement('div'); d.className = 'r9-ctx__sep'; return d; };
+
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('input, textarea, [data-pfp-hasil]')) return; // foto profil hasil boleh disimpan (tekan lama di HP)
+      e.preventDefault();
+      tutup();
+
+      const lang = (window.R9 && window.R9.bahasa) || 'id';
+      const lbl = (id, en, zh) => (lang === 'zh' ? zh : lang === 'en' ? en : id);
+      const diBerita = location.pathname.endsWith('news.html');
+      const prefix = diBerita ? 'index.html' : '';
+
+      const m = document.createElement('div');
+      m.className = 'r9-ctx';
+      m.setAttribute('role', 'menu');
+
+      let adaKonteks = false;
+      const kartuBerita = e.target.closest('a.berita[href]');
+      const kartuPemain = e.target.closest('.kartu-pemain');
+      const kartuEvent = e.target.closest('a[href*="news.html?id=t"], .kartu-event, .prestasi__item');
+
+      if (kartuBerita) {
+        const href = kartuBerita.href;
+        m.appendChild(buatItem(IKON.buka, lbl('Buka berita di tab baru', 'Open article in new tab', '在新标签页打开文章'), '', () => window.open(href, '_blank', 'noopener'), true));
+        m.appendChild(buatItem(IKON.salin, lbl('Salin link berita', 'Copy article link', '复制文章链接'), '', () => salin(href, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！'))));
+        adaKonteks = true;
+      } else if (kartuPemain) {
+        const btnDetail = kartuPemain.querySelector('[data-buka-pemain]');
+        if (btnDetail) m.appendChild(buatItem(IKON.pemain, lbl('Lihat detail pemain', 'View player profile', '查看选手资料'), '', () => btnDetail.click(), true));
+        kartuPemain.querySelectorAll('a.kartu-pemain__ig[href]').forEach((a) => {
+          const isTT = a.href.includes('tiktok.com');
+          m.appendChild(buatItem(IKON.buka, isTT ? lbl('Buka TikTok', 'Open TikTok', '打开 TikTok') : lbl('Buka Instagram', 'Open Instagram', '打开 Instagram'), a.textContent.trim(), () => window.open(a.href, '_blank', 'noopener')));
+        });
+        adaKonteks = true;
+      } else if (kartuEvent) {
+        const tautan = kartuEvent.matches('a[href]') ? kartuEvent.href : kartuEvent.querySelector('a[href]')?.href;
+        if (tautan) m.appendChild(buatItem(IKON.buka, lbl('Lihat detail', 'View details', '查看详情'), '', () => window.open(tautan, '_blank', 'noopener'), true));
+        m.appendChild(buatItem(IKON.trofi, lbl('Daftar di Portal', 'Register on Portal', '前往门户报名'), 'user.reign9.site/#turnamen', () => window.open('https://user.reign9.site/#turnamen', '_blank', 'noopener')));
+        adaKonteks = true;
+      }
+
+      if (adaKonteks) m.appendChild(sep());
+
+      m.appendChild(buatItem(IKON.portal, lbl('Buka Portal Member', 'Open Member Portal', '打开成员门户'), 'user.reign9.site', () => window.open('https://user.reign9.site', '_blank', 'noopener'), !adaKonteks));
+
+      const judulJump = document.createElement('div');
+      judulJump.className = 'r9-ctx__baris-judul';
+      judulJump.textContent = lbl('Lompat cepat', 'Quick jump', '快速跳转');
+      m.appendChild(judulJump);
+      const chipsJump = document.createElement('div');
+      chipsJump.className = 'r9-ctx__chips';
+      [['News', `${prefix}#news`], [lbl('Tim Kami', 'Our Team', '战队'), `${prefix}#team`], [lbl('Jadwal', 'Schedule', '赛程'), `${prefix}#schedule`]].forEach(([teks, href]) => {
+        const a = document.createElement('a');
+        a.className = 'r9-ctx__chip';
+        a.href = href;
+        a.textContent = teks;
+        a.addEventListener('click', () => tutup());
+        chipsJump.appendChild(a);
+      });
+      m.appendChild(chipsJump);
+
+      m.appendChild(buatItem(IKON.tema, lbl('Ganti tema', 'Toggle theme', '切换主题'), '', () => {
+        const btn = document.querySelector('#tombol-tema, .tombol-tema, [data-tombol-tema]');
+        if (btn) btn.click();
+      }));
+
+      const chipsLang = document.createElement('div');
+      chipsLang.className = 'r9-ctx__chips';
+      [['id', 'ID'], ['en', 'EN'], ['zh', '中文']].forEach(([kode, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'r9-ctx__chip' + (lang === kode ? ' is-aktif' : '');
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          tutup();
+          if (typeof pasangBahasa === 'function') pasangBahasa(kode, true);
+        });
+        chipsLang.appendChild(b);
+      });
+      m.appendChild(chipsLang);
+
+      m.appendChild(buatItem(IKON.link, lbl('Salin link halaman', 'Copy page link', '复制页面链接'), '', () => salin(location.href, lbl('Link halaman tersalin!', 'Page link copied!', '页面链接已复制！'))));
+
+      m.appendChild(sep());
+      const kaki = document.createElement('div');
+      kaki.className = 'r9-ctx__kaki';
+      kaki.textContent = 'Reign 9 International · #TogetherWeReign';
+      m.appendChild(kaki);
+
+      document.body.appendChild(m);
+      menuEl = m;
+
+      const r = m.getBoundingClientRect();
+      const x = Math.max(8, Math.min(e.clientX, window.innerWidth - r.width - 8));
+      const y = Math.max(8, Math.min(e.clientY, window.innerHeight - r.height - 8));
+      m.style.left = `${x}px`;
+      m.style.top = `${y}px`;
+    });
+
+    document.addEventListener('click', (e) => { if (menuEl && !e.target.closest('.r9-ctx')) tutup(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tutup(); });
+    window.addEventListener('scroll', tutup, { passive: true });
+    window.addEventListener('resize', tutup, { passive: true });
+  })();
 
   // Blokir drag aset gambar & SVG
   document.addEventListener('dragstart', (e) => {
