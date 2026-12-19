@@ -355,7 +355,7 @@ window.R9_KAMUS = {
   'kontak.atau': { id: 'Atau email langsung:', en: 'Or email us directly:', zh: '或直接发邮件：' },
 
   // ---------- kaki ----------
-  'kaki.hak': { id: '© 2026 Reign 9 International. Semua hak dilindungi.', en: '© 2026 Reign 9 International. All rights reserved.', zh: '© 2026 Reign 9 International。保留所有权利。' },
+  'kaki.hak': { id: '© 2026 Reign 9 International (R9 · Reign9 · R9 HOK). Semua hak dilindungi.', en: '© 2026 Reign 9 International (R9 · Reign9 · R9 HOK). All rights reserved.', zh: '© 2026 Reign 9 International (R9 · Reign9 · R9 HOK)。保留所有权利。' },
   'kaki.ikuti': { id: 'Ikuti R9', en: 'Follow R9', zh: '关注 R9' },
 };
 
@@ -481,7 +481,7 @@ Object.assign(window.R9_KAMUS, {
   'menu.bawah': { id: 'Menu bawah', en: 'Footer menu', zh: '页脚菜单' },
   'roster.kategoriLabel': { id: 'Kategori skuad', en: 'Squad categories', zh: '战队类别' },
   'roster.timDaftarLabel': { id: 'Daftar tim', en: 'Team list', zh: '战队列表' },
-  'situs.judul': { id: 'Reign 9 International · Esports Honor of Kings', en: 'Reign 9 International · Honor of Kings Esports', zh: 'Reign 9 International · 王者荣耀国际版电竞' },
+  'situs.judul': { id: 'Reign 9 (R9 HOK) · Reign 9 International', en: 'Reign 9 (R9 HOK) · Reign 9 International', zh: 'Reign 9 (R9 HOK) · Reign 9 International' },
   'news.halamanJudul': { id: 'Berita · Reign 9 International', en: 'News · Reign 9 International', zh: '新闻 · Reign 9 International' },
   'ixar.toggleHide': { id: 'Sembunyikan IXAR', en: 'Hide IXAR', zh: '隐藏 IXAR' },
   'ixar.toggleShow': { id: 'Tampilkan IXAR', en: 'Show IXAR', zh: '显示 IXAR' },
