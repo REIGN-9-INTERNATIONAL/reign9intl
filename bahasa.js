@@ -1,3 +1,7 @@
+// Pastikan akses HTTP polos (reign9.site / www.reign9.site) langsung naik ke HTTPS agar aman & bebas blokir CORS.
+if (typeof location !== 'undefined' && location.protocol === 'http:' && /^(?:www\.)?reign9\.site$/i.test(location.hostname)) {
+  location.replace(`https://www.reign9.site${location.pathname}${location.search}${location.hash}`);
+}
 // Kamus 3 bahasa Reign 9 (Indonesia / English / 中文). SEMUA teks di website lewat sini, sekecil apa pun.
 // Elemen: data-i18n="kunci" (isi teks), data-i18n-html="kunci" (isi boleh <br>), data-i18n-attr="placeholder:kunci;aria-label:kunci".
 // Isi dari admin (news, event, prestasi) bawa terjemahannya sendiri ({id, en, zh}), dipilih lewat R9.teks().
