@@ -117,8 +117,10 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
 
       if (kartuBerita) {
         const href = kartuBerita.href;
+        const mId = href.match(/news\.html\?id=([^&#]+)/);
+        const linkShare = mId ? `https://user.reign9.site/s/news/${encodeURIComponent(decodeURIComponent(mId[1]))}` : href;
         m.appendChild(buatItem(IKON.buka, lbl('Buka berita di tab baru', 'Open article in new tab', '在新标签页打开文章'), '', () => window.open(href, '_blank', 'noopener'), true));
-        m.appendChild(buatItem(IKON.salin, lbl('Salin link berita', 'Copy article link', '复制文章链接'), '', () => salin(href, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！'))));
+        m.appendChild(buatItem(IKON.salin, lbl('Salin link berita', 'Copy article link', '复制文章链接'), '', () => salin(linkShare, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！'))));
         adaKonteks = true;
       } else if (artikelBerita) {
         const ambilTeksArtikel = (root) => {
@@ -2073,7 +2075,7 @@ function gambarHalamanBerita(d) {
   $('[data-salin-berita]', wadahUtama)?.addEventListener('click', () => {
     const judul = R9.teks(artikel.judul) || document.title;
     const ringkas = R9.teks(artikel.ringkas) || 'Reign 9 International';
-    const url = location.href;
+    const url = artikel.id ? `https://user.reign9.site/s/news/${encodeURIComponent(artikel.id)}` : location.href;
     const lang = (window.R9 && window.R9.bahasa) || 'id';
     const lbl = (id, en, zh) => (lang === 'zh' ? zh : lang === 'en' ? en : id);
 
