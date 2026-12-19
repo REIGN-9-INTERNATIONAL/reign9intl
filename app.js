@@ -1723,7 +1723,7 @@ function gambarHalamanBerita(d) {
 
   const wadahLainnya = $('[data-news-lainnya]');
   if (wadahLainnya) {
-    const daftarLain = news.filter((x) => String(x.id) !== String(artikel.id));
+    const daftarLain = news.filter((x) => String(x.id) !== String(artikel.id)).slice(0, 6);
     wadahLainnya.innerHTML = daftarLain.map(renderKartuBerita).join('');
     wadahLainnya.closest('section').hidden = !daftarLain.length; // gak ada berita lain: bagian ini disembunyiin
   }
