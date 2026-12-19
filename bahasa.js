@@ -481,7 +481,7 @@ Object.assign(window.R9_KAMUS, {
   'menu.bawah': { id: 'Menu bawah', en: 'Footer menu', zh: '页脚菜单' },
   'roster.kategoriLabel': { id: 'Kategori skuad', en: 'Squad categories', zh: '战队类别' },
   'roster.timDaftarLabel': { id: 'Daftar tim', en: 'Team list', zh: '战队列表' },
-  'situs.judul': { id: 'Reign 9 (R9 HOK) · Reign 9 International', en: 'Reign 9 (R9 HOK) · Reign 9 International', zh: 'Reign 9 (R9 HOK) · Reign 9 International' },
+  'situs.judul': { id: 'Reign 9 (R9 HOK) · Tim Esports & Komunitas HOK Indonesia', en: 'Reign 9 (R9 HOK) · Honor of Kings Esports Team & Community', zh: 'Reign 9 (R9 HOK) · 王者荣耀国际版电竞战队与社区' },
   'news.halamanJudul': { id: 'Berita · Reign 9 International', en: 'News · Reign 9 International', zh: '新闻 · Reign 9 International' },
   'ixar.toggleHide': { id: 'Sembunyikan IXAR', en: 'Hide IXAR', zh: '隐藏 IXAR' },
   'ixar.toggleShow': { id: 'Tampilkan IXAR', en: 'Show IXAR', zh: '显示 IXAR' },
