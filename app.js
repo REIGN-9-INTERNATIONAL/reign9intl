@@ -1503,7 +1503,7 @@ function urlMedia(jalur) {
   }
   const bersih = String(jalur).replace(/^\/+/, '');
   if (window.R9Desain?.mediaPath.test('/' + bersih)) return ADMIN + '/' + bersih;
-  if (bersih.startsWith('gambar/roster/') || bersih.startsWith('gambar/news/') || bersih.startsWith('gambar/prestasi/')) {
+  if (/^gambar\/(?:roster|news|prestasi)\/\d+\.jpg(?:\?|$)/.test(bersih)) {
     return `${ADMIN}/${bersih}`;
   }
   return bersih;
