@@ -2027,7 +2027,7 @@ function gambarHalamanBerita(d) {
       name: 'Reign 9 International',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.reign9.site/gambar/favicon.svg',
+        url: 'https://www.reign9.site/gambar/favicon-512.png',
       },
     },
   });
