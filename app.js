@@ -110,6 +110,7 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
 
       let adaKonteks = false;
       const kartuBerita = targetEl.closest('a.berita[href]');
+      const artikelBerita = targetEl.closest('.artikel-berita');
       const kartuPemain = targetEl.closest('.kartu-pemain');
       const kartuEvent = targetEl.closest('a[href*="news.html?id=t"], .kartu-event, .prestasi__item');
 
@@ -117,6 +118,28 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
         const href = kartuBerita.href;
         m.appendChild(buatItem(IKON.buka, lbl('Buka berita di tab baru', 'Open article in new tab', '在新标签页打开文章'), '', () => window.open(href, '_blank', 'noopener'), true));
         m.appendChild(buatItem(IKON.salin, lbl('Salin link berita', 'Copy article link', '复制文章链接'), '', () => salin(href, lbl('Link berita tersalin!', 'Article link copied!', '文章链接已复制！'))));
+        adaKonteks = true;
+      } else if (artikelBerita) {
+        const ambilTeksArtikel = (root) => {
+          const judul = root.querySelector('.artikel-berita__judul')?.textContent.trim() || '';
+          const ringkas = root.querySelector('.artikel-berita__ringkas')?.textContent.trim() || '';
+          const isiEl = root.querySelector('.artikel-berita__isi');
+          let isi = '';
+          if (isiEl) {
+            const klon = isiEl.cloneNode(true);
+            klon.querySelectorAll('.r9-kode-salin__badge').forEach((el) => el.remove());
+            const ps = [...klon.querySelectorAll('p')].map((p) => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+            isi = ps.length ? ps.join('\n\n') : klon.textContent.trim();
+          }
+          return [judul, ringkas, isi].filter(Boolean).join('\n\n');
+        };
+        const teksArtikel = ambilTeksArtikel(artikelBerita);
+        m.appendChild(buatItem(IKON.salin, lbl('Salin teks pengumuman', 'Copy announcement text', '复制公告内容'), '', () => salin(teksArtikel, lbl('Teks pengumuman tersalin!', 'Announcement text copied!', '公告内容已复制！')), true));
+        const btnKode = targetEl.closest('[data-salin-kode]') || artikelBerita.querySelector('[data-salin-kode]');
+        const kodeArtikel = btnKode?.dataset.salinKode || (artikelBerita.textContent || '').match(/\bR9-[A-Z0-9]{2,12}(?:-[A-Z0-9]{2,12})*\b/)?.[0] || '';
+        if (kodeArtikel) {
+          m.appendChild(buatItem(IKON.salin, lbl('Salin kode redeem', 'Copy redeem code', '复制兑换码'), kodeArtikel, () => salin(kodeArtikel, lbl('Kode redeem tersalin!', 'Redeem code copied!', '兑换码已复制！'))));
+        }
         adaKonteks = true;
       } else if (kartuPemain) {
         const btnDetail = kartuPemain.querySelector('[data-buka-pemain]');
@@ -284,6 +307,16 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
       tutup();
     }, { passive: true, capture: true });
     window.addEventListener('resize', tutup, { passive: true });
+
+    // Delegasi klik pill kode redeem ([data-salin-kode])
+    document.addEventListener('click', (e) => {
+      const btn = e.target?.nodeType === 1 ? e.target.closest('[data-salin-kode]') : e.target?.parentElement?.closest('[data-salin-kode]');
+      if (!btn) return;
+      const kode = btn.dataset.salinKode;
+      if (!kode) return;
+      const lang = (window.R9 && window.R9.bahasa) || 'id';
+      salin(kode, lang === 'zh' ? '兑换码已复制！' : lang === 'en' ? 'Redeem code copied!' : 'Kode redeem tersalin!');
+    });
   })();
 
   // Redupkan tombol HIDE IXAR otomatis saat pengguna sedang scroll di HP
@@ -318,14 +351,14 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
     }
   }, true);
 
-  // Proteksi penyalinan massal teks di luar input
+  // Proteksi penyalinan massal teks di luar area yang diizinkan (form, ID guild, artikel berita, kode redeem)
   document.addEventListener('copy', (e) => {
-    if (e.target.closest('input, textarea')) return;
+    const el = e.target?.nodeType === 1 ? e.target : e.target?.parentElement;
+    if (el?.closest('input, textarea, [data-salin], .guild__id, .r9-kode-salin, .artikel-berita__isi, .artikel-berita__ringkas')) return;
     const sel = String(window.getSelection ? window.getSelection() : '').trim();
-    if (sel && sel !== '980982') {
-      e.preventDefault();
-      e.clipboardData?.setData('text/plain', '© 2026 Reign 9 International (https://www.reign9.site). Together We Reign.');
-    }
+    if (!sel || sel === '980982' || /^[A-Z0-9]{2,8}(?:-[A-Z0-9]{2,8}){1,4}$/i.test(sel)) return;
+    e.preventDefault();
+    e.clipboardData?.setData('text/plain', '© 2026 Reign 9 International (https://www.reign9.site). Together We Reign.');
   });
 })();
 
@@ -1995,6 +2028,21 @@ function gambarHalamanBerita(d) {
       },
     },
   });
+  const formatParagrafBerita = (par) => {
+    const s = String(par);
+    const re = /(^|[\s(>:"'])(R9-[A-Z0-9]{2,12}(?:-[A-Z0-9]{2,12})*)\b/g;
+    let out = '';
+    let last = 0;
+    for (const m of s.matchAll(re)) {
+      const idx = m.index ?? 0;
+      const prefix = m[1];
+      const k = esc(m[2]);
+      out += esc(s.slice(last, idx) + prefix);
+      out += `<button type="button" class="r9-kode-salin" data-salin-kode="${k}">${k} <span class="r9-kode-salin__badge">SALIN</span></button>`;
+      last = idx + m[0].length;
+    }
+    return out + esc(s.slice(last));
+  };
   const paragraf = String(R9.teks(artikel.isi) || '')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
@@ -2012,7 +2060,7 @@ function gambarHalamanBerita(d) {
       <h1 id="judul-halaman-berita" class="artikel-berita__judul">${esc(R9.teks(artikel.judul))}</h1>
       ${R9.teks(artikel.ringkas) ? `<p class="artikel-berita__ringkas">${esc(R9.teks(artikel.ringkas))}</p>` : ''}
       <div class="artikel-berita__isi">
-        ${paragraf.map((par) => `<p>${esc(par)}</p>`).join('')}
+        ${paragraf.map((par) => `<p>${formatParagrafBerita(par)}</p>`).join('')}
       </div>
       <div class="artikel-berita__aksi">
         <a class="tombol tombol--garis tombol--kecil" href="index.html#news">${esc(R9.t('news.kembali'))}</a>

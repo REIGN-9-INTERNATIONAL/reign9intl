@@ -49,12 +49,6 @@ Disallow: /
 User-agent: Meta-ExternalAgent
 Disallow: /
 
-User-agent: Meta-ExternalFetcher
-Disallow: /
-
-User-agent: FacebookBot
-Disallow: /
-
 User-agent: Amazonbot
 Disallow: /
 
@@ -114,6 +108,28 @@ Disallow: /
 
 User-agent: Go-http-client
 Disallow: /
+
+# Izinkan bot pratinjau tautan media sosial (Open Graph / link preview)
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
 
 # Izinkan mesin pencari standar untuk pengindeksan halaman dan render aset penuh
 User-agent: *
