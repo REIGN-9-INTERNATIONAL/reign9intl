@@ -55,6 +55,8 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
     const tutup = () => {
       if (menuEl) { menuEl.remove(); menuEl = null; }
       if (backdropEl) { backdropEl.remove(); backdropEl = null; }
+      document.documentElement.classList.remove('r9-ctx-lock');
+      document.body.classList.remove('r9-ctx-lock');
     };
     const toast = (pesan) => {
       const lama = document.querySelector('.r9-ctx-toast');
@@ -183,8 +185,50 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
         const bd = document.createElement('div');
         bd.className = 'r9-ctx-backdrop';
         bd.addEventListener('click', tutup);
+        bd.addEventListener('touchmove', (ev) => ev.preventDefault(), { passive: false });
         document.body.appendChild(bd);
         backdropEl = bd;
+        document.documentElement.classList.add('r9-ctx-lock');
+        document.body.classList.add('r9-ctx-lock');
+
+        let dragStartY = 0, dragDy = 0, dragging = false, dariPegang = false;
+        m.addEventListener('touchstart', (ev) => {
+          if (ev.touches.length !== 1) return;
+          dragStartY = ev.touches[0].clientY;
+          dragDy = 0;
+          dariPegang = !!ev.target.closest('.r9-ctx__pegang');
+          dragging = dariPegang || m.scrollTop <= 0;
+        }, { passive: true });
+        m.addEventListener('touchmove', (ev) => {
+          if (ev.touches.length !== 1) return;
+          const dy = ev.touches[0].clientY - dragStartY;
+          const bisaScroll = m.scrollHeight > m.clientHeight + 1;
+          if (!bisaScroll && !dariPegang && dy < 0) { ev.preventDefault(); return; }
+          if (dragging && dy > 0 && (dariPegang || m.scrollTop <= 0)) {
+            ev.preventDefault();
+            dragDy = dy;
+            m.style.transition = 'none';
+            m.style.transform = `translateY(${dy}px)`;
+            if (backdropEl) backdropEl.style.opacity = String(Math.max(0.15, 1 - dy / 320));
+          } else if (dy < 0 && !dariPegang && m.scrollTop <= 0 && !bisaScroll) {
+            ev.preventDefault();
+          }
+        }, { passive: false });
+        const selesaiDrag = () => {
+          if (dragDy > 64) {
+            m.style.transition = 'transform 160ms ease';
+            m.style.transform = 'translateY(100%)';
+            if (backdropEl) { backdropEl.style.transition = 'opacity 160ms ease'; backdropEl.style.opacity = '0'; }
+            setTimeout(tutup, 160);
+          } else if (dragDy > 0) {
+            m.style.transition = 'transform 160ms ease';
+            m.style.transform = 'translateY(0)';
+            if (backdropEl) { backdropEl.style.transition = 'opacity 160ms ease'; backdropEl.style.opacity = '1'; }
+          }
+          dragDy = 0; dragging = false; dariPegang = false;
+        };
+        m.addEventListener('touchend', selesaiDrag, { passive: true });
+        m.addEventListener('touchcancel', selesaiDrag, { passive: true });
       }
 
       document.body.appendChild(m);
@@ -235,6 +279,7 @@ if (window.top !== window.self && !pratinjauAdmin) { try { window.top.location.r
     }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tutup(); });
     window.addEventListener('scroll', (e) => {
+      if (isMobile()) return;
       if (e.target && e.target.closest?.('.r9-ctx')) return;
       tutup();
     }, { passive: true, capture: true });
