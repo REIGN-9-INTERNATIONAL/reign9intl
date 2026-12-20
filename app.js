@@ -1941,11 +1941,32 @@ function kelompokkanTim(daftar, status) {
   return map;
 }
 
+const URUTAN_KAT_NEWS = ['turnamen', 'berita', 'pengumuman', 'event', 'roster', 'komunitas'];
+function kategoriBerita(n) {
+  if (!n) return 'berita';
+  if (n.turnamen || n.kategori === 'turnamen') return 'turnamen';
+  if (n.kategori && URUTAN_KAT_NEWS.includes(n.kategori)) return n.kategori;
+  const judul = String(R9.teks(n.judul) || '').toLowerCase();
+  if (/giveaway|spin|event|redeem|token/.test(judul)) return 'event';
+  if (/championship|playoff|top\s*\d+|turnamen|tournament|juara|champion|runner-up/.test(judul)) return 'turnamen';
+  if (/roster|welcome|farewell|bergabung|perpisahan/.test(judul)) return 'roster';
+  if (/pengumuman|announcement|notice|maintenance/.test(judul)) return 'pengumuman';
+  return 'berita';
+}
+function htmlTagBerita(kat, kelas = 'berita__tag') {
+  const k = URUTAN_KAT_NEWS.includes(kat) ? kat : 'berita';
+  const ikon = k === 'turnamen' ? `${TROFI_SVG} ` : '';
+  return `<span class="${kelas} ${kelas}--${k}">${ikon}${esc(R9.t(`news.tag.${k}`))}</span>`;
+}
 function renderKartuBerita(n) {
+  const kat = kategoriBerita(n);
   return `<a id="berita-${idAman(n.id)}" class="berita" href="news.html?id=${idAman(n.id)}">
     ${n.gambar ? `<img src="${esc(urlMedia(n.gambar))}" alt="${esc(R9.teks(n.judul))}" loading="lazy" width="800" height="450">` : ''}
     <span class="berita__isi">
-      <time datetime="${esc(n.tanggal)}">${esc(R9.tanggal(n.tanggal))}</time>
+      <span class="berita__meta">
+        <time datetime="${esc(n.tanggal)}">${esc(R9.tanggal(n.tanggal))}</time>
+        ${htmlTagBerita(kat)}
+      </span>
       <h3>${esc(R9.teks(n.judul))}</h3>
       <p>${esc(R9.teks(n.ringkas) || String(R9.teks(n.isi)).slice(0, 140))}</p>
       <span class="berita__baca">${esc(R9.t('news.baca'))}</span>
@@ -2051,13 +2072,19 @@ function gambarHalamanBerita(d) {
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const katArtikel = kategoriBerita(artikel);
+  const topLencana = $('.nav-berita-atas .artikel-berita__lencana');
+  if (topLencana) {
+    topLencana.className = `artikel-berita__lencana artikel-berita__lencana--${katArtikel}`;
+    topLencana.innerHTML = `${katArtikel === 'turnamen' ? `${TROFI_SVG} ` : ''}${esc(R9.t(`news.tag.${katArtikel}`))}`;
+  }
   wadahUtama.innerHTML = `
     ${artikel.gambar
       ? `<img class="artikel-berita__gambar" src="${esc(urlMedia(artikel.gambar))}" alt="${esc(R9.teks(artikel.judul))}" width="1200" height="675">`
       : `<div class="artikel-berita__visual"><svg viewBox="0 0 188.61 237.24" aria-hidden="true"><use href="#tegak"/></svg></div>`}
     <div class="artikel-berita__badan">
       <div class="artikel-berita__meta">
-        <span class="artikel-berita__lencana">${esc(R9.t('news.lencana'))}</span>
+        ${htmlTagBerita(katArtikel, 'artikel-berita__lencana')}
         <time class="artikel-berita__tanggal" datetime="${esc(artikel.tanggal)}">${esc(R9.tanggal(artikel.tanggal))}</time>
       </div>
       <h1 id="judul-halaman-berita" class="artikel-berita__judul">${esc(R9.teks(artikel.judul))}</h1>
@@ -2072,7 +2099,18 @@ function gambarHalamanBerita(d) {
     </div>
   `;
 
-  $('[data-salin-berita]', wadahUtama)?.addEventListener('click', () => {
+  pasangAksiBagikanBerita($('[data-salin-berita]', wadahUtama), artikel);
+
+  const wadahLainnya = $('[data-news-lainnya]');
+  if (wadahLainnya) {
+    const daftarLain = news.filter((x) => String(x.id) !== String(artikel.id)).slice(0, 6);
+    wadahLainnya.innerHTML = daftarLain.map(renderKartuBerita).join('');
+    wadahLainnya.closest('section').hidden = !daftarLain.length; // gak ada berita lain: bagian ini disembunyiin
+  }
+}
+
+function pasangAksiBagikanBerita(btn, artikel) {
+  btn?.addEventListener('click', () => {
     const judul = R9.teks(artikel.judul) || document.title;
     const ringkas = R9.teks(artikel.ringkas) || 'Reign 9 International';
     const url = artikel.id ? `https://user.reign9.site/s/news/${encodeURIComponent(artikel.id)}` : location.href;
@@ -2177,13 +2215,6 @@ function gambarHalamanBerita(d) {
     });
     d.addEventListener('close', () => d.remove(), { once: true });
   });
-
-  const wadahLainnya = $('[data-news-lainnya]');
-  if (wadahLainnya) {
-    const daftarLain = news.filter((x) => String(x.id) !== String(artikel.id)).slice(0, 6);
-    wadahLainnya.innerHTML = daftarLain.map(renderKartuBerita).join('');
-    wadahLainnya.closest('section').hidden = !daftarLain.length; // gak ada berita lain: bagian ini disembunyiin
-  }
 }
 
 let countdownTimer = null;

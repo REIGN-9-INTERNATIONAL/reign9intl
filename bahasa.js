@@ -281,6 +281,13 @@ window.R9_KAMUS = {
   'news.tersalin': { id: 'Tautan siap dibagikan!', en: 'Link ready to share!', zh: '链接已就绪！' },
   'news.lainnya': { id: 'Berita <span class="aksen-merah">Lainnya</span>', en: 'More <span class="aksen-merah">News</span>', zh: '更多<span class="aksen-merah">新闻</span>' },
   'news.lencana': { id: 'BERITA RESMI // REIGN 9', en: 'OFFICIAL NEWS // REIGN 9', zh: '官方新闻 // REIGN 9' },
+  'news.filterSemua': { id: 'Semua', en: 'All', zh: '全部' },
+  'news.tag.berita': { id: 'Berita Resmi', en: 'Official News', zh: '官方新闻' },
+  'news.tag.turnamen': { id: 'Hasil Turnamen', en: 'Tournament Result', zh: '赛事成绩' },
+  'news.tag.pengumuman': { id: 'Pengumuman', en: 'Announcement', zh: '公告' },
+  'news.tag.event': { id: 'Event & Giveaway', en: 'Event & Giveaway', zh: '活动与抽奖' },
+  'news.tag.roster': { id: 'Roster & Tim', en: 'Roster & Team', zh: '阵容动态' },
+  'news.tag.komunitas': { id: 'Komunitas', en: 'Community', zh: '社区动态' },
 
   // ---------- banner ----------
   'banner.judul': { id: 'Bikin <span class="aksen-merah">Banner Kamu</span>', en: 'Make Your <span class="aksen-merah">Banner</span>', zh: '制作你的<span class="aksen-merah">专属横幅</span>' },

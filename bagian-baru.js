@@ -13,8 +13,11 @@
   }));
   const kartuBeritaTurnamen = (n) => `<a id="berita-${esc(n.id)}" class="berita berita--turnamen" href="news.html?id=${esc(n.id)}">
     ${n.gambar ? `<img src="${esc(urlMedia(n.gambar))}" alt="${esc(n.judul)}" loading="lazy" width="800" height="450">` : ''}
-    <span class="berita__isi"><time datetime="${esc(n.tanggal)}">${esc(R9.tanggal(n.tanggal))}</time>
-      <span class="berita__lencana">${TROFI_SVG} ${esc(R9.t('turnamen.lencana'))}</span>
+    <span class="berita__isi">
+      <span class="berita__meta">
+        <time datetime="${esc(n.tanggal)}">${esc(R9.tanggal(n.tanggal))}</time>
+        ${htmlTagBerita('turnamen')}
+      </span>
       <h3>${esc(n.judul)}</h3><p>${esc(n.ringkas)}</p><span class="berita__baca">${esc(R9.t('news.baca'))}</span></span></a>`;
   const inisialPemain = (nama) => {
     const bersih = String(nama || '').replace(/^r9[.\s_-]*/i, '').trim() || String(nama || '?').trim();
@@ -95,13 +98,46 @@
     $$('[data-ixar]', w).forEach((el) => window.IXAR?.pasang(el));
     tampilkanDivisiTerlihat(w);
   }
+  let newsFilter = 'semua';
+  let newsFilterTerpasang = false;
   function news(d) {
     const w = $('[data-news]'); if (!w || $('[data-artikel-berita]')) return;
-    const semua = [...(d.news || []).map((n) => ({ ...n, biasa: true })), ...beritaTurnamen(d)].sort((a, b) => (b.tanggal > a.tanggal ? 1 : b.tanggal < a.tanggal ? -1 : 0));
+    const semua = [
+      ...(d.news || []).map((n) => ({ ...n, biasa: true, kat: kategoriBerita(n) })),
+      ...beritaTurnamen(d).map((n) => ({ ...n, kat: 'turnamen' })),
+    ].sort((a, b) => (b.tanggal > a.tanggal ? 1 : b.tanggal < a.tanggal ? -1 : 0));
+
+    const wadahSaring = $('[data-news-saring]');
+    if (wadahSaring) {
+      if (!newsFilterTerpasang) {
+        newsFilterTerpasang = true;
+        wadahSaring.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-news-pilih]');
+          if (!btn) return;
+          newsFilter = btn.dataset.newsPilih || 'semua';
+          if (typeof newsTampil === 'number') newsTampil = 6;
+          if (DATA) news(DATA);
+        });
+      }
+      const hitung = new Map();
+      for (const item of semua) hitung.set(item.kat, (hitung.get(item.kat) || 0) + 1);
+      if (newsFilter !== 'semua' && !hitung.get(newsFilter)) newsFilter = 'semua';
+      const tombolKat = [['semua', R9.t('news.filterSemua'), semua.length]];
+      for (const k of URUTAN_KAT_NEWS) {
+        const jml = hitung.get(k) || 0;
+        if (jml > 0) tombolKat.push([k, R9.t(`news.tag.${k}`), jml]);
+      }
+      wadahSaring.hidden = tombolKat.length <= 2;
+      wadahSaring.innerHTML = tombolKat.map(([k, lbl, jml]) =>
+        `<button type="button" class="news-saring__btn${newsFilter === k ? ' aktif' : ''}" data-news-pilih="${esc(k)}" aria-pressed="${newsFilter === k ? 'true' : 'false'}">${esc(lbl)} <span class="news-saring__n">${jml}</span></button>`
+      ).join('');
+    }
+
+    const terfilter = newsFilter === 'semua' ? semua : semua.filter((x) => x.kat === newsFilter);
     const n = typeof newsTampil === 'number' ? newsTampil : 6;
-    w.innerHTML = semua.slice(0, n).map((x) => (x.biasa ? renderKartuBerita(x) : kartuBeritaTurnamen(x))).join('');
-    const kosong = $('[data-news-kosong]'); if (kosong) kosong.hidden = semua.length > 0;
-    const lebih = $('[data-news-lebih]'); if (lebih) lebih.hidden = semua.length <= n;
+    w.innerHTML = terfilter.slice(0, n).map((x) => (x.biasa ? renderKartuBerita(x) : kartuBeritaTurnamen(x))).join('');
+    const kosong = $('[data-news-kosong]'); if (kosong) kosong.hidden = terfilter.length > 0;
+    const lebih = $('[data-news-lebih]'); if (lebih) lebih.hidden = terfilter.length <= n;
   }
   function artikelTurnamen(d) {
     const w = $('[data-artikel-berita]'), id = new URLSearchParams(location.search).get('id') || '';
@@ -109,9 +145,14 @@
     const n = beritaTurnamen(d).find((x) => x.id === id); if (!n) return;
     const t = n.turnamen;
     document.title = `${n.judul} · Reign 9 International News`;
+    const topLencana = $('.nav-berita-atas .artikel-berita__lencana');
+    if (topLencana) {
+      topLencana.className = 'artikel-berita__lencana artikel-berita__lencana--turnamen';
+      topLencana.innerHTML = `${TROFI_SVG} ${esc(R9.t('news.tag.turnamen'))}`;
+    }
     w.innerHTML = `${t.gambar ? `<img class="artikel-berita__gambar" src="${esc(urlMedia(t.gambar))}" alt="${esc(n.judul)}" width="1200" height="675">` : ''}
       <div class="artikel-berita__badan">
-        <div class="artikel-berita__meta"><span class="artikel-berita__lencana">${TROFI_SVG} ${esc(R9.t('turnamen.lencana'))}</span>
+        <div class="artikel-berita__meta">${htmlTagBerita('turnamen', 'artikel-berita__lencana')}
           <time class="artikel-berita__tanggal" datetime="${esc(t.tanggal)}">${esc(R9.tanggal(t.tanggal))}</time></div>
         <h1 class="artikel-berita__judul">${esc(n.judul)}</h1>
         <dl class="turnamen-fakta">
@@ -121,11 +162,24 @@
         </dl>
         ${t.pemain?.length ? `<h2 class="turnamen-sub">${esc(R9.t('turnamen.pemain'))}</h2><ul class="juara-daftar">${daftarJuara(d, t.pemain)}</ul>` : ''}
         ${R9.teks(t.keterangan) ? `<div class="artikel-berita__isi">${String(R9.teks(t.keterangan)).split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join('')}</div>` : ''}
-        <div class="artikel-berita__aksi"><a class="tombol tombol--garis tombol--kecil" href="index.html#news">${esc(R9.t('news.kembali'))}</a></div>
+        <div class="artikel-berita__aksi">
+          <a class="tombol tombol--garis tombol--kecil" href="index.html#news">${esc(R9.t('news.kembali'))}</a>
+          <button type="button" class="tombol tombol--utama tombol--kecil" data-salin-berita>${esc(R9.t('news.bagikan'))}</button>
+        </div>
       </div>`;
     pasangFallbackJuara(w);
+    if (typeof pasangAksiBagikanBerita === 'function') {
+      pasangAksiBagikanBerita($('[data-salin-berita]', w), n);
+    }
     const lain = $('[data-news-lainnya]');
-    if (lain) { const x = [...(d.news || []).map(renderKartuBerita), ...beritaTurnamen(d).filter((b) => b.id !== id).map(kartuBeritaTurnamen)]; lain.innerHTML = x.join(''); lain.closest('section').hidden = !x.length; }
+    if (lain) {
+      const semuaLain = [
+        ...(d.news || []).map((b) => ({ ...b, biasa: true })),
+        ...beritaTurnamen(d).filter((b) => b.id !== id),
+      ].sort((a, b) => (b.tanggal > a.tanggal ? 1 : b.tanggal < a.tanggal ? -1 : 0)).slice(0, 6);
+      lain.innerHTML = semuaLain.map((x) => (x.biasa ? renderKartuBerita(x) : kartuBeritaTurnamen(x))).join('');
+      lain.closest('section').hidden = !semuaLain.length;
+    }
   }
   // bracket turnamen internal (diacak pengurus Competitive)
   function bracketWeb(d) {
