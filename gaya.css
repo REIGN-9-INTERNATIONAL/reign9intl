@@ -1092,6 +1092,22 @@ p, li, h1, h2, h3, h4, dt, dd, small, label, blockquote { max-height: 1000000px;
 .artikel-berita__lencana--event { background: #c24f0c !important; }
 .artikel-berita__lencana--roster { background: #0e6b9c !important; }
 .artikel-berita__lencana--komunitas { background: #1e733b !important; }
+/* Journalistic article chrome */
+.artikel-berita__figur { margin: 0; background: #090102; border-bottom: 1px solid var(--garis); }
+.artikel-berita__figur figcaption { padding: 10px clamp(16px, 3.5vw, 32px); font: 500 12px/1.4 var(--badan); color: rgba(255, 255, 255, .68); background: rgba(0, 0, 0, .42); }
+.artikel-berita__jejak { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 11.5px/1.2 var(--sub); text-transform: uppercase; letter-spacing: .08em; color: var(--teks-redup); }
+.artikel-berita__jejak a { color: var(--teks-redup); text-decoration: none; }
+.artikel-berita__jejak a:hover { color: var(--teks-merah); }
+.artikel-berita__byline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--garis); font: 500 13px/1.3 var(--badan); color: var(--teks-redup); }
+.artikel-berita__penulis { font-weight: 700; color: var(--teks); }
+.artikel-berita__titik { opacity: .45; }
+.artikel-berita__durasi { font-weight: 600; color: var(--teks-merah-lembut); }
+.artikel-berita__isi > p:first-of-type { color: var(--teks); }
+.artikel-berita__tag-bawah { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; }
+.artikel-berita__tag-label { font: 700 11px/1 var(--sub); text-transform: uppercase; letter-spacing: .08em; color: var(--teks-redup); margin-right: 4px; }
+.artikel-berita__chip { padding: 5px 10px; font: 600 12px/1 var(--badan); border: 1px solid var(--garis); background: rgba(255, 255, 255, .04); color: var(--teks-redup); }
+:root[data-tema="terang"] .artikel-berita__figur figcaption { color: rgba(27, 10, 12, .7); background: #f6f2f2; }
+:root[data-tema="terang"] .artikel-berita__chip { background: rgba(27, 10, 12, .04); }
 .turnamen-fakta { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .turnamen-fakta div { padding: 10px 14px; background: var(--kartu); border-left: 3px solid var(--merah); }
 .turnamen-fakta dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--teks-redup); }

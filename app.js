@@ -1974,29 +1974,19 @@ function renderKartuBerita(n) {
   </a>`;
 }
 
-// Render Halaman Khusus News (news.html)
-function gambarHalamanBerita(d) {
-  const wadahUtama = $('[data-artikel-berita]');
-  if (!wadahUtama) return;
-  const news = (d.news || []).toSorted((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
-  const params = new URLSearchParams(location.search);
-  const idCari = params.get('id');
-  const artikel = (idCari && news.find((x) => String(x.id) === String(idCari))) || news[0];
-
-  if (!artikel) {
-    wadahUtama.innerHTML = `<p class="kosong">${esc(R9.t('news.kosong'))}</p>`;
-    return;
-  }
-
-  const judulBersih = R9.teks(artikel.judul);
-  const deskripsiBersih = R9.teks(artikel.ringkas) || String(R9.teks(artikel.isi) || '').slice(0, 160);
-  const urlArtikel = artikel.id ? `https://www.reign9.site/news.html?id=${encodeURIComponent(artikel.id)}` : location.href;
-  const absImg = artikel.gambar
-    ? new URL(urlMedia(artikel.gambar), location.origin + '/').href
-    : 'https://www.reign9.site/gambar/banner/banner-5.jpg';
-
-  const judulArtikel = `${judulBersih} · Reign 9 International News`;
-  document.title = judulArtikel;
+function hitungMenitBaca(teks) {
+  const kata = String(teks || '').trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(kata / 200));
+}
+function perbaruiSeoArtikel({ id, judul, deskripsi, gambar, tanggal, kat, kataKunci }) {
+  const judulBersih = String(judul || '').trim() || 'Reign 9 International News';
+  const deskBersih = String(deskripsi || '').trim().slice(0, 160) || 'Berita resmi Reign 9 International (R9 HOK).';
+  const urlArtikel = id ? `https://www.reign9.site/news.html?id=${encodeURIComponent(id)}` : location.href;
+  const absImg = gambar
+    ? new URL(urlMedia(gambar), location.origin + '/').href
+    : 'https://www.reign9.site/gambar/og-reign9.jpg';
+  const seksi = R9.t(`news.tag.${kat || 'berita'}`);
+  document.title = `${judulBersih} · Reign 9 International News`;
   const setMetaAttr = (attr, key, val) => {
     if (!val) return;
     let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -2007,13 +1997,16 @@ function gambarHalamanBerita(d) {
     }
     el.setAttribute('content', val);
   };
-  setMetaAttr('name', 'description', deskripsiBersih);
+  setMetaAttr('name', 'description', deskBersih);
+  setMetaAttr('property', 'og:type', 'article');
   setMetaAttr('property', 'og:title', judulBersih);
-  setMetaAttr('property', 'og:description', deskripsiBersih);
+  setMetaAttr('property', 'og:description', deskBersih);
   setMetaAttr('property', 'og:image', absImg);
   setMetaAttr('property', 'og:url', urlArtikel);
+  setMetaAttr('property', 'article:published_time', tanggal || '');
+  setMetaAttr('property', 'article:section', seksi);
   setMetaAttr('name', 'twitter:title', judulBersih);
-  setMetaAttr('name', 'twitter:description', deskripsiBersih);
+  setMetaAttr('name', 'twitter:description', deskBersih);
   setMetaAttr('name', 'twitter:image', absImg);
   let canonicalEl = document.querySelector('link[rel="canonical"]');
   if (!canonicalEl) {
@@ -2030,27 +2023,82 @@ function gambarHalamanBerita(d) {
     jsonLdEl.id = 'r9-news-jsonld';
     document.head.appendChild(jsonLdEl);
   }
+  const daftarKunci = (Array.isArray(kataKunci) ? kataKunci : ['Reign 9', 'R9 HOK', 'Honor of Kings', seksi]).filter(Boolean);
   jsonLdEl.textContent = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: judulBersih,
-    description: deskripsiBersih,
-    image: [absImg],
-    datePublished: artikel.tanggal || undefined,
-    url: urlArtikel,
-    author: {
-      '@type': 'Organization',
-      name: 'Reign 9 International',
-      url: 'https://www.reign9.site/',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Reign 9 International',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.reign9.site/gambar/favicon-512.png',
+    '@graph': [
+      {
+        '@type': 'NewsArticle',
+        '@id': `${urlArtikel}#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': urlArtikel },
+        headline: judulBersih,
+        description: deskBersih,
+        image: [absImg],
+        datePublished: tanggal || undefined,
+        dateModified: tanggal || undefined,
+        articleSection: seksi,
+        inLanguage: R9.bahasa === 'zh' ? 'zh-CN' : R9.bahasa === 'en' ? 'en' : 'id-ID',
+        isAccessibleForFree: true,
+        keywords: daftarKunci.join(', '),
+        url: urlArtikel,
+        author: { '@type': 'Organization', name: 'Reign 9 International', url: 'https://www.reign9.site/' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Reign 9 International',
+          logo: { '@type': 'ImageObject', url: 'https://www.reign9.site/gambar/favicon-512.png' },
+        },
       },
-    },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: R9.t('news.beranda'), item: 'https://www.reign9.site/' },
+          { '@type': 'ListItem', position: 2, name: 'News', item: 'https://www.reign9.site/news.html' },
+          { '@type': 'ListItem', position: 3, name: judulBersih, item: urlArtikel },
+        ],
+      },
+    ],
+  });
+}
+function htmlJejakBerita(kat) {
+  return `<nav class="artikel-berita__jejak" aria-label="Breadcrumb"><a href="index.html">${esc(R9.t('news.beranda'))}</a><span aria-hidden="true">/</span><a href="index.html#news">News</a><span aria-hidden="true">/</span><span>${esc(R9.t(`news.tag.${kat || 'berita'}`))}</span></nav>`;
+}
+function htmlBylineBerita(tanggal, teksIsi) {
+  const menit = hitungMenitBaca(teksIsi);
+  const labelMenit = R9.t('news.waktuBaca').replace('{n}', String(menit));
+  return `<div class="artikel-berita__byline"><span class="artikel-berita__penulis">${esc(R9.t('news.redaksi'))}</span><span class="artikel-berita__titik" aria-hidden="true">·</span><time datetime="${esc(tanggal)}">${esc(R9.tanggal(tanggal))}</time><span class="artikel-berita__titik" aria-hidden="true">·</span><span class="artikel-berita__durasi">${esc(labelMenit)}</span></div>`;
+}
+function htmlTagBawahBerita(tags) {
+  const bersih = [...new Set((tags || []).map((x) => String(x || '').replace(/^#+/, '').replace(/\s+/g, '')).filter(Boolean))];
+  if (!bersih.length) return '';
+  return `<div class="artikel-berita__tag-bawah"><span class="artikel-berita__tag-label">${esc(R9.t('news.topik'))}:</span>${bersih.map((t) => `<span class="artikel-berita__chip">#${esc(t)}</span>`).join('')}</div>`;
+}
+
+// Render Halaman Khusus News (news.html)
+function gambarHalamanBerita(d) {
+  const wadahUtama = $('[data-artikel-berita]');
+  if (!wadahUtama) return;
+  const news = (d.news || []).toSorted((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
+  const params = new URLSearchParams(location.search);
+  const idCari = params.get('id');
+  if (/^t\d+$/.test(idCari || '')) return;
+  const artikel = (idCari && news.find((x) => String(x.id) === String(idCari))) || news[0];
+
+  if (!artikel) {
+    wadahUtama.innerHTML = `<p class="kosong">${esc(R9.t('news.kosong'))}</p>`;
+    return;
+  }
+
+  const judulBersih = R9.teks(artikel.judul);
+  const deskripsiBersih = R9.teks(artikel.ringkas) || String(R9.teks(artikel.isi) || '').slice(0, 160);
+  const katArtikel = kategoriBerita(artikel);
+  perbaruiSeoArtikel({
+    id: artikel.id,
+    judul: judulBersih,
+    deskripsi: deskripsiBersih,
+    gambar: artikel.gambar,
+    tanggal: artikel.tanggal,
+    kat: katArtikel,
+    kataKunci: ['Reign 9', 'R9 HOK', 'Honor of Kings', R9.t(`news.tag.${katArtikel}`), 'Reign 9 International'],
   });
   const formatParagrafBerita = (par) => {
     const s = String(par);
@@ -2067,12 +2115,12 @@ function gambarHalamanBerita(d) {
     }
     return out + esc(s.slice(last));
   };
-  const paragraf = String(R9.teks(artikel.isi) || '')
+  const teksIsi = String(R9.teks(artikel.isi) || '');
+  const paragraf = teksIsi
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const katArtikel = kategoriBerita(artikel);
   const topLencana = $('.nav-berita-atas .artikel-berita__lencana');
   if (topLencana) {
     topLencana.className = `artikel-berita__lencana artikel-berita__lencana--${katArtikel}`;
@@ -2080,18 +2128,21 @@ function gambarHalamanBerita(d) {
   }
   wadahUtama.innerHTML = `
     ${artikel.gambar
-      ? `<img class="artikel-berita__gambar" src="${esc(urlMedia(artikel.gambar))}" alt="${esc(R9.teks(artikel.judul))}" width="1200" height="675">`
+      ? `<figure class="artikel-berita__figur"><img class="artikel-berita__gambar" src="${esc(urlMedia(artikel.gambar))}" alt="${esc(judulBersih)}" width="1200" height="675"><figcaption>${esc(judulBersih)} · ${esc(R9.t('news.kreditFoto'))}</figcaption></figure>`
       : `<div class="artikel-berita__visual"><svg viewBox="0 0 188.61 237.24" aria-hidden="true"><use href="#tegak"/></svg></div>`}
     <div class="artikel-berita__badan">
+      ${htmlJejakBerita(katArtikel)}
       <div class="artikel-berita__meta">
         ${htmlTagBerita(katArtikel, 'artikel-berita__lencana')}
         <time class="artikel-berita__tanggal" datetime="${esc(artikel.tanggal)}">${esc(R9.tanggal(artikel.tanggal))}</time>
       </div>
-      <h1 id="judul-halaman-berita" class="artikel-berita__judul">${esc(R9.teks(artikel.judul))}</h1>
+      <h1 id="judul-halaman-berita" class="artikel-berita__judul">${esc(judulBersih)}</h1>
+      ${htmlBylineBerita(artikel.tanggal, `${R9.teks(artikel.ringkas) || ''} ${teksIsi}`)}
       ${R9.teks(artikel.ringkas) ? `<p class="artikel-berita__ringkas">${esc(R9.teks(artikel.ringkas))}</p>` : ''}
       <div class="artikel-berita__isi">
         ${paragraf.map((par) => `<p>${formatParagrafBerita(par)}</p>`).join('')}
       </div>
+      ${htmlTagBawahBerita(['Reign9', 'R9HOK', 'HonorOfKings', R9.t(`news.tag.${katArtikel}`)])}
       <div class="artikel-berita__aksi">
         <a class="tombol tombol--garis tombol--kecil" href="index.html#news">${esc(R9.t('news.kembali'))}</a>
         <button type="button" class="tombol tombol--utama tombol--kecil" data-salin-berita>${esc(R9.t('news.bagikan'))}</button>

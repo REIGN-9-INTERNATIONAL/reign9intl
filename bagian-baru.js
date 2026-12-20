@@ -144,24 +144,41 @@
     if (!w || !/^t\d+$/.test(id)) return;
     const n = beritaTurnamen(d).find((x) => x.id === id); if (!n) return;
     const t = n.turnamen;
-    document.title = `${n.judul} · Reign 9 International News`;
+    const ketTeks = String(R9.teks(t.keterangan) || '');
+    if (typeof perbaruiSeoArtikel === 'function') {
+      perbaruiSeoArtikel({
+        id: n.id,
+        judul: n.judul,
+        deskripsi: n.ringkas || ketTeks.slice(0, 160),
+        gambar: t.gambar,
+        tanggal: t.tanggal,
+        kat: 'turnamen',
+        kataKunci: ['Reign 9', 'R9 HOK', 'Honor of Kings', t.tim, R9.teks(t.turnamen), juaraTeks(t)].filter(Boolean),
+      });
+    } else {
+      document.title = `${n.judul} · Reign 9 International News`;
+    }
     const topLencana = $('.nav-berita-atas .artikel-berita__lencana');
     if (topLencana) {
       topLencana.className = 'artikel-berita__lencana artikel-berita__lencana--turnamen';
       topLencana.innerHTML = `${TROFI_SVG} ${esc(R9.t('news.tag.turnamen'))}`;
     }
-    w.innerHTML = `${t.gambar ? `<img class="artikel-berita__gambar" src="${esc(urlMedia(t.gambar))}" alt="${esc(n.judul)}" width="1200" height="675">` : ''}
+    w.innerHTML = `${t.gambar ? `<figure class="artikel-berita__figur"><img class="artikel-berita__gambar" src="${esc(urlMedia(t.gambar))}" alt="${esc(n.judul)}" width="1200" height="675"><figcaption>${esc(n.judul)} · ${esc(R9.t('news.kreditFoto'))}</figcaption></figure>` : `<div class="artikel-berita__visual"><svg viewBox="0 0 188.61 237.24" aria-hidden="true"><use href="#tegak"/></svg></div>`}
       <div class="artikel-berita__badan">
+        ${typeof htmlJejakBerita === 'function' ? htmlJejakBerita('turnamen') : ''}
         <div class="artikel-berita__meta">${htmlTagBerita('turnamen', 'artikel-berita__lencana')}
           <time class="artikel-berita__tanggal" datetime="${esc(t.tanggal)}">${esc(R9.tanggal(t.tanggal))}</time></div>
-        <h1 class="artikel-berita__judul">${esc(n.judul)}</h1>
+        <h1 id="judul-halaman-berita" class="artikel-berita__judul">${esc(n.judul)}</h1>
+        ${typeof htmlBylineBerita === 'function' ? htmlBylineBerita(t.tanggal, `${n.ringkas} ${ketTeks}`) : ''}
+        ${n.ringkas ? `<p class="artikel-berita__ringkas">${esc(n.ringkas)}</p>` : ''}
         <dl class="turnamen-fakta">
           <div><dt>${esc(R9.t('turnamen.peringkat'))}</dt><dd>${esc(juaraTeks(t))}</dd></div>
           ${t.tim ? `<div><dt>${esc(R9.t('turnamen.tim'))}</dt><dd>${esc(t.tim)}</dd></div>` : ''}
           ${t.hadiah ? `<div><dt>${esc(R9.t('turnamen.hadiah'))}</dt><dd>${esc(R9.rupiah(t.hadiah))}</dd></div>` : ''}
         </dl>
         ${t.pemain?.length ? `<h2 class="turnamen-sub">${esc(R9.t('turnamen.pemain'))}</h2><ul class="juara-daftar">${daftarJuara(d, t.pemain)}</ul>` : ''}
-        ${R9.teks(t.keterangan) ? `<div class="artikel-berita__isi">${String(R9.teks(t.keterangan)).split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join('')}</div>` : ''}
+        ${ketTeks ? `<div class="artikel-berita__isi">${ketTeks.split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join('')}</div>` : ''}
+        ${typeof htmlTagBawahBerita === 'function' ? htmlTagBawahBerita(['Reign9', 'R9HOK', 'HonorOfKings', t.tim, R9.t('news.tag.turnamen')]) : ''}
         <div class="artikel-berita__aksi">
           <a class="tombol tombol--garis tombol--kecil" href="index.html#news">${esc(R9.t('news.kembali'))}</a>
           <button type="button" class="tombol tombol--utama tombol--kecil" data-salin-berita>${esc(R9.t('news.bagikan'))}</button>

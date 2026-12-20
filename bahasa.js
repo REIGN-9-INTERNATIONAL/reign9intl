@@ -288,6 +288,11 @@ window.R9_KAMUS = {
   'news.tag.event': { id: 'Event & Giveaway', en: 'Event & Giveaway', zh: '活动与抽奖' },
   'news.tag.roster': { id: 'Roster & Tim', en: 'Roster & Team', zh: '阵容动态' },
   'news.tag.komunitas': { id: 'Komunitas', en: 'Community', zh: '社区动态' },
+  'news.redaksi': { id: 'Tim Redaksi Reign 9', en: 'Reign 9 Editorial', zh: 'Reign 9 编辑部' },
+  'news.waktuBaca': { id: '{n} menit baca', en: '{n} min read', zh: '阅读约 {n} 分钟' },
+  'news.beranda': { id: 'Beranda', en: 'Home', zh: '首页' },
+  'news.kreditFoto': { id: 'Dokumentasi Resmi Reign 9 International', en: 'Official Documentation · Reign 9 International', zh: 'Reign 9 International 官方图库' },
+  'news.topik': { id: 'Topik', en: 'Topics', zh: '标签' },
 
   // ---------- banner ----------
   'banner.judul': { id: 'Bikin <span class="aksen-merah">Banner Kamu</span>', en: 'Make Your <span class="aksen-merah">Banner</span>', zh: '制作你的<span class="aksen-merah">专属横幅</span>' },
