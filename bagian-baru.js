@@ -256,12 +256,13 @@
     const tampil = semua ? v : v.slice(0, AWAL_CREATOR);
     $('[data-creator-kosong]').hidden = v.length > 0;
     w.innerHTML = tampil.map((c) => { const tt = c.jenis !== 'youtube' && /^\d{8,25}$/.test(c.vid), label = esc(ganti(R9.t('creator.putar'), { ign: c.ign }));
-      return `<div class="creator-kartu">${tt ? `<button type="button" class="creator-kartu__putar creator-kartu__putar--tt" data-video="tiktok:${esc(c.vid)}" aria-label="${label}"><span class="creator-kartu__label">TikTok</span><span class="creator-kartu__tt-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="creator-kartu__tt-sub">${esc(c.ign)}</span></button>`
+      return `<div class="creator-kartu">${tt ? `<div class="creator-kartu__tt" data-tt="${esc(c.vid)}" aria-label="${label}"><span class="creator-kartu__label">TikTok</span></div>`
         : `<button type="button" class="creator-kartu__putar creator-kartu__putar--yt" data-video="youtube:${esc(c.vid)}" aria-label="${label}">
         ${/^[\w-]{11}$/.test(c.vid) ? `<img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">` : ''}
         <span class="creator-kartu__label">YouTube</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>`}
       <span class="creator-kartu__nama">${esc(c.ign)}</span>${tt ? `<a class="creator-kartu__buka" href="${esc(/^https:\/\/(www\.|m\.)?tiktok\.com\//.test(c.url || '') ? c.url : `https://www.tiktok.com/@reign9/video/${c.vid}`)}" target="_blank" rel="noopener">${esc(R9.t('creator.buka'))} ↗</a>` : ''}</div>`; }).join('')
       + (!semua && v.length > AWAL_CREATOR ? `<button type="button" class="tombol tombol--garis creator__lagi" data-creator-lagi>${esc(R9.t('creator.lagi'))}</button>` : '');
+    for (const x of w.querySelectorAll('[data-tt]')) amatiTT ? amatiTT.observe(x) : pasangTT(x);
     const lagi = w.querySelector('[data-creator-lagi]'); if (lagi) lagi.onclick = () => creator(d, true);
   }
   // satu video jalan, yang lain berhenti (biar mulus & gak tabrakan suara)
@@ -284,14 +285,8 @@
     w.closest('section').hidden = !g.length;
     w.innerHTML = g.map((x) => `<figure><img src="${esc(urlMedia(x.foto))}" alt="${esc(R9.teks(x.judul))}" loading="lazy" decoding="async">${R9.teks(x.judul) ? `<figcaption>${esc(R9.teks(x.judul))}</figcaption>` : ''}</figure>`).join('');
   }
-  function jersey(d) {
-    const w = $('[data-jersey]'); if (!w) return;
-    const j = d.jersey; w.hidden = !j; if (!j) return;
-    const img = $('[data-jersey-foto]'); img.hidden = !j.foto; if (j.foto) img.src = urlMedia(j.foto);
-    $('[data-jersey-nama]').textContent = j.nama || '';
-    $('[data-jersey-harga]').textContent = j.harga ? R9.rupiah(j.harga) : '';
-    $('[data-jersey-catatan]').textContent = j.catatan || '';
-    const a = $('[data-jersey-link]'); const link = tautanAman(j.link); a.hidden = !link; if (link) a.href = link;
+  function jersey() {
+    const w = $('[data-jersey]'); if (w) w.hidden = true;
   }
   // produk toko (diatur BizDev) → checkout di portal member
   function produkWeb(d) {

@@ -1080,11 +1080,8 @@ $$('[data-salin]').forEach((b) => b.addEventListener('click', async () => {
   const x = () => el.ixar;
   let px = 0, py = 0, tinggi = 148, lebar = 120, sibuk = false, sedangDiseret = false, sedangJatuh = false;
   let jedaSampai = 0, mati = false, hadapKiri = true, tokenAksi = 0, sudahSapaKenal = false, seksiTerakhir = '';
-  let docked = true;
-  try {
-    const saved = localStorage.getItem('r9_ixar_dock');
-    if (saved !== null) docked = saved === '1';
-  } catch (e) {}
+  let docked = false;
+  try { docked = localStorage.getItem('r9_ixar_dock') === '1'; } catch (e) {}
   const sinkronTombolDock = () => {
     if (!elToggle) return;
     elToggle.setAttribute('aria-pressed', String(docked));
