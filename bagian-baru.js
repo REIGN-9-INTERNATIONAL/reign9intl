@@ -188,15 +188,21 @@
     if (typeof pasangAksiBagikanBerita === 'function') {
       pasangAksiBagikanBerita($('[data-salin-berita]', w), n);
     }
+  }
+  function beritaLainnyaTerpadu(d) {
     const lain = $('[data-news-lainnya]');
-    if (lain) {
-      const semuaLain = [
-        ...(d.news || []).map((b) => ({ ...b, biasa: true })),
-        ...beritaTurnamen(d).filter((b) => b.id !== id),
-      ].sort((a, b) => (b.tanggal > a.tanggal ? 1 : b.tanggal < a.tanggal ? -1 : 0)).slice(0, 6);
-      lain.innerHTML = semuaLain.map((x) => (x.biasa ? renderKartuBerita(x) : kartuBeritaTurnamen(x))).join('');
-      lain.closest('section').hidden = !semuaLain.length;
-    }
+    if (!lain) return;
+    const idParam = new URLSearchParams(location.search).get('id') || '';
+    const newsSorted = (d.news || []).toSorted((a, b) => (b.tanggal > a.tanggal ? 1 : -1));
+    const idAktif = idParam || String(newsSorted[0]?.id || '');
+    const semuaLain = [
+      ...(d.news || []).map((b) => ({ ...b, biasa: true })),
+      ...beritaTurnamen(d),
+    ].filter((x) => String(x.id) !== String(idAktif))
+      .sort((a, b) => (b.tanggal > a.tanggal ? 1 : b.tanggal < a.tanggal ? -1 : 0))
+      .slice(0, 6);
+    lain.innerHTML = semuaLain.map((x) => (x.biasa ? renderKartuBerita(x) : kartuBeritaTurnamen(x))).join('');
+    lain.closest('section').hidden = !semuaLain.length;
   }
   // bracket turnamen internal (diacak pengurus Competitive)
   function bracketWeb(d) {
@@ -250,13 +256,12 @@
     const tampil = semua ? v : v.slice(0, AWAL_CREATOR);
     $('[data-creator-kosong]').hidden = v.length > 0;
     w.innerHTML = tampil.map((c) => { const tt = c.jenis !== 'youtube' && /^\d{8,25}$/.test(c.vid), label = esc(ganti(R9.t('creator.putar'), { ign: c.ign }));
-      return `<div class="creator-kartu">${tt ? `<div class="creator-kartu__tt" data-tt="${esc(c.vid)}" aria-label="${label}"><span class="creator-kartu__label">TikTok</span></div>`
+      return `<div class="creator-kartu">${tt ? `<button type="button" class="creator-kartu__putar creator-kartu__putar--tt" data-video="tiktok:${esc(c.vid)}" aria-label="${label}"><span class="creator-kartu__label">TikTok</span><span class="creator-kartu__tt-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="creator-kartu__tt-sub">${esc(c.ign)}</span></button>`
         : `<button type="button" class="creator-kartu__putar creator-kartu__putar--yt" data-video="youtube:${esc(c.vid)}" aria-label="${label}">
         ${/^[\w-]{11}$/.test(c.vid) ? `<img src="https://i.ytimg.com/vi/${c.vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">` : ''}
         <span class="creator-kartu__label">YouTube</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>`}
       <span class="creator-kartu__nama">${esc(c.ign)}</span>${tt ? `<a class="creator-kartu__buka" href="${esc(/^https:\/\/(www\.|m\.)?tiktok\.com\//.test(c.url || '') ? c.url : `https://www.tiktok.com/@reign9/video/${c.vid}`)}" target="_blank" rel="noopener">${esc(R9.t('creator.buka'))} ↗</a>` : ''}</div>`; }).join('')
       + (!semua && v.length > AWAL_CREATOR ? `<button type="button" class="tombol tombol--garis creator__lagi" data-creator-lagi>${esc(R9.t('creator.lagi'))}</button>` : '');
-    for (const x of w.querySelectorAll('[data-tt]')) amatiTT ? amatiTT.observe(x) : pasangTT(x);
     const lagi = w.querySelector('[data-creator-lagi]'); if (lagi) lagi.onclick = () => creator(d, true);
   }
   // satu video jalan, yang lain berhenti (biar mulus & gak tabrakan suara)
@@ -292,10 +297,10 @@
   function produkWeb(d) {
     const w = $('[data-produk-web]'); if (!w) return;
     const x = d.produk || []; w.hidden = !x.length; if (!x.length) return;
-    w.innerHTML = `<div class="produk-web__grid">${x.map((p) => `<a class="produk-web__kartu" href="${PORTAL}#toko" data-akun-link>
-      <span class="produk-web__foto">${p.foto ? `<img src="${esc(urlMedia(p.foto))}" alt="" loading="lazy">` : ''}</span><b>${esc(R9.teks(p.nama))}</b>
+    w.innerHTML = `<div class="produk-web__grid">${x.map((p) => { const fotoProduk = (p.foto === 'gambar/banner/banner-5.jpg' && d.jersey?.foto) ? d.jersey.foto : p.foto; return `<a class="produk-web__kartu" href="${PORTAL}#toko" data-akun-link>
+      <span class="produk-web__foto">${fotoProduk ? `<img src="${esc(urlMedia(fotoProduk))}" alt="${esc(R9.teks(p.nama))}" loading="lazy">` : ''}</span><b>${esc(R9.teks(p.nama))}</b>
       <span class="produk-web__harga">${esc(R9.rupiah(p.harga))}${p.harga_member ? ` <small>${esc(R9.t('toko.member').replace('{h}', R9.rupiah(p.harga_member)))}</small>` : ''}</span>
-      ${p.habis ? `<span class="produk-web__habis">${esc(R9.t('toko.habis'))}</span>` : ''}</a>`).join('')}</div>
+      ${p.habis ? `<span class="produk-web__habis">${esc(R9.t('toko.habis'))}</span>` : ''}</a>`; }).join('')}</div>
       <a class="tombol tombol--utama" href="${PORTAL}#toko" data-akun-link>${esc(R9.t('toko.beli'))}</a>`;
     akunLink();
   }
@@ -315,10 +320,10 @@
     }
     const w = $('[data-sponsor]'), slots = $('[data-sponsor-slots]');
     const TIERS = [
-      ['title_sponsor', 'TITLE SPONSOR', 'Slot Terbuka · Jersey Dada Depan, Header Web & Stream'],
-      ['official_sponsor', 'OFFICIAL SPONSOR', 'Slot Terbuka · Lengan Jersey, Overlay & Poster Matchday'],
-      ['media_partner', 'MEDIA PARTNER', 'Slot Terbuka · Publikasi Event, Recap & Social Media R9'],
-      ['community_partner', 'COMMUNITY PARTNER', 'Slot Terbuka · Turnamen In-House, Discord & Guild Partner'],
+      ['title_sponsor', 'TITLE SPONSOR', R9.t('sponsor.slot.title')],
+      ['official_sponsor', 'OFFICIAL SPONSOR', R9.t('sponsor.slot.official')],
+      ['media_partner', 'MEDIA PARTNER', R9.t('sponsor.slot.media')],
+      ['community_partner', 'COMMUNITY PARTNER', R9.t('sponsor.slot.community')],
     ];
     if (w) {
       w.hidden = !s.length;
@@ -495,7 +500,7 @@
 
   function gambarBaru() {
     const d = DATA || {};
-    liveStrip(d); kompetisiTerbuka(d); akunLink(); management(d); news(d); artikelTurnamen(d); prestasiTotal(d); bracketWeb(d); rosterJuara(d); creator(d); galeri(d); jersey(d); produkWeb(d); sponsor(d);
+    liveStrip(d); kompetisiTerbuka(d); akunLink(); management(d); news(d); artikelTurnamen(d); beritaLainnyaTerpadu(d); prestasiTotal(d); bracketWeb(d); rosterJuara(d); creator(d); galeri(d); jersey(d); produkWeb(d); sponsor(d);
   }
   // ---------- gerak: muncul saat di-scroll, garis judul memanjang, menu nandain bagian yang lagi dibaca ----------
   const GERAK = '.produk-web__kartu, .bracket-web, .kepala-bagian, .kartu-pemain, .berita, .daftar-prestasi > li, .daftar-event > li, .mgmt__divisi, .creator-kartu, .galeri__grid figure, .sponsor-slot, .jersey, .shop, .ethos__pilar li, .fakta > *, .podium, .kartu-champion, .wilayah, .roster__kategori, .roster__tim-daftar, .kontak__isi > *, .kenal__isi > *, .banner__isi > *, .pfp__isi > *, .artikel-berita__badan > *';
